@@ -33,14 +33,25 @@ export default function Videos() {
           {(row) => (
             <div class="flex flex-col gap-4">
               <h3 class="text-2xl font-semibold">{row.title}</h3>
-              <ul class="-mx-5 flex snap-x snap-mandatory scroll-px-5 items-start gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8">
-                <For each={videos.filter((video) => video.kind === row.kind)}>
+              <ul
+                class={
+                  row.kind === "short"
+                    ? "grid grid-cols-2 gap-5 sm:grid-cols-4"
+                    : "-mx-5 flex snap-x snap-mandatory scroll-px-5 items-start gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8"
+                }
+              >
+                <For
+                  each={videos
+                    .filter((video) => video.kind === row.kind)
+                    .slice(0, row.kind === "short" ? 4 : undefined)}
+                >
                   {(video) => (
                     <li
-                      class={[
-                        "shrink-0 snap-start",
-                        row.kind === "short" ? "w-min" : "w-[min(480px,calc(100vw-40px))]",
-                      ]}
+                      class={
+                        row.kind === "short"
+                          ? ""
+                          : "w-[min(480px,calc(100vw-40px))] shrink-0 snap-start"
+                      }
                     >
                       <VideoCard video={video} />
                     </li>
