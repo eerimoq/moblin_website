@@ -17,7 +17,9 @@ export default function Donate() {
           <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
             {t("Donate")}
           </span>
-          <h2 class="text-4xl font-bold sm:text-[46px]">{t("Like Moblin? Give something back.")}</h2>
+          <h2 class="text-4xl font-bold sm:text-[46px]">
+            {t("Like Moblin? Give something back.")}
+          </h2>
         </div>
         <div class="relative flex flex-col gap-5 overflow-hidden rounded-3xl border-[1.5px] border-line bg-card p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-16">
           <Mascot
