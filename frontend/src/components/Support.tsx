@@ -13,11 +13,11 @@ export default function Support() {
   return (
     <section id="support" class="bg-band pt-10 pb-24">
       <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-5 sm:px-8">
-        <div class="flex max-w-[640px] flex-col gap-2.5">
+        <div class="flex flex-col gap-2.5">
           <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
-            {t("Support Moblin")}
+            {t("Donate")}
           </span>
-          <h2 class="text-4xl font-bold sm:text-[46px]">{t("Like Moblin? Help keep it free.")}</h2>
+          <h2 class="text-4xl font-bold sm:text-[46px]">{t("Like Moblin? Give something back.")}</h2>
         </div>
         <div class="relative flex flex-col gap-5 overflow-hidden rounded-3xl border-[1.5px] border-line bg-card p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-16">
           <Mascot
@@ -64,7 +64,7 @@ export default function Support() {
                   <strong class="font-bold text-ink">{t("Buy app icons.")}</strong>{" "}
                   {t(
                     "Tap the Moblin icon in the top right corner of the app to open the store. " +
-                      "Every icon helps keep Moblin free.",
+                      "Every icon supports the development of Moblin.",
                   )}
                 </p>
               </div>

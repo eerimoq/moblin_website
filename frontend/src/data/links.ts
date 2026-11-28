@@ -27,7 +27,7 @@ export const navItems = [
   { label: t("Features"), href: "/#features" },
   { label: t("Streamers"), href: "/#streamers" },
   { label: t("Videos"), href: "/#videos" },
-  { label: t("Support"), href: "/#support" },
+  { label: t("Donate"), href: "/#support" },
   { label: t("Docs"), href: "/docs/" },
 ] as const;
 

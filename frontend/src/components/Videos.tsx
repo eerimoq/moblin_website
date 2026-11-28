@@ -15,7 +15,7 @@ export default function Videos() {
             <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
               {t("Videos")}
             </span>
-            <h2 class="text-4xl font-bold sm:text-[46px]">{t("See Moblin in action.")}</h2>
+            <h2 class="text-4xl font-bold sm:text-[46px]">{t("Help and inspiration.")}</h2>
           </div>
           <Button href={links.youtube} variant="ghost" class="self-start md:self-auto">
             <Icon name="youtube" class="size-[22px]" />
