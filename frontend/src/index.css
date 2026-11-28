@@ -150,7 +150,7 @@
   }
 }
 
-/* Looping "tap" on the app icon in the support card. */
+/* Looping "tap" on the app icon in the donate card. */
 @utility tap-hand {
   transform-origin: 33% 8%;
   animation: tap-press 1.6s ease-in-out infinite;

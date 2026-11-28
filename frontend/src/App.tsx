@@ -1,10 +1,10 @@
+import Donate from "./components/Donate";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
 import GetStarted from "./components/GetStarted";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Streamers from "./components/Streamers";
-import Support from "./components/Support";
 import Videos from "./components/Videos";
 
 export default function App() {
@@ -17,7 +17,7 @@ export default function App() {
         <Features />
         <Streamers />
         <Videos />
-        <Support />
+        <Donate />
       </main>
       <Footer />
     </>
