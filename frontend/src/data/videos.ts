@@ -13,6 +13,12 @@ export function videoUrl(video: Video): string {
 
 export const videos: Video[] = [
   {
+    id: "LvI8mal2Rk4",
+    kind: "short",
+    title: "Widget in the same place in every scene",
+    settings: ["scene-widget"],
+  },
+  {
     id: "biypDyBuCzw",
     kind: "video",
     title: "Use your iPhone as a webcam in OBS on Windows and Mac",

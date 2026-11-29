@@ -532,6 +532,7 @@ export const guides: Guide[] = [
         ),
       },
       { type: "h", text: t("Create a widget and add it to a scene") },
+      { type: "video", id: "LvI8mal2Rk4" },
       {
         type: "steps",
         items: [
