@@ -9,7 +9,30 @@ const base = existsSync("public/CNAME") ? "/" : "/moblin_website/";
 
 export default defineConfig({
   base,
-  plugins: [solid(), tailwindcss()],
+  plugins: [
+    solid(),
+    tailwindcss(),
+    {
+      name: "preload-fonts",
+      transformIndexHtml: {
+        order: "post",
+        handler: (_, { bundle }) =>
+          Object.keys(bundle ?? {})
+            .filter((name) => /\/(fredoka|nunito-sans)-latin-\d+-normal-[^/]+\.woff2$/.test(name))
+            .map((name) => ({
+              tag: "link",
+              attrs: {
+                rel: "preload",
+                href: base + name,
+                as: "font",
+                type: "font/woff2",
+                crossorigin: "",
+              },
+              injectTo: "head",
+            })),
+      },
+    },
+  ],
   server: {
     host: true,
     port: 5174,
