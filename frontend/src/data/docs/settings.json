@@ -1,6 +1,6 @@
 {
-  "commit": "6f9c3366d46355d2d932309ef7e5310a80462e0e",
-  "date": "2026-11-19",
+  "commit": "cf6976cb734a9a36c954241664c4a3c8cff18c90",
+  "date": "2026-11-30",
   "pages": [
     {
       "id": "settings",
@@ -1278,17 +1278,6 @@
           ]
         },
         {
-          "header": "Layout",
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Numeric input",
-              "default": "Off"
-            }
-          ]
-        },
-        {
           "header": null,
           "footer": null,
           "items": [
@@ -2172,17 +2161,6 @@
           ]
         },
         {
-          "header": "Widgets",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Widget",
-              "page": "scene-widget"
-            }
-          ]
-        },
-        {
           "header": "Video source",
           "footer": "Enable Override video stabilization to override Settings → Camera → Video stabilization in this scene.",
           "items": [
@@ -2256,22 +2234,11 @@
       ]
     },
     {
-      "id": "scene-widget",
+      "id": "widget",
       "title": "Widget",
-      "path": ["Settings", "Scenes", "Scene", "Widget"],
-      "parent": "scene",
+      "path": ["Settings", "Scenes", "Widget"],
+      "parent": "scenes",
       "sections": [
-        {
-          "header": "Layout",
-          "footer": "Use save/load layout to position a widget in the same place in multiple scenes. Alternatively, use a Scene widget to easily show the same widgets in multiple scenes.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Numeric input",
-              "default": "Off"
-            }
-          ]
-        },
         {
           "header": null,
           "footer": null,
@@ -2480,17 +2447,6 @@
             {
               "type": "setting",
               "label": "Color"
-            }
-          ]
-        },
-        {
-          "header": "Crop",
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "Off"
             }
           ]
         }
@@ -3698,124 +3654,6 @@
       ]
     },
     {
-      "id": "widget",
-      "title": "Widget",
-      "path": ["Settings", "Scenes", "Widget"],
-      "parent": "scenes",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Image",
-              "page": "image"
-            },
-            {
-              "type": "page",
-              "label": "Browser",
-              "page": "browser"
-            },
-            {
-              "type": "page",
-              "label": "Text",
-              "page": "text"
-            },
-            {
-              "type": "page",
-              "label": "Crop",
-              "page": "crop"
-            },
-            {
-              "type": "page",
-              "label": "Map",
-              "page": "map"
-            },
-            {
-              "type": "setting",
-              "label": "Scene"
-            },
-            {
-              "type": "page",
-              "label": "Slideshow",
-              "page": "slideshow"
-            },
-            {
-              "type": "page",
-              "label": "QR code",
-              "page": "qr-code"
-            },
-            {
-              "type": "page",
-              "label": "Alerts",
-              "page": "alerts"
-            },
-            {
-              "type": "page",
-              "label": "Video source",
-              "page": "video-source"
-            },
-            {
-              "type": "page",
-              "label": "Scoreboard",
-              "page": "scoreboard"
-            },
-            {
-              "type": "page",
-              "label": "VTuber",
-              "page": "vtuber"
-            },
-            {
-              "type": "page",
-              "label": "PNGTuber",
-              "page": "pngtuber"
-            },
-            {
-              "type": "page",
-              "label": "Snapshot",
-              "page": "widget-snapshot"
-            },
-            {
-              "type": "page",
-              "label": "Chat",
-              "page": "widget-chat"
-            },
-            {
-              "type": "page",
-              "label": "Chat emote combo",
-              "page": "chat-emote-combo"
-            },
-            {
-              "type": "page",
-              "label": "Wheel of luck",
-              "page": "wheel-of-luck"
-            },
-            {
-              "type": "page",
-              "label": "Bingo card",
-              "page": "bingo-card"
-            },
-            {
-              "type": "page",
-              "label": "Pomodoro timer",
-              "page": "pomodoro-timer"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "qr-code",
       "title": "QR code",
       "path": ["Settings", "Scenes", "Widget", "QR code"],
@@ -4152,8 +3990,8 @@
     {
       "id": "sound",
       "title": "Sound",
-      "path": ["Settings", "Scenes", "Widget", "Alerts", "Twitch", "Alert", "Sound"],
-      "parent": "alert",
+      "path": ["Settings", "Gimbal", "Sound"],
+      "parent": "gimbal",
       "sections": [
         {
           "header": null,
@@ -4171,7 +4009,7 @@
     {
       "id": "my-sounds",
       "title": "My sounds",
-      "path": ["Settings", "Scenes", "Widget", "Alerts", "Twitch", "Alert", "Sound", "My sounds"],
+      "path": ["Settings", "Gimbal", "Sound", "My sounds"],
       "parent": "sound",
       "sections": [
         {
@@ -4190,17 +4028,7 @@
     {
       "id": "my-sounds-sound",
       "title": "Sound",
-      "path": [
-        "Settings",
-        "Scenes",
-        "Widget",
-        "Alerts",
-        "Twitch",
-        "Alert",
-        "Sound",
-        "My sounds",
-        "Sound"
-      ],
+      "path": ["Settings", "Gimbal", "Sound", "My sounds", "Sound"],
       "parent": "my-sounds",
       "sections": [
         {
@@ -5875,6 +5703,11 @@
             {
               "type": "picker",
               "label": "Layout"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             }
           ]
         }
@@ -5995,12 +5828,14 @@
           "footer": null,
           "items": [
             {
-              "type": "setting",
-              "label": "Focus to break"
+              "type": "page",
+              "label": "Focus to break",
+              "page": "focus-to-break"
             },
             {
-              "type": "setting",
-              "label": "Break to focus"
+              "type": "page",
+              "label": "Break to focus",
+              "page": "break-to-focus"
             }
           ]
         },
@@ -6015,6 +5850,44 @@
             {
               "type": "setting",
               "label": "Break to focus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "focus-to-break",
+      "title": "Focus to break",
+      "path": ["Settings", "Scenes", "Widget", "Pomodoro timer", "Focus to break"],
+      "parent": "pomodoro-timer",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "My sounds",
+              "page": "my-sounds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "break-to-focus",
+      "title": "Break to focus",
+      "path": ["Settings", "Scenes", "Widget", "Pomodoro timer", "Break to focus"],
+      "parent": "pomodoro-timer",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "My sounds",
+              "page": "my-sounds"
             }
           ]
         }
@@ -6629,7 +6502,7 @@
         },
         {
           "header": null,
-          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses or sparkle.",
+          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef or poop.",
           "items": [
             {
               "type": "page",
@@ -7934,11 +7807,6 @@
             },
             {
               "type": "toggle",
-              "label": "Browser widgets",
-              "default": "On"
-            },
-            {
-              "type": "toggle",
               "label": "Bonding",
               "default": "On"
             },
@@ -8431,6 +8299,11 @@
               "type": "page",
               "label": "Message",
               "page": "message"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             },
             {
               "type": "setting",
@@ -9842,6 +9715,11 @@
             {
               "type": "picker",
               "label": "Layout"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             }
           ]
         },
@@ -9956,6 +9834,11 @@
               "label": "Layout"
             },
             {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
+            },
+            {
               "type": "note",
               "label": "⚠️ Selfie stick button does not work with Camera controls enabled."
             }
@@ -10065,6 +9948,11 @@
             {
               "type": "picker",
               "label": "Layout"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             }
           ]
         }
@@ -10186,6 +10074,11 @@
             {
               "type": "picker",
               "label": "Layout"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             }
           ]
         }
@@ -10307,6 +10200,11 @@
             {
               "type": "picker",
               "label": "Layout"
+            },
+            {
+              "type": "page",
+              "label": "Sound",
+              "page": "sound"
             },
             {
               "type": "setting",
@@ -10600,6 +10498,20 @@
             {
               "type": "picker",
               "label": "Wheel of luck"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Browser widget that plays the YouTube videos and Twitch clips viewers request, instead of its own page. Viewers can only request them while one is picked. Sign in to YouTube in Moblin's browser to play videos with your account. Create one in Settings → Scenes and add it to the scenes you stream with.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "Media share"
+            },
+            {
+              "type": "note",
+              "label": "⚠️ Configure the browser widget as audio and video only, with local only off."
             }
           ]
         },

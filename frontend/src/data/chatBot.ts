@@ -38,6 +38,9 @@ const reactions: [string, string][] = [
   ["rain", t("Trigger Apple rain reaction.")],
   ["glasses", t("Trigger glasses reaction.")],
   ["sparkle", t("Trigger sparkle reaction.")],
+  ["pope", t("Trigger pope reaction.")],
+  ["pizzachef", t("Trigger pizza chef reaction.")],
+  ["poop", t("Trigger poop reaction.")],
 ];
 
 export const commandGroups: CommandGroup[] = [

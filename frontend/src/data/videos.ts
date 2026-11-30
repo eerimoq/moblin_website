@@ -16,7 +16,7 @@ export const videos: Video[] = [
     id: "LvI8mal2Rk4",
     kind: "short",
     title: "Widget in the same place in every scene",
-    settings: ["scene-widget"],
+    settings: ["scene"],
   },
   {
     id: "biypDyBuCzw",

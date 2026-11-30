@@ -148,12 +148,15 @@ export const guides: Guide[] = [
             "Moderation: moderate your Twitch and Kick chat, and raid another channel when " +
               "you end the stream.",
           ),
-          t("Sound board: play sounds from the alerts sound library."),
+          t("Sound board: play the bundled sounds and your own from My sounds."),
           t(
             "Scene widgets: turn widgets in the current scene on and off and control timers, " +
               "scoreboards, wheel of luck, bingo cards and Pomodoro timers.",
           ),
-          t("Scene editor: move and resize the widgets of your scenes on top of the video."),
+          t(
+            "Scene editor: move, resize and crop the widgets of your scenes on top of the " +
+              "video.",
+          ),
           t("Stealth mode: shows a black screen, or an image you select, instead of the app."),
           t("Local overlays: shows or hides the on-screen status information."),
           t("Effects such as Movie, Gray scale, Pixellate, Blur faces and Beauty."),
@@ -543,8 +546,8 @@ export const guides: Guide[] = [
               "under Widgets.",
           ),
           t(
-            "Open the widget from the scene to set its alignment, position and size. Save " +
-              "layout and Load layout reuse a position in other scenes.",
+            "Place the widget with the Scene editor quick button. Its layout is per scene: " +
+              "Copy layout and Paste layout in its settings there reuse it in other scenes.",
           ),
         ],
       },
@@ -560,16 +563,24 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Tap a widget to select it, drag it to move it and drag its handle to resize it. " +
-              "It snaps to the edges and center of the video and to other widgets.",
+            "Tap a widget to select it, drag it to move it and drag a corner to resize it. " +
+              "It snaps to the edges and center of the video and to other widgets, and can be " +
+              "moved partly outside the video.",
           ),
           t(
-            "With a widget selected, the buttons show or hide it, change its alignment and " +
-              "layer, open its settings and remove it.",
+            "Drag the edge handles of an image, browser, map, QR code, video source or " +
+              "snapshot widget to crop it.",
           ),
           t(
-            "With no widget selected, the buttons switch, create and delete scenes and add " +
-              "widgets.",
+            "With a widget selected, the buttons show or hide it, change its layer, open its " +
+              "settings and remove it from the scene or delete it. Its settings start with " +
+              "the layout: alignment, position and size in pixels, and Copy layout and Paste " +
+              "layout.",
+          ),
+          t(
+            "With no widget selected, the buttons switch to or create a scene, enable or " +
+              "disable it, add or create a widget, select a widget, open the scene's settings " +
+              "and delete the scene.",
           ),
         ],
       },
@@ -929,6 +940,33 @@ export const guides: Guide[] = [
             " when it connects.",
         ),
       },
+      { type: "h", text: t("Let viewers tip to play videos") },
+      {
+        type: "steps",
+        items: [
+          t(
+            "Create a widget of type Browser in Settings → Scenes, set its Mode to Audio and " +
+              "video only, leave Local only off and add it to the scenes you stream with.",
+          ),
+          t("In Settings → Moblin Cloud, pick the widget under Media share."),
+          t(
+            "Turn on Media share in the dashboard and set the price per video and the longest" +
+              " video. Viewers can then share YouTube videos and Twitch clips from your page.",
+          ),
+          t(
+            "The videos play one at a time in the widget, instead of its own page. Pause and " +
+              "skip them in the dashboard's media share queue, which can also require you to " +
+              "approve every video before it plays.",
+          ),
+        ],
+      },
+      {
+        type: "tip",
+        text: t(
+          "Viewers can only share videos while Moblin is connected with a widget picked. Sign" +
+            " in to YouTube in Moblin's browser to play videos with your account.",
+        ),
+      },
       { type: "h", text: t("Test it and share your page") },
       {
         type: "steps",
@@ -989,7 +1027,14 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    related: ["moblin-cloud", "alerts", "alerts-moblin-cloud", "wheel-of-luck", "widget"],
+    related: [
+      "moblin-cloud",
+      "alerts",
+      "alerts-moblin-cloud",
+      "wheel-of-luck",
+      "browser",
+      "widget",
+    ],
   },
   {
     id: "chat-bot",
@@ -1617,8 +1662,8 @@ export const guides: Guide[] = [
       {
         type: "tip",
         text: t(
-          "Need more help? Settings → Help and support links to the Moblin Discord server " +
-            "and GitHub.",
+          "Need more help? Settings → Help and support has short videos of features and " +
+            "links to the Moblin Discord server and GitHub.",
         ),
       },
     ],
