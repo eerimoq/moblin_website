@@ -16,6 +16,7 @@ export const links = {
   chatBotHelp: "https://github.com/eerimoq/moblin/blob/main/docs/chat-bot-help.md",
   appPrivacyPolicy: "https://eerimoq.github.io/moblin/privacy-policy/en.html",
   sponsor: "https://github.com/sponsors/eerimoq",
+  shop: "https://shop.moblin.app",
   paypal: "https://paypal.me/MoblinIRL?country.x=SE&locale.x=en_US",
   twitch: "https://www.twitch.tv/eerimoq",
   youtube: "https://www.youtube.com/@erimo144",
@@ -24,10 +25,10 @@ export const links = {
 /** Section links, anchored to the home page so they work from every page. */
 export const navItems = [
   { label: t("Get started"), href: "/#get-started" },
-  { label: t("Features"), href: "/#features" },
   { label: t("Streamers"), href: "/#streamers" },
   { label: t("Videos"), href: "/#videos" },
   { label: t("Donate"), href: "/#donate" },
+  { label: t("Merch"), href: links.shop },
   { label: t("Docs"), href: "/docs/" },
 ] as const;
 

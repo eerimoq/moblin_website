@@ -29,7 +29,8 @@ export type IconName =
   | "gamepad"
   | "moblink"
   | "list"
-  | "video";
+  | "video"
+  | "bag";
 
 type Props = {
   name: IconName;
@@ -67,6 +68,10 @@ export default function Icon(props: Props) {
           <rect x="3" y="5" width="18" height="12" rx="2" />
           <path d="M8 21h8M12 17v4" />
           <circle cx="12" cy="11" r="2.5" />
+        </Match>
+        <Match when={props.name === "bag"}>
+          <path d="M5 8h14l-1 13H6L5 8Z" />
+          <path d="M9 10V6a3 3 0 0 1 6 0v4" />
         </Match>
         <Match when={props.name === "globe"}>
           <circle cx="12" cy="12" r="9" />

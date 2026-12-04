@@ -29,8 +29,8 @@ export default function Donate() {
           <div class="flex max-w-[560px] flex-col gap-4">
             <p class="text-lg text-ink-2">
               {t(
-                "Made by Erik and the Moblin community. Sponsor the project, send a tip, or just " +
-                  "drop by the stream and say hi.",
+                "Made by Erik and the Moblin community. Sponsor the project, send a tip, buy some merch, " +
+                  "or just drop by the stream and say hi.",
               )}
             </p>
             <div class="flex flex-col gap-4">
@@ -85,6 +85,10 @@ export default function Donate() {
             <Button href={links.sponsor} variant="ghost">
               <Icon name="github" class="size-5" />
               GitHub Sponsors
+            </Button>
+            <Button href={links.shop} variant="ghost">
+              <Icon name="bag" class="size-5" />
+              {t("Merch shop")}
             </Button>
             <Button href={links.twitch} variant={live() ? "live" : "ghost"}>
               <Show

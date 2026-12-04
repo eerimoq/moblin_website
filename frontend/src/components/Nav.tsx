@@ -5,6 +5,11 @@ import { t } from "../i18n";
 import Button from "./Button";
 import Icon from "./Icon";
 
+const isExternal = (href: string) => /^https?:/.test(href);
+
+const linkProps = (href: string) =>
+  isExternal(href) ? { href, target: "_blank", rel: "noopener" } : { href: asset(href) };
+
 export default function Nav() {
   const [open, setOpen] = createSignal(false);
 
@@ -15,10 +20,13 @@ export default function Nav() {
           <img src={asset("logos/logo-default.png")} alt="" class="h-9 w-auto" />
           <span class="font-display text-2xl font-bold">Moblin</span>
         </a>
-        <nav class="hidden items-center gap-8 md:flex" aria-label={t("Sections")}>
+        <nav class="hidden items-center gap-8 lg:flex" aria-label={t("Sections")}>
           <For each={navItems}>
             {(item) => (
-              <a href={asset(item.href)} class="font-bold text-ink-3 hover:text-ink">
+              <a
+                {...linkProps(item.href)}
+                class="font-bold whitespace-nowrap text-ink-3 hover:text-ink"
+              >
                 {item.label}
               </a>
             )}
@@ -30,7 +38,7 @@ export default function Nav() {
           </Button>
           <button
             type="button"
-            class="flex size-11 items-center justify-center rounded-full text-ink hover:bg-ghost md:hidden"
+            class="flex size-11 items-center justify-center rounded-full text-ink hover:bg-ghost lg:hidden"
             aria-label={open() ? t("Close menu") : t("Open menu")}
             aria-expanded={open() ? "true" : "false"}
             onClick={() => setOpen(!open())}
@@ -40,11 +48,11 @@ export default function Nav() {
         </div>
       </div>
       <Show when={open()}>
-        <nav class="border-t border-line bg-page px-5 py-3 md:hidden" aria-label={t("Sections")}>
+        <nav class="border-t border-line bg-page px-5 py-3 lg:hidden" aria-label={t("Sections")}>
           <For each={navItems}>
             {(item) => (
               <a
-                href={asset(item.href)}
+                {...linkProps(item.href)}
                 class="block rounded-xl px-3 py-3 text-lg font-bold text-ink-3 hover:bg-card"
                 onClick={() => setOpen(false)}
               >
