@@ -216,7 +216,6 @@
   "Messages only show up in chat? Pick an alerts widget under Settings → Moblin Cloud → Message, add it to the current scene and check that Moblin Cloud → Message is on in the widget.": "消息只显示在聊天里?请在 设置 → Moblin Cloud → 消息 中选择一个提醒小组件,将它添加到当前场景,并检查小组件中的 Moblin Cloud → 消息 是否已开启。",
   "Mobcam": "Mobcam",
   "Mobcam is not in the list of source types in OBS: the plugin is not installed where OBS looks for it. Install it again and restart OBS Studio.": "OBS 的来源类型列表中没有 Mobcam：插件没有安装在 OBS 查找的位置。请重新安装并重启 OBS Studio。",
-  "Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video.": "Mobcam 流使用 mobcam:// URL,向导会设置 H.265/HEVC 视频。",
   "Mobcam: the phone as a USB camera": "Mobcam:把手机变成 USB 摄像头",
   "Moblin": "Moblin",
   "Moblin Cloud gives you a tip page on cloud.moblin.app. Viewers tip you there in the ways you turn on, and Moblin shows it on stream. The money goes straight to your PayPal or Stripe account.": "Moblin Cloud 会在 cloud.moblin.app 上为你提供一个打赏页面。观众可通过你开启的方式在那里打赏，Moblin 会在直播中显示。钱会直接进入你的 PayPal 或 Stripe 账户。",

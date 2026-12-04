@@ -216,7 +216,6 @@
   "Messages only show up in chat? Pick an alerts widget under Settings → Moblin Cloud → Message, add it to the current scene and check that Moblin Cloud → Message is on in the widget.": "메시지가 채팅에만 보이나요? 설정 → Moblin Cloud → 메시지에서 알림 위젯을 선택하고 현재 씬에 추가한 뒤, 위젯에서 Moblin Cloud → 메시지가 켜져 있는지 확인하세요.",
   "Mobcam": "Mobcam",
   "Mobcam is not in the list of source types in OBS: the plugin is not installed where OBS looks for it. Install it again and restart OBS Studio.": "OBS 소스 유형 목록에 Mobcam이 없음: 플러그인이 OBS가 찾는 위치에 설치되어 있지 않습니다. 다시 설치하고 OBS Studio를 재시작하세요.",
-  "Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video.": "Mobcam 스트림은 mobcam:// URL을 사용하며, 마법사가 H.265/HEVC 비디오로 설정해요.",
   "Mobcam: the phone as a USB camera": "Mobcam: 휴대폰을 USB 카메라로",
   "Moblin": "Moblin",
   "Moblin Cloud gives you a tip page on cloud.moblin.app. Viewers tip you there in the ways you turn on, and Moblin shows it on stream. The money goes straight to your PayPal or Stripe account.": "Moblin Cloud는 cloud.moblin.app에 나만의 팁 페이지를 만들어 줘요. 시청자는 내가 켜 둔 방법으로 팁을 보내고, Moblin이 방송에 보여 줘요. 돈은 내 PayPal 또는 Stripe 계정으로 바로 들어가요.",

@@ -216,7 +216,6 @@
   "Messages only show up in chat? Pick an alerts widget under Settings → Moblin Cloud → Message, add it to the current scene and check that Moblin Cloud → Message is on in the widget.": "Повідомлення видно лише в чаті? Виберіть віджет сповіщень у Налаштування → Moblin Cloud → Повідомлення, додайте його до поточної сцени та перевірте, що Moblin Cloud → Повідомлення увімкнено у віджеті.",
   "Mobcam": "Mobcam",
   "Mobcam is not in the list of source types in OBS: the plugin is not installed where OBS looks for it. Install it again and restart OBS Studio.": "Mobcam немає у списку типів джерел в OBS: плагін встановлено не там, де його шукає OBS. Установіть його знову й перезапустіть OBS Studio.",
-  "Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video.": "Стріми Mobcam використовують URL mobcam://, а майстер налаштування встановлює відео H.265/HEVC.",
   "Mobcam: the phone as a USB camera": "Mobcam: телефон як USB-камера",
   "Moblin": "Moblin",
   "Moblin Cloud gives you a tip page on cloud.moblin.app. Viewers tip you there in the ways you turn on, and Moblin shows it on stream. The money goes straight to your PayPal or Stripe account.": "Moblin Cloud дає тобі сторінку донатів на cloud.moblin.app. Глядачі надсилають там донати тими способами, які ти ввімкнув, а Moblin показує їх у стрімі. Гроші йдуть прямо на твій акаунт PayPal або Stripe.",

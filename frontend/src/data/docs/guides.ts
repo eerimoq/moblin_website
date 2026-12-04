@@ -1501,7 +1501,6 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video."),
           t(
             "For the lowest latency, set Settings → Camera → Video stabilization to Off and " +
               "Settings → Debug → Builtin audio and video delay to 0.",

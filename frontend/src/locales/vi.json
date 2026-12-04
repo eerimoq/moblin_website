@@ -216,7 +216,6 @@
   "Messages only show up in chat? Pick an alerts widget under Settings → Moblin Cloud → Message, add it to the current scene and check that Moblin Cloud → Message is on in the widget.": "Tin nhắn chỉ hiện trong chat? Hãy chọn một widget cảnh báo tại Cài đặt → Moblin Cloud → Tin nhắn, thêm nó vào scene hiện tại và kiểm tra Moblin Cloud → Tin nhắn đã bật trong widget.",
   "Mobcam": "Mobcam",
   "Mobcam is not in the list of source types in OBS: the plugin is not installed where OBS looks for it. Install it again and restart OBS Studio.": "Mobcam không có trong danh sách loại nguồn của OBS: plugin chưa được cài ở nơi OBS tìm. Hãy cài lại và khởi động lại OBS Studio.",
-  "Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video.": "Stream Mobcam dùng URL mobcam://, và trình hướng dẫn đặt video H.265/HEVC.",
   "Mobcam: the phone as a USB camera": "Mobcam: điện thoại thành camera USB",
   "Moblin": "Moblin",
   "Moblin Cloud gives you a tip page on cloud.moblin.app. Viewers tip you there in the ways you turn on, and Moblin shows it on stream. The money goes straight to your PayPal or Stripe account.": "Moblin Cloud cho bạn một trang tip trên cloud.moblin.app. Người xem gửi tip ở đó theo các cách bạn bật, và Moblin hiển thị trên stream. Tiền đi thẳng vào tài khoản PayPal hoặc Stripe của bạn.",

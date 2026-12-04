@@ -216,7 +216,6 @@
   "Messages only show up in chat? Pick an alerts widget under Settings → Moblin Cloud → Message, add it to the current scene and check that Moblin Cloud → Message is on in the widget.": "Mesajlar sadece sohbette mi görünüyor? Ayarlar → Moblin Cloud → Mesaj altından bir uyarı widget'ı seç, mevcut sahneye ekle ve widget'ta Moblin Cloud → Mesaj'ın açık olduğunu kontrol et.",
   "Mobcam": "Mobcam",
   "Mobcam is not in the list of source types in OBS: the plugin is not installed where OBS looks for it. Install it again and restart OBS Studio.": "Mobcam, OBS'deki kaynak türleri listesinde yok: eklenti OBS'nin aradığı yere kurulmamış. Yeniden kur ve OBS Studio'yu yeniden başlat.",
-  "Mobcam streams use a mobcam:// URL, and the wizard sets H.265/HEVC video.": "Mobcam yayınları mobcam:// URL'si kullanır ve sihirbaz H.265/HEVC videoyu ayarlar.",
   "Mobcam: the phone as a USB camera": "Mobcam: telefon USB kamera olarak",
   "Moblin": "Moblin",
   "Moblin Cloud gives you a tip page on cloud.moblin.app. Viewers tip you there in the ways you turn on, and Moblin shows it on stream. The money goes straight to your PayPal or Stripe account.": "Moblin Cloud sana cloud.moblin.app'te bir bahşiş sayfası verir. İzleyiciler orada açtığın yollarla bahşiş gönderir ve Moblin bunu yayında gösterir. Para doğrudan PayPal veya Stripe hesabına gider.",
