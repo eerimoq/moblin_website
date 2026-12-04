@@ -19,6 +19,11 @@ export const videos: Video[] = [
     settings: ["scene"],
   },
   {
+    id: "Gr7XZjh0Mts",
+    kind: "video",
+    title: "10,000 commits of Moblin",
+  },
+  {
     id: "biypDyBuCzw",
     kind: "video",
     title: "Use your iPhone as a webcam in OBS on Windows and Mac",
