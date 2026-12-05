@@ -37,7 +37,7 @@ export default function Videos() {
                 class={
                   row.kind === "short"
                     ? "grid grid-cols-2 gap-5 sm:grid-cols-4"
-                    : "-mx-5 flex snap-x snap-mandatory scroll-px-5 items-start gap-5 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8"
+                    : "grid gap-5 sm:grid-cols-2"
                 }
               >
                 <For
@@ -46,13 +46,7 @@ export default function Videos() {
                     .slice(0, row.kind === "short" ? 4 : undefined)}
                 >
                   {(video) => (
-                    <li
-                      class={
-                        row.kind === "short"
-                          ? ""
-                          : "w-[min(480px,calc(100vw-40px))] shrink-0 snap-start"
-                      }
-                    >
+                    <li>
                       <VideoCard video={video} />
                     </li>
                   )}
