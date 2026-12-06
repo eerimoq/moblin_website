@@ -1,5 +1,6 @@
 import type { CardId } from "../../cardArt";
 import { t } from "../../i18n";
+import { links } from "../links";
 
 export type GuideBlock =
   | { type: "p"; text: string }
@@ -502,6 +503,10 @@ export const guides: Guide[] = [
               "the streamer's URLs as Streamer URL instead.",
           ),
         ],
+      },
+      {
+        type: "links",
+        items: [{ text: t("Get Moblink for Android on Google Play"), url: links.moblinkAndroid }],
       },
       {
         type: "tip",
@@ -1425,7 +1430,7 @@ export const guides: Guide[] = [
         items: [
           {
             text: t("Download the Mobcam OBS Plugin for macOS, Windows and Linux"),
-            url: "https://github.com/eerimoq/mobcam/releases/latest",
+            url: links.mobcamRelease,
           },
         ],
       },

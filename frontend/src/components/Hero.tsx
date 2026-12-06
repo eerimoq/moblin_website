@@ -193,6 +193,13 @@ export default function Hero() {
                   {t("Join the TestFlight beta")}
                 </a>
               ),
+            })}{" "}
+            {tRich("On a Mac, or looking for Moblink or the Mobcam plugin? {link}.", {
+              link: (
+                <a href="#download" class="text-leaf hover:text-leaf-bright">
+                  {t("See all downloads")}
+                </a>
+              ),
             })}
           </p>
         </div>

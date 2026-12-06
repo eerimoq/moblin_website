@@ -1,4 +1,5 @@
 import Donate from "./components/Donate";
+import Download from "./components/Download";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
 import GetStarted from "./components/GetStarted";
@@ -14,6 +15,7 @@ export default function App() {
       <main>
         <Hero />
         <GetStarted />
+        <Download />
         <Features />
         <Streamers />
         <Videos />

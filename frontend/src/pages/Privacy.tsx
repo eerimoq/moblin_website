@@ -33,7 +33,7 @@ export default function Privacy() {
             <h1 class="text-[40px] leading-[1.05] font-bold text-balance text-ink sm:text-6xl">
               Privacy policy
             </h1>
-            <p class="text-[15px] text-muted">Last updated 18 November 2026.</p>
+            <p class="text-[15px] text-muted">Last updated 6 December 2026.</p>
             <p>
               This policy covers the website moblin.app, its pages and the backend at api.moblin.app
               that the website and the Moblin app talk to. The Moblin app itself has its{" "}
@@ -144,9 +144,9 @@ export default function Privacy() {
               </li>
             </ul>
             <p>
-              Links to YouTube, Twitch, Kick, Discord, GitHub, the App Store, PayPal and other sites
-              contact those sites only when you follow them, and their own privacy policies apply
-              there.
+              Links to YouTube, Twitch, Kick, Discord, GitHub, the App Store, Google Play, PayPal
+              and other sites contact those sites only when you follow them, and their own privacy
+              policies apply there.
             </p>
           </Section>
 

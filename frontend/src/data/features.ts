@@ -77,7 +77,9 @@ export const steps = [
   {
     mascot: "default",
     title: t("Install Moblin"),
-    text: t("Free on the App Store for iPhone and iPad. Nothing to sign up for."),
+    text: t(
+      "Free on the App Store for iPhone and iPad, and as a download for Mac. Nothing to sign up for.",
+    ),
   },
   {
     mascot: "looking",

@@ -1,6 +1,6 @@
 import { createSignal, For, Show } from "solid-js";
 import { asset } from "../asset";
-import { links, navItems } from "../data/links";
+import { navItems } from "../data/links";
 import { t } from "../i18n";
 import Button from "./Button";
 import Icon from "./Icon";
@@ -33,7 +33,7 @@ export default function Nav() {
           </For>
         </nav>
         <div class="flex items-center gap-2">
-          <Button href={links.appStore} size="sm">
+          <Button href={asset("/#download")} size="sm">
             {t("Download")}
           </Button>
           <button

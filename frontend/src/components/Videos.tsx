@@ -8,7 +8,7 @@ import { t } from "../i18n";
 
 export default function Videos() {
   return (
-    <section id="videos" class="pt-10 pb-24">
+    <section id="videos" class="bg-band pt-10 pb-24">
       <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-5 sm:px-8">
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
           <div class="flex max-w-[640px] flex-col gap-2.5">
