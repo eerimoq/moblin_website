@@ -1,6 +1,7 @@
-import { For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import CopyButton from "../components/CopyButton";
 import Footer from "../components/Footer";
+import Icon from "../components/Icon";
 import Mascot from "../components/Mascot";
 import Nav from "../components/Nav";
 import { commandGroups } from "../data/chatBot";
@@ -17,7 +18,53 @@ function Command(props: { text: string }) {
   );
 }
 
+function FilterBox(props: { query: string; onInput: (query: string) => void }) {
+  return (
+    <label class="relative flex w-full items-center">
+      <span class="sr-only">{t("Filter commands")}</span>
+      <Icon name="search" class="pointer-events-none absolute left-4 size-5 text-muted" />
+      <input
+        type="text"
+        enterkeyhint="search"
+        value={props.query}
+        onInput={(event) => props.onInput(event.currentTarget.value)}
+        placeholder={t("Filter commands")}
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        class="h-14 w-full rounded-2xl border-[1.5px] border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
+      />
+      <Show when={props.query}>
+        <button
+          type="button"
+          class="absolute right-2 flex size-10 items-center justify-center rounded-xl text-muted hover:bg-ghost hover:text-ink"
+          aria-label={t("Clear search")}
+          onClick={() => props.onInput("")}
+        >
+          <Icon name="close" class="size-5" />
+        </button>
+      </Show>
+    </label>
+  );
+}
+
 export default function ChatBot() {
+  const [query, setQuery] = createSignal("");
+  const groups = createMemo(() => {
+    const words = query().toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      return commandGroups;
+    }
+    return commandGroups
+      .map((group) => ({
+        ...group,
+        commands: group.commands.filter((c) => {
+          const haystack = `${group.title} ${c.command} ${c.text}`.toLowerCase();
+          return words.every((word) => haystack.includes(word));
+        }),
+      }))
+      .filter((group) => group.commands.length > 0);
+  });
   return (
     <>
       <Nav />
@@ -55,7 +102,13 @@ export default function ChatBot() {
 
         <section class="bg-band py-16 lg:py-20">
           <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-5 sm:px-8">
-            <For each={commandGroups}>
+            <FilterBox query={query()} onInput={setQuery} />
+            <Show when={groups().length === 0}>
+              <p class="text-ink-2" role="status">
+                {t("No results for “{query}”", { query: query().trim() })}
+              </p>
+            </Show>
+            <For each={groups()}>
               {(group) => (
                 <div class="flex flex-col gap-4 rounded-3xl border-[1.5px] border-line bg-card p-6 sm:p-8">
                   <h2 class="text-[23px] font-semibold">{group.title}</h2>
