@@ -13,6 +13,11 @@ export function videoUrl(video: Video): string {
 
 export const videos: Video[] = [
   {
+    id: "2nCTa-3D9vM",
+    kind: "short",
+    title: "Reactions in Moblin",
+  },
+  {
     id: "LvI8mal2Rk4",
     kind: "short",
     title: "Widget in the same place in every scene",

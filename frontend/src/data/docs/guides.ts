@@ -174,6 +174,7 @@ export const guides: Guide[] = [
           t("Effects such as Movie, Gray scale, Pixellate, Blur faces and Beauty."),
         ],
       },
+      { type: "video", id: "2nCTa-3D9vM" },
       { type: "h", text: t("Zoom and scene controls") },
       { type: "video", id: "5v07BwaDe0s" },
       {
