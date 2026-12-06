@@ -978,6 +978,10 @@ class Extractor:
 
         def build_view(child, child_section):
             self.walk(view, scope, child, child_section, [view], file=file)
+            footers = [clean(s) for name, value in arguments if name == "footers" for s in strings_in(value)]
+            footers = dedupe([footer for footer in footers if footer])
+            if footers:
+                child["sections"].insert(0, {"header": None, "footer": "\n\n".join(footers), "items": []})
 
         if label is not None and static:
             self.label_toggle(label, title, section, context)

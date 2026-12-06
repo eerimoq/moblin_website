@@ -38,8 +38,8 @@ export const guides: Guide[] = [
           t("Tap the gear icon in the control bar to open Settings."),
           t("Go to Settings → Streams and tap Create."),
           t(
-            "Pick the platform: Twitch, Kick, YouTube, SOOP or OBS, Mobcam to use the phone " +
-              "as a USB camera, or Custom for any other server.",
+            "Pick the platform: Twitch, Kick, YouTube, SOOP, OBS or doink.tv, Mobcam to use " +
+              "the phone as a USB camera, or Custom for any other server.",
           ),
           t(
             "Fill in the platform page and tap Next. Logging in is optional but simplifies " +
@@ -58,6 +58,7 @@ export const guides: Guide[] = [
             "Moblin → BELABOX cloud → OBS → platform: bonding, through a paid third-party " +
               "service.",
           ),
+          t("Moblin → doink.tv → platform: bonding, through a third-party service."),
           t("Moblin → platform: direct, often unstable on a bad connection."),
           t("Moblin → My server(s) → platform: the most flexible setup."),
         ],
@@ -94,7 +95,7 @@ export const guides: Guide[] = [
         ),
       },
     ],
-    related: ["streams", "stream", "stream-video", "settings"],
+    related: ["streams", "stream", "stream-video", "doink-tv", "settings"],
   },
   {
     id: "quick-buttons",
@@ -151,8 +152,18 @@ export const guides: Guide[] = [
           ),
           t("Sound board: play the bundled sounds and your own from My sounds."),
           t(
-            "Scene widgets: turn widgets in the current scene on and off and control timers, " +
-              "scoreboards, wheel of luck, bingo cards and Pomodoro timers.",
+            "Scene widgets: turn widgets in the current scene on and off, open their " +
+              "settings and control timers, scoreboards, wheel of luck, bingo cards and " +
+              "Pomodoro timers.",
+          ),
+          t(
+            "Widget controls: only the controls and status of the enabled widgets in the " +
+              "current scene that have any.",
+          ),
+          t(
+            "Reactions: trigger Apple reactions, with the front camera on iOS 17 and later, " +
+              "and Moblin reactions such as glasses, sparkle and clown on faces in the " +
+              "scene's video source.",
           ),
           t(
             "Scene editor: move, resize and crop the widgets of your scenes on top of the " +
@@ -539,6 +550,13 @@ export const guides: Guide[] = [
             " a video source and the widgets to add.",
         ),
       },
+      {
+        type: "p",
+        text: t(
+          "On Mac, Settings → Screen captures adds displays, applications and windows as " +
+            "video sources for scenes and widgets.",
+        ),
+      },
       { type: "h", text: t("Create a widget and add it to a scene") },
       { type: "video", id: "LvI8mal2Rk4" },
       {
@@ -587,6 +605,12 @@ export const guides: Guide[] = [
               "disable it, add or create a widget, select a widget, open the scene's settings " +
               "and delete the scene.",
           ),
+          t("The undo button takes back the latest layout changes."),
+          t(
+            "Widgets shown through a Scene widget are edited in the same way, and change in " +
+              "the scene they belong to. Each Scene widget has its own outline color. Select " +
+              "one and tap + to add widgets to its scene.",
+          ),
         ],
       },
       { type: "h", text: t("Widget types") },
@@ -630,6 +654,7 @@ export const guides: Guide[] = [
       "image",
       "browser",
       "video-source",
+      "screen-captures",
       "scene-switching",
       "auto-scene-switchers",
       "disconnect-protection",
@@ -714,7 +739,10 @@ export const guides: Guide[] = [
               "platforms you are logged in to (Twitch and Kick).",
           ),
           t("The Scrollable chat quick button lets you scroll the on-screen chat."),
-          t("To show chat on stream, add a Chat widget to a scene."),
+          t(
+            "To show chat on stream, add a Chat widget to a scene. It shows up to 10 " +
+              "messages, with animated emotes when turned on with Show all settings.",
+          ),
         ],
       },
       { type: "h", text: t("Appearance and layout") },
@@ -1087,7 +1115,10 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("Custom commands: !moblin custom <name> sends a configured text to chat."),
+          t(
+            "Custom commands: !moblin custom <name> sends a configured text to chat. Turn on " +
+              "Create alias when creating one to let users send !<name> instead.",
+          ),
           t("Aliases: replace a short command with a longer one."),
           t(
             "!moblin ai ask <question> needs an OpenAI compatible service (base URL, API key " +
@@ -1325,6 +1356,10 @@ export const guides: Guide[] = [
               " (SRT 4000, SRTLA 5000), RIST server (6500) and WHIP server (8310).",
           ),
           t("Clients that pull from a server: SRT client, RTSP client and WHEP client."),
+          t(
+            "On Mac, Mobcam client receives video and audio from an iPhone or iPad running " +
+              "Moblin over a USB cable, as a video source and mic.",
+          ),
         ],
       },
       { type: "h", text: t("Receive a stream") },
@@ -1395,6 +1430,7 @@ export const guides: Guide[] = [
       "srt-client",
       "rtsp-client",
       "whep-client",
+      "mobcam-client",
       "talkback",
       "dji-devices",
       "dji-device",

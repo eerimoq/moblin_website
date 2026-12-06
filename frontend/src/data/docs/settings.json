@@ -1,6 +1,6 @@
 {
-  "commit": "cf6976cb734a9a36c954241664c4a3c8cff18c90",
-  "date": "2026-11-30",
+  "commit": "8333e986e0c4f743bcc11630d211594e24b04240",
+  "date": "2026-12-06",
   "pages": [
     {
       "id": "settings",
@@ -98,6 +98,11 @@
               "type": "page",
               "label": "Media players",
               "page": "media-players"
+            },
+            {
+              "type": "page",
+              "label": "Screen captures",
+              "page": "screen-captures"
             },
             {
               "type": "page",
@@ -410,6 +415,11 @@
               "type": "page",
               "label": "Open Streaming Platform",
               "page": "open-streaming-platform"
+            },
+            {
+              "type": "page",
+              "label": "doink.tv",
+              "page": "doink-tv"
             }
           ]
         },
@@ -557,6 +567,18 @@
               "label": "Implementation",
               "options": ["Moblin", "Official"],
               "default": "Moblin"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "\"Experimental\" drops duplicate SRT acknowledgements received on multiple connections.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "SRTLA implementation",
+              "options": ["Classic", "Experimental"],
+              "default": "Classic"
             }
           ]
         }
@@ -1278,6 +1300,24 @@
           ]
         },
         {
+          "header": "Layout",
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "X"
+            },
+            {
+              "type": "setting",
+              "label": "Y"
+            },
+            {
+              "type": "setting",
+              "label": "Size"
+            }
+          ]
+        },
+        {
           "header": null,
           "footer": null,
           "items": [
@@ -1845,6 +1885,63 @@
       ]
     },
     {
+      "id": "doink-tv",
+      "title": "doink.tv",
+      "path": ["Settings", "Streams", "Stream", "doink.tv"],
+      "parent": "stream",
+      "sections": [
+        {
+          "header": "Stream",
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Title"
+            }
+          ]
+        },
+        {
+          "header": "SRT",
+          "footer": null,
+          "items": [
+            {
+              "type": "picker",
+              "label": "Region"
+            }
+          ]
+        },
+        {
+          "header": "Fallback",
+          "footer": "Keeps your stream online for this long when you disconnect.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled"
+            },
+            {
+              "type": "picker",
+              "label": "Duration"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Ends the doink.tv fallback.",
+          "items": []
+        },
+        {
+          "header": "Multi streaming",
+          "footer": "Up to … destinations can be enabled at the same time.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Multi streaming"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "background-streaming",
       "title": "Background streaming",
       "path": ["Settings", "Streams", "Stream", "Background streaming"],
@@ -2165,9 +2262,9 @@
           "footer": "Enable Override video stabilization to override Settings → Camera → Video stabilization in this scene.",
           "items": [
             {
-              "type": "setting",
+              "type": "page",
               "label": "Name",
-              "description": "The ultra wide camera does not perform well in low light conditions. Likewise, the auto cameras do not perform well when zoom is 0.5-1.0x since the ultra wide camera will be used.\n\nAuto cameras use more energy as multiple cameras are powered on, even if only one is used at a time. This allows the phone to quickly change camera when zooming."
+              "page": "name"
             },
             {
               "type": "picker",
@@ -2228,6 +2325,892 @@
             {
               "type": "setting",
               "label": "Background"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "title": "Name",
+      "path": ["Settings", "Scenes", "Scene", "Name"],
+      "parent": "scene",
+      "sections": [
+        {
+          "header": null,
+          "footer": "The ultra wide camera does not perform well in low light conditions. Likewise, the auto cameras do not perform well when zoom is 0.5-1.0x since the ultra wide camera will be used.\n\nAuto cameras use more energy as multiple cameras are powered on, even if only one is used at a time. This allows the phone to quickly change camera when zooming.",
+          "items": []
+        },
+        {
+          "header": null,
+          "footer": "A window is captured until it is closed. Select a window again to capture another one.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "Type",
+              "options": ["Display", "Application", "Window"],
+              "default": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Application"
+            },
+            {
+              "type": "picker",
+              "label": "Window"
+            },
+            {
+              "type": "toggle",
+              "label": "Show cursor",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The iPhone or iPad to receive from. Any connects to the first one found.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "picker",
+              "label": "Device"
+            }
+          ]
+        },
+        {
+          "header": "Shortcut",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Ingests",
+              "page": "ingests"
+            },
+            {
+              "type": "page",
+              "label": "Screen captures",
+              "page": "screen-captures"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ingests",
+      "title": "Ingests",
+      "path": ["Settings", "Ingests"],
+      "parent": "settings",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "RTMP server",
+              "page": "rtmp-server"
+            },
+            {
+              "type": "page",
+              "label": "SRT(LA) server",
+              "page": "srt-la-server"
+            },
+            {
+              "type": "page",
+              "label": "SRT client",
+              "page": "srt-client"
+            },
+            {
+              "type": "page",
+              "label": "RIST server",
+              "page": "rist-server"
+            },
+            {
+              "type": "page",
+              "label": "RTSP client",
+              "page": "rtsp-client"
+            },
+            {
+              "type": "page",
+              "label": "WHIP server",
+              "page": "whip-server"
+            },
+            {
+              "type": "page",
+              "label": "WHEP client",
+              "page": "whep-client"
+            },
+            {
+              "type": "page",
+              "label": "Mobcam client",
+              "page": "mobcam-client"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Decode ingested video on the CPU instead of using the hardware video decoder. Uses more CPU, battery and generates more heat, but can decode video the hardware decoder does not support and allows decoding more streams at the same time.\n\nOnly enable this if hardware video decoding does not work.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Software video decoding",
+              "default": "Off"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtmp-server",
+      "title": "RTMP server",
+      "path": ["Settings", "Ingests", "RTMP server"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "The RTMP server allows Moblin to receive video streams over the network. This allows the use of some drones and other cameras as sources."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "note",
+              "label": "Disable the RTMP server to change its settings."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The TCP port the RTMP server listens for RTMP publishers on.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Port"
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": "Each stream can receive video from one RTMP publisher, typically a drone.",
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "rtmp-server-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtmp-server-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "RTMP server", "Stream"],
+      "parent": "rtmp-server",
+      "sections": [
+        {
+          "header": null,
+          "footer": "The stream name is shown in the list of cameras in scene settings.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            },
+            {
+              "type": "setting",
+              "label": "Stream key"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 2000 ms by default."
+            }
+          ]
+        },
+        {
+          "header": "Publish URLs",
+          "footer": "Enter one of the URLs into the RTMP publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "URLs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "srt-la-server",
+      "title": "SRT(LA) server",
+      "path": ["Settings", "Ingests", "SRT(LA) server"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "note",
+              "label": "Disable the SRT(LA) server to change its settings."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The UDP port the SRT(LA) server listens for SRT publishers on.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "SRT port"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The UDP port the SRT(LA) server listens for SRTLA publishers on.\n\nThe UDP port … will also be used.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "SRTLA port"
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": "Each stream can receive video from one SRT(LA) publisher.",
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "srt-la-server-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "srt-la-server-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "SRT(LA) server", "Stream"],
+      "parent": "srt-la-server",
+      "sections": [
+        {
+          "header": null,
+          "footer": "The stream name is shown in the list of cameras in scene settings.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            },
+            {
+              "type": "setting",
+              "label": "Stream id"
+            }
+          ]
+        },
+        {
+          "header": "Publish URLs",
+          "footer": "Enter one of the URLs into the SRT(LA) publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "SRT URLs"
+            },
+            {
+              "type": "setting",
+              "label": "SRTLA URLs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "srt-client",
+      "title": "SRT client",
+      "path": ["Settings", "Ingests", "SRT client"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": "Streams",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "srt-client-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "srt-client-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "SRT client", "Stream"],
+      "parent": "srt-client",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "URL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rist-server",
+      "title": "RIST server",
+      "path": ["Settings", "Ingests", "RIST server"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "The RIST server allows Moblin to receive video streams over the network."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "note",
+              "label": "Disable the RIST server to change its settings."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The UDP port the RIST server listens for RIST publishers on.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Port"
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": "Each stream can receive video from one RIST publisher.",
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "rist-server-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rist-server-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "RIST server", "Stream"],
+      "parent": "rist-server",
+      "sections": [
+        {
+          "header": null,
+          "footer": "The stream name is shown in the list of cameras in scene settings.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The virtual destination port for this stream.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Virtual port"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 2000 ms by default."
+            }
+          ]
+        },
+        {
+          "header": "Publish URLs",
+          "footer": "Enter one of the URLs into the RIST publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "URLs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtsp-client",
+      "title": "RTSP client",
+      "path": ["Settings", "Ingests", "RTSP client"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": "Streams",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "rtsp-client-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rtsp-client-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "RTSP client", "Stream"],
+      "parent": "rtsp-client",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "URL"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "picker",
+              "label": "Transport",
+              "options": ["RTP/RTSP/TCP", "RTP/UDP"],
+              "default": "RTP/RTSP/TCP"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 2000 ms by default."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whip-server",
+      "title": "WHIP server",
+      "path": ["Settings", "Ingests", "WHIP server"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "The WHIP server allows Moblin to receive video streams over the network."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "note",
+              "label": "Disable the WHIP server to change its settings."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The TCP port the WHIP server listens for WHIP streams on.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Port"
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "whip-server-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whip-server-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "WHIP server", "Stream"],
+      "parent": "whip-server",
+      "sections": [
+        {
+          "header": null,
+          "footer": "The stream name is shown in the list of cameras in scene settings.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            },
+            {
+              "type": "setting",
+              "label": "Stream key"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 100 ms by default."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Sync timestamps",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": "Publish URLs",
+          "footer": "Enter one of the URLs into the WHIP publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "URLs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whep-client",
+      "title": "WHEP client",
+      "path": ["Settings", "Ingests", "WHEP client"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "The WHEP client allows Moblin to receive video streams from a WHEP endpoint."
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "whep-client-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whep-client-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "WHEP client", "Stream"],
+      "parent": "whep-client",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "URL"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 100 ms by default."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Sync timestamps",
+              "default": "On"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobcam-client",
+      "title": "Mobcam client",
+      "path": ["Settings", "Ingests", "Mobcam client"],
+      "parent": "ingests",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "The Mobcam client allows Moblin to receive video and audio from an iPhone or iPad running Moblin, connected to this computer with a USB cable. Set the stream URL to mobcam://localhost:7790 in Moblin on the iPhone or iPad."
+            }
+          ]
+        },
+        {
+          "header": "Streams",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Stream",
+              "page": "mobcam-client-stream"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobcam-client-stream",
+      "title": "Stream",
+      "path": ["Settings", "Ingests", "Mobcam client", "Stream"],
+      "parent": "mobcam-client",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The iPhone or iPad to receive from. Any connects to the first one found.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "Device"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The port in the stream URL in Moblin on the iPhone or iPad. 7790 by default.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Port"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The higher, the lower risk of stuttering.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Latency",
+              "description": "5 or more milliseconds. 100 ms by default."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen-captures",
+      "title": "Screen captures",
+      "path": ["Settings", "Screen captures"],
+      "parent": "settings",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "Use a display, an application or a window as video source in scenes and widgets."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Screen capture",
+              "page": "screen-capture"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screen-capture",
+      "title": "Screen capture",
+      "path": ["Settings", "Screen captures", "Screen capture"],
+      "parent": "screen-captures",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "A window is captured until it is closed. Select a window again to capture another one.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "Type",
+              "options": ["Display", "Application", "Window"],
+              "default": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Application"
+            },
+            {
+              "type": "picker",
+              "label": "Window"
+            },
+            {
+              "type": "toggle",
+              "label": "Show cursor",
+              "default": "On"
             }
           ]
         }
@@ -4776,8 +5759,9 @@
           "footer": null,
           "items": [
             {
-              "type": "setting",
-              "label": "Video source"
+              "type": "page",
+              "label": "Video source",
+              "page": "video-source-video-source"
             }
           ]
         },
@@ -4821,6 +5805,74 @@
               "type": "page",
               "label": "Effect",
               "page": "effect"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "video-source-video-source",
+      "title": "Video source",
+      "path": ["Settings", "Scenes", "Widget", "Video source", "Video source"],
+      "parent": "video-source",
+      "sections": [
+        {
+          "header": null,
+          "footer": "A window is captured until it is closed. Select a window again to capture another one.",
+          "items": [
+            {
+              "type": "picker",
+              "label": "Type",
+              "options": ["Display", "Application", "Window"],
+              "default": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Display"
+            },
+            {
+              "type": "picker",
+              "label": "Application"
+            },
+            {
+              "type": "picker",
+              "label": "Window"
+            },
+            {
+              "type": "toggle",
+              "label": "Show cursor",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The iPhone or iPad to receive from. Any connects to the first one found.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
+            },
+            {
+              "type": "picker",
+              "label": "Device"
+            }
+          ]
+        },
+        {
+          "header": "Shortcut",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Ingests",
+              "page": "ingests"
+            },
+            {
+              "type": "page",
+              "label": "Screen captures",
+              "page": "screen-captures"
             }
           ]
         }
@@ -5340,8 +6392,9 @@
           "footer": null,
           "items": [
             {
-              "type": "setting",
-              "label": "Video source"
+              "type": "page",
+              "label": "Video source",
+              "page": "video-source-video-source"
             }
           ]
         },
@@ -5420,8 +6473,9 @@
           "footer": null,
           "items": [
             {
-              "type": "setting",
-              "label": "Video source"
+              "type": "page",
+              "label": "Video source",
+              "page": "video-source-video-source"
             }
           ]
         },
@@ -5532,14 +6586,7 @@
             {
               "type": "picker",
               "label": "Messages",
-              "options": ["1", "2", "3", "4", "5"],
               "default": "5"
-            },
-            {
-              "type": "setting",
-              "label": "Height",
-              "default": "1",
-              "range": "0.1 – 1"
             },
             {
               "type": "picker",
@@ -5551,6 +6598,11 @@
               "type": "toggle",
               "label": "Badges",
               "default": "On"
+            },
+            {
+              "type": "toggle",
+              "label": "Animated emotes",
+              "default": "Off"
             },
             {
               "type": "toggle",
@@ -5786,18 +6838,6 @@
               "type": "picker",
               "label": "Break",
               "default": "Cup"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Width",
-              "default": "1.6",
-              "range": "1 – 5"
             }
           ]
         },
@@ -6502,7 +7542,7 @@
         },
         {
           "header": null,
-          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef or poop.",
+          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown or poop.",
           "items": [
             {
               "type": "page",
@@ -7426,6 +8466,11 @@
               "type": "page",
               "label": "Open Streaming Platform",
               "page": "open-streaming-platform"
+            },
+            {
+              "type": "page",
+              "label": "doink.tv",
+              "page": "doink-tv"
             }
           ]
         }
@@ -8710,7 +9755,7 @@
           "items": [
             {
               "type": "note",
-              "label": "Support Moblin developers by buying icons. ❤️"
+              "label": "Support Moblin developers by buying merch or icons. ❤️"
             }
           ]
         },
@@ -8726,661 +9771,6 @@
             {
               "type": "setting",
               "label": "My icons"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "ingests",
-      "title": "Ingests",
-      "path": ["Settings", "Ingests"],
-      "parent": "settings",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "RTMP server",
-              "page": "rtmp-server"
-            },
-            {
-              "type": "page",
-              "label": "SRT(LA) server",
-              "page": "srt-la-server"
-            },
-            {
-              "type": "page",
-              "label": "SRT client",
-              "page": "srt-client"
-            },
-            {
-              "type": "page",
-              "label": "RIST server",
-              "page": "rist-server"
-            },
-            {
-              "type": "page",
-              "label": "RTSP client",
-              "page": "rtsp-client"
-            },
-            {
-              "type": "page",
-              "label": "WHIP server",
-              "page": "whip-server"
-            },
-            {
-              "type": "page",
-              "label": "WHEP client",
-              "page": "whep-client"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Decode ingested video on the CPU instead of using the hardware video decoder. Uses more CPU, battery and generates more heat, but can decode video the hardware decoder does not support and allows decoding more streams at the same time.\n\nOnly enable this if hardware video decoding does not work.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Software video decoding",
-              "default": "Off"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rtmp-server",
-      "title": "RTMP server",
-      "path": ["Settings", "Ingests", "RTMP server"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "note",
-              "label": "The RTMP server allows Moblin to receive video streams over the network. This allows the use of some drones and other cameras as sources."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "Off"
-            },
-            {
-              "type": "note",
-              "label": "Disable the RTMP server to change its settings."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The TCP port the RTMP server listens for RTMP publishers on.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Port"
-            }
-          ]
-        },
-        {
-          "header": "Streams",
-          "footer": "Each stream can receive video from one RTMP publisher, typically a drone.",
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "rtmp-server-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rtmp-server-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "RTMP server", "Stream"],
-      "parent": "rtmp-server",
-      "sections": [
-        {
-          "header": null,
-          "footer": "The stream name is shown in the list of cameras in scene settings.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            },
-            {
-              "type": "setting",
-              "label": "Stream key"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The higher, the lower risk of stuttering.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Latency",
-              "description": "5 or more milliseconds. 2000 ms by default."
-            }
-          ]
-        },
-        {
-          "header": "Publish URLs",
-          "footer": "Enter one of the URLs into the RTMP publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "URLs"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "srt-la-server",
-      "title": "SRT(LA) server",
-      "path": ["Settings", "Ingests", "SRT(LA) server"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "Off"
-            },
-            {
-              "type": "note",
-              "label": "Disable the SRT(LA) server to change its settings."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The UDP port the SRT(LA) server listens for SRT publishers on.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "SRT port"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The UDP port the SRT(LA) server listens for SRTLA publishers on.\n\nThe UDP port … will also be used.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "SRTLA port"
-            }
-          ]
-        },
-        {
-          "header": "Streams",
-          "footer": "Each stream can receive video from one SRT(LA) publisher.",
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "srt-la-server-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "srt-la-server-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "SRT(LA) server", "Stream"],
-      "parent": "srt-la-server",
-      "sections": [
-        {
-          "header": null,
-          "footer": "The stream name is shown in the list of cameras in scene settings.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            },
-            {
-              "type": "setting",
-              "label": "Stream id",
-              "description": "May only contain lower case letters."
-            }
-          ]
-        },
-        {
-          "header": "Publish URLs",
-          "footer": "Enter one of the URLs into the SRT(LA) publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "SRT URLs"
-            },
-            {
-              "type": "setting",
-              "label": "SRTLA URLs"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "srt-client",
-      "title": "SRT client",
-      "path": ["Settings", "Ingests", "SRT client"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": "Streams",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "srt-client-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "srt-client-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "SRT client", "Stream"],
-      "parent": "srt-client",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "URL"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rist-server",
-      "title": "RIST server",
-      "path": ["Settings", "Ingests", "RIST server"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "note",
-              "label": "The RIST server allows Moblin to receive video streams over the network."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "Off"
-            },
-            {
-              "type": "note",
-              "label": "Disable the RIST server to change its settings."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The UDP port the RIST server listens for RIST publishers on.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Port"
-            }
-          ]
-        },
-        {
-          "header": "Streams",
-          "footer": "Each stream can receive video from one RIST publisher.",
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "rist-server-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rist-server-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "RIST server", "Stream"],
-      "parent": "rist-server",
-      "sections": [
-        {
-          "header": null,
-          "footer": "The stream name is shown in the list of cameras in scene settings.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The virtual destination port for this stream.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Virtual port"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The higher, the lower risk of stuttering.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Latency",
-              "description": "5 or more milliseconds. 2000 ms by default."
-            }
-          ]
-        },
-        {
-          "header": "Publish URLs",
-          "footer": "Enter one of the URLs into the RIST publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "URLs"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rtsp-client",
-      "title": "RTSP client",
-      "path": ["Settings", "Ingests", "RTSP client"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": "Streams",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "rtsp-client-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "rtsp-client-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "RTSP client", "Stream"],
-      "parent": "rtsp-client",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "URL"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "picker",
-              "label": "Transport",
-              "options": ["RTP/RTSP/TCP", "RTP/UDP"],
-              "default": "RTP/RTSP/TCP"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The higher, the lower risk of stuttering.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Latency",
-              "description": "5 or more milliseconds. 2000 ms by default."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "whip-server",
-      "title": "WHIP server",
-      "path": ["Settings", "Ingests", "WHIP server"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "note",
-              "label": "The WHIP server allows Moblin to receive video streams over the network."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "Off"
-            },
-            {
-              "type": "note",
-              "label": "Disable the WHIP server to change its settings."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The TCP port the WHIP server listens for WHIP streams on.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Port"
-            }
-          ]
-        },
-        {
-          "header": "Streams",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "whip-server-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "whip-server-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "WHIP server", "Stream"],
-      "parent": "whip-server",
-      "sections": [
-        {
-          "header": null,
-          "footer": "The stream name is shown in the list of cameras in scene settings.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            },
-            {
-              "type": "setting",
-              "label": "Stream key"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The higher, the lower risk of stuttering.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Latency",
-              "description": "5 or more milliseconds. 100 ms by default."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Sync timestamps",
-              "default": "On"
-            }
-          ]
-        },
-        {
-          "header": "Publish URLs",
-          "footer": "Enter one of the URLs into the WHIP publisher device to send video to this stream. Usually enter the WiFi or Personal Hotspot URL.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "URLs"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "whep-client",
-      "title": "WHEP client",
-      "path": ["Settings", "Ingests", "WHEP client"],
-      "parent": "ingests",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "note",
-              "label": "The WHEP client allows Moblin to receive video streams from a WHEP endpoint."
-            }
-          ]
-        },
-        {
-          "header": "Streams",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Stream",
-              "page": "whep-client-stream"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "whep-client-stream",
-      "title": "Stream",
-      "path": ["Settings", "Ingests", "WHEP client", "Stream"],
-      "parent": "whep-client",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "URL"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "The higher, the lower risk of stuttering.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Latency",
-              "description": "5 or more milliseconds. 100 ms by default."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Sync timestamps",
-              "default": "On"
             }
           ]
         }
@@ -10036,9 +10426,8 @@
           "footer": null,
           "items": [
             {
-              "type": "page",
-              "label": "Key",
-              "page": "key"
+              "type": "setting",
+              "label": "Key"
             }
           ]
         },
@@ -10079,24 +10468,6 @@
               "type": "page",
               "label": "Sound",
               "page": "sound"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "key",
-      "title": "Key",
-      "path": ["Settings", "Keyboard", "No key set", "Key"],
-      "parent": "no-key-set",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "No key set"
             }
           ]
         }
@@ -11624,6 +11995,11 @@
               "page": "attributions"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": "Downloading the update. The installer opens when it is ready.",
+          "items": []
         }
       ]
     },

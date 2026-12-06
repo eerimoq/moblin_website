@@ -40,6 +40,7 @@ const reactions: [string, string][] = [
   ["sparkle", t("Trigger sparkle reaction.")],
   ["pope", t("Trigger pope reaction.")],
   ["pizzachef", t("Trigger pizza chef reaction.")],
+  ["clown", t("Trigger clown reaction.")],
   ["poop", t("Trigger poop reaction.")],
 ];
 
