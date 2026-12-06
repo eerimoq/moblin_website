@@ -46,6 +46,7 @@ const moblinReactions: [string, string][] = [
   ["pizzachef", t("Trigger pizza chef reaction.")],
   ["clown", t("Trigger clown reaction.")],
   ["poop", t("Trigger poop reaction.")],
+  ["dragon", t("Trigger dragon reaction. Open the mouth to breathe fire.")],
 ];
 
 export const commandGroups: CommandGroup[] = [

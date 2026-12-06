@@ -1,5 +1,5 @@
 {
-  "commit": "8333e986e0c4f743bcc11630d211594e24b04240",
+  "commit": "696fce63dbde99e86b70fec0a4237e03b163a948",
   "date": "2026-12-06",
   "pages": [
     {
@@ -7542,7 +7542,7 @@
         },
         {
           "header": null,
-          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown or poop.",
+          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown, poop or dragon.",
           "items": [
             {
               "type": "page",

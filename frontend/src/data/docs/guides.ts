@@ -163,7 +163,7 @@ export const guides: Guide[] = [
           t(
             "Reactions: trigger Apple reactions, with the front camera on iOS 17 and later, " +
               "and Moblin reactions such as glasses, sparkle and clown on faces in the " +
-              "scene's video source.",
+              "scene's video source. The dragon reaction breathes fire when you open your mouth.",
           ),
           t(
             "Scene editor: move, resize and crop the widgets of your scenes on top of the " +
