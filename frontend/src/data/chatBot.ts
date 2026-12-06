@@ -15,6 +15,7 @@ export type Command = {
 export type CommandGroup = {
   title: string;
   commands: Command[];
+  footer?: string;
 };
 
 const filters = [
@@ -29,13 +30,16 @@ const filters = [
   "pinch",
 ];
 
-const reactions: [string, string][] = [
+const appleReactions: [string, string][] = [
   ["fireworks", t("Trigger Apple fireworks reaction.")],
   ["balloons", t("Trigger Apple balloons reaction.")],
   ["hearts", t("Trigger Apple hearts reaction.")],
   ["confetti", t("Trigger Apple confetti reaction.")],
   ["lasers", t("Trigger Apple lasers reaction.")],
   ["rain", t("Trigger Apple rain reaction.")],
+];
+
+const moblinReactions: [string, string][] = [
   ["glasses", t("Trigger glasses reaction.")],
   ["sparkle", t("Trigger sparkle reaction.")],
   ["pope", t("Trigger pope reaction.")],
@@ -46,11 +50,20 @@ const reactions: [string, string][] = [
 
 export const commandGroups: CommandGroup[] = [
   {
-    title: t("Reactions"),
-    commands: reactions.map(([name, text]) => ({
+    title: t("Apple reactions"),
+    commands: appleReactions.map(([name, text]) => ({
       command: `!moblin reaction ${name}`,
       text,
     })),
+    footer: t("Only works with the front camera."),
+  },
+  {
+    title: t("Moblin reactions"),
+    commands: moblinReactions.map(([name, text]) => ({
+      command: `!moblin reaction ${name}`,
+      text,
+    })),
+    footer: t("Only works on faces in the scene's video source."),
   },
   {
     title: t("Filters"),

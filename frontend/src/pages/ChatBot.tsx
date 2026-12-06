@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import CopyButton from "../components/CopyButton";
 import Footer from "../components/Footer";
 import Mascot from "../components/Mascot";
@@ -81,6 +81,9 @@ export default function ChatBot() {
                       </For>
                     </tbody>
                   </table>
+                  <Show when={group.footer}>
+                    <p class="text-[15px] text-muted">{group.footer}</p>
+                  </Show>
                 </div>
               )}
             </For>
