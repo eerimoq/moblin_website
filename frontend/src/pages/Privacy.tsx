@@ -164,7 +164,10 @@ export default function Privacy() {
               <Link href="https://osmfoundation.org/wiki/Privacy_Policy">
                 OpenStreetMap Foundation privacy policy
               </Link>
-              . Picking a place opens it on Moblin Cloud in a new tab.
+              . Pointing at a place that has a picture shows it, loaded from the host the streamer
+              linked it from, which can be any host a streamer chose. That host sees your IP address
+              and your browser's user agent, but not which page you are on. Picking a place opens it
+              on Moblin Cloud in a new tab.
             </p>
           </Section>
 
