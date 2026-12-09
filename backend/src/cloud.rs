@@ -40,7 +40,10 @@ impl Cloud {
     pub async fn run(&self) {
         loop {
             if let Err(error) = self.refresh().await {
-                warn!("looking the tip pages up at {} failed: {error:#}", self.url);
+                warn!(
+                    "looking the streamer pages up at {} failed: {error:#}",
+                    self.url
+                );
             }
             tokio::time::sleep(Duration::from_secs(60)).await;
         }
@@ -104,7 +107,7 @@ mod tests {
                     let (platform, login) = login.split_once(':').unwrap();
                     pages.insert(
                         format!("{platform}:{login}"),
-                        json!({"url": format!("http://cloud/{platform}/{login}"), "icon": icon}),
+                        json!({"url": format!("http://cloud/{login}"), "icon": icon}),
                     );
                 }
                 axum::Json(Value::Object(pages))
@@ -146,11 +149,11 @@ mod tests {
             [
                 None,
                 Some(Page {
-                    url: "http://cloud/twitch/bob".to_string(),
+                    url: "http://cloud/bob".to_string(),
                     icon: None,
                 }),
                 Some(Page {
-                    url: "http://cloud/kick/anna-irl".to_string(),
+                    url: "http://cloud/anna-irl".to_string(),
                     icon: Some("http://cloud/icons/king".to_string()),
                 }),
             ]

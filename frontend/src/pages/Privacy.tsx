@@ -113,7 +113,7 @@ export default function Privacy() {
                 For each listed channel it looks up the public display name and profile image, and
                 whether the channel is live with its category, title and preview image, from Twitch,
                 YouTube, Kick and, for some YouTube profile images, unavatar.io. It asks Moblin
-                Cloud whether the streamer has a tip page. Only the public channel names are sent in
+                Cloud whether the streamer has a page. Only the public channel names are sent in
                 these lookups, by the backend, not by your browser.
               </li>
               <li>
@@ -134,8 +134,8 @@ export default function Privacy() {
             <ul>
               <li>
                 The streamers' profile and live preview images, from the platform the channel is on
-                (Twitch, YouTube, Kick or unavatar.io), and Moblin's icon on a streamer's tip page
-                link from Moblin Cloud. They are requested without a referrer.
+                (Twitch, YouTube, Kick or unavatar.io), and Moblin's icon on a streamer's page link
+                from Moblin Cloud. They are requested without a referrer.
               </li>
               <li>
                 The video previews in the Videos section and the documentation, from YouTube (Google

@@ -17,7 +17,7 @@ dev:
 	just dev-frontend &
 	wait
 
-# The tip pages are looked up in Moblin Cloud's dev-backend on port 8080, when it runs.
+# The streamer pages are looked up in Moblin Cloud's dev-backend on port 8080, when it runs.
 [group('dev')]
 [doc("Runs the backend and fills it with a few made-up streamers.")]
 dev-backend *args:

@@ -79,7 +79,7 @@ struct Cli {
     /// URL of the website.
     #[arg(long, env = "FRONTEND_URL")]
     frontend_url: String,
-    /// URL of the Moblin Cloud backend, which has the streamers' tip pages. Without it the
+    /// URL of the Moblin Cloud backend, which has the streamers' pages. Without it the
     /// streamers are listed without them.
     #[arg(long, env = "CLOUD_URL")]
     cloud_url: Option<String>,
@@ -142,7 +142,7 @@ async fn main() -> Result<()> {
     tokio::spawn(async move { live_status.run().await });
     let cloud = match cli.cloud_url {
         Some(url) => {
-            info!("linking the streamers' tip pages at {url}");
+            info!("linking the streamers' pages at {url}");
             let cloud = Arc::new(Cloud::new(client, url, store.clone()));
             tokio::spawn({
                 let cloud = cloud.clone();
@@ -151,7 +151,7 @@ async fn main() -> Result<()> {
             Some(cloud)
         }
         None => {
-            warn!("no Moblin Cloud URL, listing the streamers without their tip pages");
+            warn!("no Moblin Cloud URL, listing the streamers without their pages");
             None
         }
     };

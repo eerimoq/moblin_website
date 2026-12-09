@@ -38,7 +38,7 @@ export const channelUrl = ({ platform, name }: StreamerChannel) => {
 export type Streamer = {
   /** Every platform they stream to, at least one. */
   channels: StreamerChannel[];
-  /** Their Moblin Cloud tip page and Moblin's icon on it, when they have an account. */
+  /** Their Moblin Cloud streamer page and Moblin's icon on it, when they have an account. */
   page: { url: string; icon: string | null } | null;
 };
 

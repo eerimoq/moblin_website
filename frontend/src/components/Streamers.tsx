@@ -148,7 +148,7 @@ function StreamerCard(props: { streamer: Streamer }) {
             <Show when={page().icon} fallback={<Icon name="heart" class="size-4" />}>
               {(icon) => <img src={icon()} alt="" class="h-6 w-auto" />}
             </Show>
-            {t("Tip page")}
+            {t("Streamer page")}
           </a>
         )}
       </Show>
