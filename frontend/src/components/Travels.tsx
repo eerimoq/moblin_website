@@ -28,7 +28,7 @@ export default function Travels() {
           src={links.travelsEmbed}
           title={t("Map of streamers' travels")}
           loading="lazy"
-          class="aspect-square max-h-[min(70dvh,600px)] w-full rounded-3xl border-[1.5px] border-line bg-card"
+          class="aspect-4/3 max-h-[min(70dvh,600px)] w-full rounded-3xl border-[1.5px] border-line bg-card"
         />
       </div>
     </section>
