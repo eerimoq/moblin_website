@@ -2,13 +2,17 @@ import { t } from "../i18n";
 
 declare global {
   interface Window {
-    config: { backendUrl: string };
+    config: { backendUrl: string; cloudUrl?: string };
   }
 }
 
+const cloud = window.config.cloudUrl ?? "https://cloud.moblin.app/";
+
 export const links = {
   api: window.config.backendUrl,
-  cloud: "https://cloud.moblin.app/",
+  cloud,
+  travels: `${cloud}travels/`,
+  travelsEmbed: `${cloud}travels/embed/`,
   appStore: "https://apps.apple.com/app/id6466745933",
   testFlight: "https://testflight.apple.com/join/PDpxEaGh",
   macRelease: "https://github.com/eerimoq/moblin/releases/latest",

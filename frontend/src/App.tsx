@@ -6,6 +6,7 @@ import GetStarted from "./components/GetStarted";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Streamers from "./components/Streamers";
+import Travels from "./components/Travels";
 import Videos from "./components/Videos";
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Download />
         <Features />
         <Streamers />
+        <Travels />
         <Videos />
         <Donate />
       </main>

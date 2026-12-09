@@ -33,7 +33,7 @@ export default function Privacy() {
             <h1 class="text-[40px] leading-[1.05] font-bold text-balance text-ink sm:text-6xl">
               Privacy policy
             </h1>
-            <p class="text-[15px] text-muted">Last updated 6 December 2026.</p>
+            <p class="text-[15px] text-muted">Last updated 9 December 2026.</p>
             <p>
               This policy covers the website moblin.app, its pages and the backend at api.moblin.app
               that the website and the Moblin app talk to. The Moblin app itself has its{" "}
@@ -59,7 +59,8 @@ export default function Privacy() {
               <li>No accounts and no forms; we never ask you for any information.</li>
               <li>
                 The site's fonts, scripts and own images are served from moblin.app itself, with no
-                requests to Google Fonts or any other font or script service.
+                requests to Google Fonts or any other font or script service. The one exception is
+                the map on the home page, which is a page of Moblin Cloud.
               </li>
               <li>
                 Like every website, the servers that deliver it see your IP address. That is the
@@ -147,6 +148,23 @@ export default function Privacy() {
               Links to YouTube, Twitch, Kick, Discord, GitHub, the App Store, Google Play, PayPal
               and other sites contact those sites only when you follow them, and their own privacy
               policies apply there.
+            </p>
+          </Section>
+
+          <Section title="The map of streamers' travels">
+            <p>
+              The Travels section of the home page shows a page of Moblin Cloud in a frame: the map
+              of the places streamers have added there. When you scroll near it, your browser loads
+              that page and its places from cloud.moblin.app and Moblin Cloud's backend, where
+              Moblin Cloud's own privacy policy applies, and the map's images from the tile servers
+              of the OpenStreetMap Foundation, St John's Innovation Centre, Cowley Road, Cambridge,
+              CB4 0WS, United Kingdom. Both see your IP address and your browser's user agent, and
+              OpenStreetMap also that the map is shown on cloud.moblin.app and which parts of it you
+              look at. See the{" "}
+              <Link href="https://osmfoundation.org/wiki/Privacy_Policy">
+                OpenStreetMap Foundation privacy policy
+              </Link>
+              . Picking a place opens it on Moblin Cloud in a new tab.
             </p>
           </Section>
 
