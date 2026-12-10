@@ -165,9 +165,10 @@ export default function Privacy() {
                 OpenStreetMap Foundation privacy policy
               </Link>
               . Pointing at a place that has a picture shows it, loaded from the host the streamer
-              linked it from, which can be any host a streamer chose. That host sees your IP address
-              and your browser's user agent, but not which page you are on. Picking a place opens it
-              on Moblin Cloud in a new tab.
+              linked it from, which can be any host a streamer chose. Pointing at a place also shows
+              its streamer's profile picture, loaded from Twitch's or Kick's image host. Those hosts
+              see your IP address and your browser's user agent, but not which page you are on.
+              Picking a place opens it on Moblin Cloud in a new tab.
             </p>
           </Section>
 
