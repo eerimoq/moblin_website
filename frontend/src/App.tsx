@@ -16,12 +16,12 @@ export default function App() {
       <main>
         <Hero />
         <GetStarted />
-        <Download />
-        <Features />
         <Streamers />
         <Travels />
         <Videos />
         <Donate />
+        <Features />
+        <Download />
       </main>
       <Footer />
     </>
