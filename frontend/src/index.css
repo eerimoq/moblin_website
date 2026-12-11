@@ -21,6 +21,7 @@
   --color-moss-bright: #33c94c;
   --color-leaf: #4cd964;
   --color-leaf-bright: #7ce88f;
+  --color-verified: #2b8ff5;
   --color-ghost: #242825;
   --color-ghost-hover: #2c312e;
   --color-ghost-line: #343b36;
@@ -56,6 +57,7 @@
     --color-moss-bright: #0c8a18;
     --color-leaf: #0a7a1c;
     --color-leaf-bright: #08601a;
+    --color-verified: #1677e0;
     --color-ghost: #ffffff;
     --color-ghost-hover: #f0efe8;
     --color-ghost-line: #d8d9cf;

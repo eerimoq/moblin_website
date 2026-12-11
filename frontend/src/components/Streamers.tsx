@@ -143,14 +143,36 @@ function StreamerCard(props: { streamer: Streamer }) {
         {(page) => (
           <a
             href={page().url}
-            class="mt-auto inline-flex items-center gap-2 self-start rounded-full border-[1.5px] border-line px-4 py-2 font-bold text-ink hover:border-leaf hover:text-leaf"
+            title={t("Streamer page")}
+            class="group -mx-5 mt-auto -mb-5 flex items-center gap-2.5 rounded-b-[22.5px] border-t-[1.5px] border-dashed border-line px-5 py-3.5 font-bold text-ink hover:bg-ink/4"
           >
-            <img
-              src={page().icon ?? asset("logos/logo-cloud-small.png")}
-              alt=""
-              class="h-6 w-auto"
-            />
-            {t("Streamer page")}
+            <img src={asset("logos/logo-cloud-small.png")} alt="" class="h-6 w-auto shrink-0" />
+            <span class="truncate">{page().name}</span>
+            <Show when={page().verified}>
+              <svg
+                viewBox="0 0 24 24"
+                role="img"
+                aria-label={t("Verified")}
+                class="size-4 shrink-0 text-verified"
+              >
+                <title>{t("Verified")}</title>
+                <circle cx="12" cy="12" r="12" fill="currentColor" />
+                <path
+                  d="M7 12.4l3.4 3.4L17 8.8"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </Show>
+            <span
+              aria-hidden="true"
+              class="ml-auto shrink-0 text-muted transition group-hover:translate-x-1 group-hover:text-leaf"
+            >
+              →
+            </span>
           </a>
         )}
       </Show>

@@ -12,7 +12,8 @@ use crate::store::{Platform, Store, Streamer};
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Page {
     pub url: String,
-    pub icon: Option<String>,
+    pub name: String,
+    pub verified: bool,
 }
 
 pub struct Cloud {
@@ -99,15 +100,20 @@ mod tests {
             get(|Query(query): Query<HashMap<String, String>>| async move {
                 let mut pages = serde_json::Map::new();
                 for login in query["logins"].split(',') {
-                    let icon = match login {
-                        "kick:anna-irl" => json!("http://cloud/icons/king"),
-                        "twitch:bob" => Value::Null,
+                    let verified = match login {
+                        "kick:anna-irl" => true,
+                        "twitch:bob" => false,
                         _ => continue,
                     };
-                    let (platform, login) = login.split_once(':').unwrap();
+                    let (_, handle) = login.split_once(':').unwrap();
                     pages.insert(
-                        format!("{platform}:{login}"),
-                        json!({"url": format!("http://cloud/{login}"), "icon": icon}),
+                        login.to_string(),
+                        json!({
+                            "url": format!("http://cloud/{handle}"),
+                            "name": handle.to_uppercase(),
+                            "verified": verified,
+                            "icon": null,
+                        }),
                     );
                 }
                 axum::Json(Value::Object(pages))
@@ -150,11 +156,13 @@ mod tests {
                 None,
                 Some(Page {
                     url: "http://cloud/bob".to_string(),
-                    icon: None,
+                    name: "BOB".to_string(),
+                    verified: false,
                 }),
                 Some(Page {
                     url: "http://cloud/anna-irl".to_string(),
-                    icon: Some("http://cloud/icons/king".to_string()),
+                    name: "ANNA-IRL".to_string(),
+                    verified: true,
                 }),
             ]
         );
