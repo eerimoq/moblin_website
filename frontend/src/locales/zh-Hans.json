@@ -320,7 +320,6 @@
   "Pick the platform: Twitch, Kick, YouTube, SOOP, OBS or doink.tv, Mobcam to use the phone as a USB camera, or Custom for any other server.": "选择平台:Twitch、Kick、YouTube、SOOP、OBS 或 doink.tv;Mobcam 可将手机用作 USB 摄像头;Custom 适用于任何其他服务器。",
   "Pick your platform, paste your stream key and adjust the settings if you like. The defaults work fine to begin with.": "选择平台,粘贴推流密钥,需要的话再调整设置。默认设置刚开始用就很合适。",
   "Place the widget with the Scene editor quick button. Its layout is per scene: Copy layout and Paste layout in its settings there reuse it in other scenes.": "用场景编辑器快捷按钮放置小组件。其布局按场景区分：在那里的设置中用“复制布局”和“粘贴布局”即可在其他场景中复用。",
-  "Places streamers have put on their Moblin Cloud map. Pick a pin to see its videos and images.": "主播们标记在 Moblin Cloud 地图上的地点。点选一个图钉即可查看相关视频和图片。",
   "Play.": "播放。",
   "Previous song(s).": "上一首(多首)。",
   "Previous track.": "上一首。",

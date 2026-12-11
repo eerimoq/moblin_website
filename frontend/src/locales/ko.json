@@ -320,7 +320,6 @@
   "Pick the platform: Twitch, Kick, YouTube, SOOP, OBS or doink.tv, Mobcam to use the phone as a USB camera, or Custom for any other server.": "플랫폼을 선택하세요: Twitch, Kick, YouTube, SOOP, OBS 또는 doink.tv, 휴대폰을 USB 카메라로 쓰는 Mobcam, 그 밖의 서버용 Custom.",
   "Pick your platform, paste your stream key and adjust the settings if you like. The defaults work fine to begin with.": "플랫폼을 고르고 스트림 키를 붙여넣은 뒤, 원하면 설정을 조정하세요. 처음엔 기본값으로도 충분해요.",
   "Place the widget with the Scene editor quick button. Its layout is per scene: Copy layout and Paste layout in its settings there reuse it in other scenes.": "장면 편집기 빠른 버튼으로 위젯을 배치하세요. 레이아웃은 장면별로 적용돼요. 거기서 설정의 레이아웃 복사와 레이아웃 붙여넣기로 다른 장면에서도 재사용할 수 있어요.",
-  "Places streamers have put on their Moblin Cloud map. Pick a pin to see its videos and images.": "스트리머들이 Moblin Cloud 지도에 올린 장소예요. 핀을 선택하면 영상과 이미지를 볼 수 있어요.",
   "Play.": "재생합니다.",
   "Previous song(s).": "이전 곡.",
   "Previous track.": "이전 트랙.",

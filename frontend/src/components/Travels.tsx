@@ -13,11 +13,6 @@ export default function Travels() {
               {t("Travels")}
             </span>
             <h2 class="text-4xl font-bold sm:text-[46px]">{t("Where streamers have been.")}</h2>
-            <p class="text-lg text-muted">
-              {t(
-                "Places streamers have put on their Moblin Cloud map. Pick a pin to see its videos and images.",
-              )}
-            </p>
           </div>
           <Button href={links.travels} variant="ghost" class="self-start md:self-auto">
             <Icon name="globe" class="size-[22px]" />
