@@ -40,7 +40,6 @@ type Props = {
   style?: JSX.CSSProperties;
 };
 
-/** Stroke-based icons on a 24px grid. Color comes from `currentColor`. */
 export default function Icon(props: Props) {
   return (
     <svg

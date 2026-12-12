@@ -1,8 +1,5 @@
 @import "@fontsource/marcellus/400.css";
 
-/* Trading cards are physical objects with their own fixed colors, so the card
-   frames do not follow the site theme. Everything around them does. */
-
 .tcard {
   width: 280px;
   max-width: 100%;

@@ -8,7 +8,6 @@ import { commandGroups } from "../data/chatBot";
 import { links } from "../data/links";
 import { t, tRich } from "../i18n";
 
-/** A command exactly as typed in chat, with a button that copies it to the clipboard. */
 function Command(props: { text: string }) {
   return (
     <span class="flex items-start gap-2">

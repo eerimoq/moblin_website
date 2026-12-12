@@ -41,7 +41,6 @@
   --font-body: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Light theme: same tokens, different values, chosen by the browser setting. */
 @media (prefers-color-scheme: light) {
   :root {
     --color-page: #f6f5ef;
@@ -152,7 +151,6 @@
   }
 }
 
-/* Looping "tap" on the app icon in the donate card. */
 @utility tap-hand {
   transform-origin: 33% 8%;
   animation: tap-press 1.6s ease-in-out infinite;

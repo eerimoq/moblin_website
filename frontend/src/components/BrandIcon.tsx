@@ -2,7 +2,6 @@ import Icon from "./Icon";
 
 export type BrandName = "twitch" | "youtube" | "kick" | "facebook" | "obs";
 
-/** Each brand's colors, matching the logos the Moblin app ships with. */
 const brandColors: Record<BrandName, { background: string; color: string }> = {
   twitch: { background: "#9146ff", color: "#ffffff" },
   youtube: { background: "#ff0033", color: "#ffffff" },
@@ -13,11 +12,9 @@ const brandColors: Record<BrandName, { background: string; color: string }> = {
 
 type Props = {
   name: BrandName;
-  /** Sets the disc size; the mark scales with it. */
   class?: string;
 };
 
-/** A brand's mark on a round disc in the brand's own colors. */
 export default function BrandIcon(props: Props) {
   return (
     <span

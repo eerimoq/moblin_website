@@ -2,11 +2,6 @@ import { createSignal, onSettled } from "solid-js";
 import { links } from "./data/links";
 import { poll } from "./poll";
 
-/**
- * Whether the Twitch channel the backend keeps an eye on (Erik's) is live
- * right now. The backend asks Twitch, since that needs a secret a static site
- * cannot hold. Falls back to "not live" whenever the check fails.
- */
 export function createTwitchLive(refreshMs = 5 * 60 * 1000) {
   const [live, setLive] = createSignal(false);
 

@@ -1,10 +1,3 @@
-/**
- * Chat bot commands, grouped from
- * https://github.com/eerimoq/moblin/blob/main/docs/chat-bot-help.md
- *
- * Commands are written out exactly as typed in chat so they can be copied.
- * Placeholders are written as <name> and optional parts as [<name>].
- */
 import { t } from "../i18n";
 
 export type Command = {

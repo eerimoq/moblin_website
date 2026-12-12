@@ -18,14 +18,12 @@ const platformName: Record<StreamerPlatform, string> = {
   kick: "Kick",
 };
 
-/** A stable hue (0-360) per handle, for the avatar. */
 const hue = (name: string) => {
   let hash = 0;
   for (const char of name) hash = (hash * 31 + char.codePointAt(0)!) % 360;
   return hash;
 };
 
-/** Up to two initials, so "sofia.cycles" becomes "SC" and "TokyoTom" becomes "T". */
 const initials = (label: string) =>
   label
     .split(/[\s._-]+/)
@@ -34,7 +32,6 @@ const initials = (label: string) =>
     .map((part) => part[0]!.toUpperCase())
     .join("");
 
-/** The channel's initials on a color of its own. */
 function Initials(props: { channel: StreamerChannel }) {
   return (
     <span
@@ -48,10 +45,6 @@ function Initials(props: { channel: StreamerChannel }) {
   );
 }
 
-/**
- * The channel's profile image, when the backend has found one and it loads,
- * and the initials otherwise.
- */
 function Avatar(props: { channel: StreamerChannel }) {
   const [broken, setBroken] = createSignal(false);
   return (
@@ -180,7 +173,6 @@ function StreamerCard(props: { streamer: Streamer }) {
   );
 }
 
-/** Stands in for a card while the backend answers. */
 function PlaceholderCard() {
   return (
     <li class="animate-pulse rounded-3xl border-[1.5px] border-line bg-card p-5" aria-hidden="true">

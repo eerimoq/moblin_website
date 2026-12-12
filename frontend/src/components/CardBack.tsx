@@ -1,7 +1,6 @@
 import { cardBack } from "../cardArt";
 
 type Props = {
-  /** When given, the back is a button that opens itself enlarged. */
   onOpen?: () => void;
 };
 

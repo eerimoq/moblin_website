@@ -3,8 +3,6 @@ import { defineConfig } from "vite";
 import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 
-// On a custom domain (public/CNAME present) the site lives at the root.
-// Until then GitHub Pages serves it from https://eerimoq.github.io/moblin_website/.
 const base = existsSync("public/CNAME") ? "/" : "/moblin_website/";
 
 export default defineConfig({
@@ -36,14 +34,10 @@ export default defineConfig({
   server: {
     host: true,
     port: 5174,
-    // Talk to a local backend (`just dev-backend`) during development.
     proxy: {
       "/api": {
         target: "http://127.0.0.1:8070",
         rewrite: (path) => path.replace(/^\/api/, ""),
-        // Every other Twitch and Kick channel is shown as live, with varying
-        // categories and titles and a placeholder thumbnail, whatever the
-        // backend says, to see how live channels look without real streams.
         selfHandleResponse: true,
         configure: (proxy) => {
           proxy.on("proxyRes", (proxyRes, req, res) => {
@@ -87,8 +81,6 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // One HTML entry per page. Sub pages live in their own directory so
-      // GitHub Pages serves them at clean URLs like /chat-bot/.
       input: [
         "index.html",
         "chat-bot/index.html",

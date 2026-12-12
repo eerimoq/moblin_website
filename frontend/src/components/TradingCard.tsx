@@ -4,7 +4,6 @@ import { rarities, type Card } from "../data/cards";
 
 type Props = {
   card: Card;
-  /** When given, the card is a button that opens itself enlarged. */
   onOpen?: (card: Card) => void;
 };
 

@@ -29,7 +29,6 @@ export const links = {
   youtube: "https://www.youtube.com/@erimo144",
 } as const;
 
-/** Section links, anchored to the home page so they work from every page. */
 export const navItems = [
   { label: t("Get started"), href: "/#get-started" },
   { label: t("Streamers"), href: "/#streamers" },
@@ -39,7 +38,6 @@ export const navItems = [
   { label: t("Docs"), href: "/docs/" },
 ] as const;
 
-/** Pages other than the home page, relative to the site root. */
 export const pages = {
   chatBot: "/chat-bot/",
   docs: "/docs/",

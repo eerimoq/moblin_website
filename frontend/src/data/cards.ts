@@ -9,7 +9,6 @@ export type Card = {
   name: string;
   power: number;
   subtype: string;
-  /** The art covers the whole card, with the text floating on top of it. */
   full?: boolean;
   text: string;
   links?: { label: string; href: string }[];

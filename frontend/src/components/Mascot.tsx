@@ -5,7 +5,6 @@ export type MascotVariant = "default" | "party" | "happy" | "thumbs-up" | "looki
 type Props = {
   variant: MascotVariant;
   class?: string;
-  /** Adds a white sticker outline and a soft shadow. */
   sticker?: boolean;
   alt?: string;
 };

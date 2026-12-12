@@ -8,15 +8,11 @@ import Mascot from "./Mascot";
 import { t, tRich } from "../i18n";
 
 type Confetti = {
-  /** Shape and color classes. */
   shape: string;
   left: string;
-  /** Seconds for one trip down the hero. */
   fall: number;
-  /** Negative delay so the piece is already mid-fall on load. */
   delay: number;
   sway: number;
-  /** Resting position when the viewer prefers reduced motion. */
   rest: string;
 };
 
