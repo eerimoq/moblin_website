@@ -33,8 +33,8 @@ export type Streamer = {
   page: { url: string; name: string; verified: boolean } | null;
 };
 
-export const snapshotUrl = ({ channels }: Streamer) =>
-  channels.find((channel) => channel.live && channel.thumbnail)?.thumbnail ?? null;
+export const snapshotChannel = ({ channels }: Streamer) =>
+  channels.find((channel) => channel.live && channel.thumbnail);
 
 async function fetchStreamers(): Promise<Streamer[]> {
   const res = await fetch(`${links.api}/streamers`);

@@ -2,7 +2,7 @@ import { createSignal, Errored, For, Loading, Show } from "solid-js";
 import {
   channelLabel,
   channelUrl,
-  snapshotUrl,
+  snapshotChannel,
   streamers,
   type Streamer,
   type StreamerChannel,
@@ -110,16 +110,18 @@ function ChannelRow(props: { channel: StreamerChannel }) {
 function Snapshot(props: { streamer: Streamer }) {
   const [broken, setBroken] = createSignal(false);
   return (
-    <Show when={!broken() && snapshotUrl(props.streamer)}>
-      {(src) => (
-        <img
-          src={src()}
-          alt={t("{name}'s stream", { name: channelLabel(props.streamer.channels[0]!) })}
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          class="aspect-video w-full rounded-2xl bg-ghost object-contain"
-          onError={() => setBroken(true)}
-        />
+    <Show when={!broken() && snapshotChannel(props.streamer)}>
+      {(channel) => (
+        <a href={channelUrl(channel())} target="_blank" rel="noopener" class="block">
+          <img
+            src={channel().thumbnail!}
+            alt={t("{name}'s stream", { name: channelLabel(channel()) })}
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            class="aspect-video w-full rounded-2xl bg-ghost object-contain"
+            onError={() => setBroken(true)}
+          />
+        </a>
       )}
     </Show>
   );
