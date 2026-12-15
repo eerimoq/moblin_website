@@ -5,7 +5,7 @@ import Button from "./Button";
 import BrandIcon from "./BrandIcon";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
-import { t, tRich } from "../i18n";
+import { t } from "../i18n";
 
 type Confetti = {
   shape: string;
@@ -177,27 +177,6 @@ export default function Hero() {
               {t("Join our Discord")}
             </Button>
           </div>
-          <p class="text-[15px] text-muted">
-            {tRich("Want the newest features first? {link}.", {
-              link: (
-                <a
-                  href={links.testFlight}
-                  target="_blank"
-                  rel="noopener"
-                  class="text-leaf hover:text-leaf-bright"
-                >
-                  {t("Join the TestFlight beta")}
-                </a>
-              ),
-            })}{" "}
-            {tRich("On a Mac, or looking for Moblink or the Mobcam plugin? {link}.", {
-              link: (
-                <a href="#download" class="text-leaf hover:text-leaf-bright">
-                  {t("See all downloads")}
-                </a>
-              ),
-            })}
-          </p>
         </div>
         <div class="relative mx-auto w-full max-w-[600px] lg:flex lg:flex-col lg:justify-center lg:self-stretch">
           <div

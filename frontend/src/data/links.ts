@@ -14,7 +14,6 @@ export const links = {
   travels: `${cloud}travels/`,
   travelsEmbed: `${cloud}travels/embed/`,
   appStore: "https://apps.apple.com/app/id6466745933",
-  testFlight: "https://testflight.apple.com/join/PDpxEaGh",
   macRelease: "https://github.com/eerimoq/moblin/releases/latest",
   moblinkAndroid: "https://play.google.com/store/apps/details?id=com.eerimoq.moblink",
   mobcamRelease: "https://github.com/eerimoq/mobcam/releases/latest",
