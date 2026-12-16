@@ -150,7 +150,7 @@ const confetti: Confetti[] = [
 export default function Hero() {
   return (
     <section id="top" class="overflow-hidden">
-      <div class="mx-auto grid max-w-[1120px] items-center gap-12 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-2 lg:pt-18 lg:pb-22">
+      <div class="mx-auto grid max-w-[1120px] items-center gap-12 px-5 pt-8 pb-10 sm:px-8 lg:grid-cols-2 lg:pt-12 lg:pb-12">
         <div class="flex flex-col gap-6">
           <span class="font-display text-sm font-semibold uppercase tracking-[0.08em] text-leaf sm:text-[15px]">
             {t("Free · Open source · iPhone, iPad and Mac")}
@@ -217,7 +217,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-3 px-5 pb-16 sm:px-8 lg:pb-18">
+      <div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-3 px-5 pb-10 sm:px-8 lg:pb-12">
         <span class="mr-1 text-[15px] font-bold text-muted">{t("Goes live on")}</span>
         <For each={platforms}>
           {(p) => (
