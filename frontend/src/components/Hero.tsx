@@ -161,7 +161,7 @@ export default function Hero() {
           <p class="max-w-[520px] text-lg leading-normal text-ink-2 text-pretty sm:text-[21px]">
             {t(
               "Moblin is a free app for going live on Twitch, YouTube, Kick and more. Chat on your " +
-                "screen, bonding for bad signal, and a friendly green face to keep you company.",
+                "screen and bonding for bad signal.",
             )}
           </p>
           <div class="mt-1 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
