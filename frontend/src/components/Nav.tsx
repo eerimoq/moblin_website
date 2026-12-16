@@ -18,7 +18,7 @@ export default function Nav() {
       <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between px-5 sm:px-8 lg:h-18">
         <a href={asset("/#top")} class="flex items-center gap-3">
           <img src={asset("logos/logo-default.png")} alt="" class="h-9 w-auto" />
-          <span class="font-display text-2xl font-bold">Moblin</span>
+          <span class="font-brand text-2xl font-bold">Moblin</span>
         </a>
         <nav class="hidden items-center gap-8 lg:flex" aria-label={t("Sections")}>
           <For each={navItems}>

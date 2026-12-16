@@ -31,7 +31,7 @@ function FilterBox(props: { query: string; onInput: (query: string) => void }) {
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
-        class="h-14 w-full rounded-2xl border-[1.5px] border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
+        class="h-14 w-full rounded-2xl border border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
       />
       <Show when={props.query}>
         <button
@@ -71,7 +71,7 @@ export default function ChatBot() {
         <section class="mx-auto flex max-w-[1120px] flex-col gap-6 px-5 pt-12 pb-10 sm:px-8 lg:pt-18">
           <div class="flex items-start justify-between gap-6">
             <div class="flex max-w-[640px] flex-col gap-4">
-              <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+              <span class="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-leaf">
                 {t("Chat bot")}
               </span>
               <h1 class="text-[40px] leading-[1.05] font-bold text-balance sm:text-6xl">
@@ -109,7 +109,7 @@ export default function ChatBot() {
             </Show>
             <For each={groups()}>
               {(group) => (
-                <div class="flex flex-col gap-4 rounded-3xl border-[1.5px] border-line bg-card p-6 sm:p-8">
+                <div class="flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
                   <h2 class="text-[23px] font-semibold">{group.title}</h2>
                   <table class="w-full border-collapse text-base">
                     <thead class="sr-only">

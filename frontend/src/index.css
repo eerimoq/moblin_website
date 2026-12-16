@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource/fredoka/500.css";
 @import "@fontsource/fredoka/600.css";
 @import "@fontsource/fredoka/700.css";
 @import "@fontsource/nunito-sans/400.css";
@@ -8,58 +7,56 @@
 @import "@fontsource/nunito-sans/700.css";
 
 @theme {
-  --color-page: #121413;
-  --color-band: #161917;
-  --color-card: #1b1e1c;
-  --color-well: #101210;
-  --color-line: #2a2f2c;
-  --color-ink: #f2f0e8;
-  --color-ink-2: #c9c7bf;
-  --color-ink-3: #d9d7cf;
-  --color-muted: #a3a89f;
-  --color-moss: #22b33a;
-  --color-moss-bright: #33c94c;
-  --color-leaf: #4cd964;
-  --color-leaf-bright: #7ce88f;
+  --color-page: #0e1116;
+  --color-band: #12161c;
+  --color-card: #181d25;
+  --color-well: #0b0e12;
+  --color-line: #282f3a;
+  --color-ink: #f1f4f8;
+  --color-ink-2: #c3cad4;
+  --color-ink-3: #d8dde5;
+  --color-muted: #97a1af;
+  --color-moss: #15803d;
+  --color-moss-bright: #17883f;
+  --color-leaf: #3fcf8e;
+  --color-leaf-bright: #74e0b0;
   --color-verified: #2b8ff5;
-  --color-ghost: #242825;
-  --color-ghost-hover: #2c312e;
-  --color-ghost-line: #343b36;
+  --color-ghost: #1e242e;
+  --color-ghost-hover: #272f3b;
+  --color-ghost-line: #343d4b;
   --color-amber-bg: #2a2416;
   --color-amber-line: #4a3d1c;
   --color-amber-ink: #f0e6c8;
   --color-amber: #f6d21b;
-  --color-confetti-red: #e8401c;
-  --color-confetti-blue: #3f8fe8;
-  --color-confetti-purple: #a23fb0;
   --color-twitch: #9146ff;
   --color-twitch-bright: #a970ff;
   --color-kick: #53fc18;
   --color-live: #eb0400;
 
-  --font-display: "Fredoka", "Arial Rounded MT Bold", "Nunito Sans", sans-serif;
+  --font-brand: "Fredoka", "Arial Rounded MT Bold", "Nunito Sans", sans-serif;
+  --font-display: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --color-page: #f6f5ef;
-    --color-band: #edece4;
+    --color-page: #ffffff;
+    --color-band: #f4f6f9;
     --color-card: #ffffff;
-    --color-well: #f0efe8;
-    --color-line: #e2e3da;
-    --color-ink: #17201a;
-    --color-ink-2: #454c45;
-    --color-ink-3: #303830;
-    --color-muted: #5f665f;
-    --color-moss: #0f9d1c;
-    --color-moss-bright: #0c8a18;
-    --color-leaf: #0a7a1c;
-    --color-leaf-bright: #08601a;
+    --color-well: #eef1f5;
+    --color-line: #dde2e9;
+    --color-ink: #10161f;
+    --color-ink-2: #414b59;
+    --color-ink-3: #2a3340;
+    --color-muted: #5b6675;
+    --color-moss: #15803d;
+    --color-moss-bright: #116932;
+    --color-leaf: #117a3a;
+    --color-leaf-bright: #0c5c2b;
     --color-verified: #1677e0;
     --color-ghost: #ffffff;
-    --color-ghost-hover: #f0efe8;
-    --color-ghost-line: #d8d9cf;
+    --color-ghost-hover: #eef1f5;
+    --color-ghost-line: #cfd6df;
     --color-amber-bg: #fdf3d0;
     --color-amber-line: #ecd68a;
     --color-amber-ink: #5a4a10;
@@ -89,65 +86,13 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
   section {
     scroll-margin-top: calc(4rem + 1px);
     @media (width >= 64rem) {
       scroll-margin-top: calc(4.5rem + 1px);
     }
-  }
-}
-
-@utility sticker {
-  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff)
-    drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 18px rgb(0 0 0 / 0.45));
-}
-
-@utility wiggle {
-  transition: transform 0.25s ease;
-  @media (hover: hover) {
-    &:hover {
-      transform: rotate(-3deg) scale(1.04);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-    &:hover {
-      transform: none;
-    }
-  }
-}
-
-@utility confetti {
-  position: absolute;
-  top: -6%;
-  border-radius: 3px;
-  animation:
-    confetti-fall var(--fall, 12s) linear infinite,
-    confetti-sway var(--sway, 3s) ease-in-out infinite alternate;
-  animation-delay: var(--delay, 0s), var(--delay, 0s);
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    top: var(--rest, 30%);
-  }
-}
-
-@keyframes confetti-fall {
-  from {
-    top: -6%;
-  }
-  to {
-    top: 104%;
-  }
-}
-
-@keyframes confetti-sway {
-  from {
-    transform: translateX(-14px) rotate(0deg);
-  }
-  to {
-    transform: translateX(14px) rotate(200deg);
   }
 }
 

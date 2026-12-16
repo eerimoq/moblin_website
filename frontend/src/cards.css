@@ -53,7 +53,7 @@
 }
 
 .tcard-name h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 600;
   font-size: 16px;
   line-height: 1.1;
@@ -71,7 +71,7 @@
   border-radius: 50%;
   background: var(--gem);
   color: var(--gemfg);
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 700;
   font-size: 16px;
   box-shadow:

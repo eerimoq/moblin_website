@@ -17,7 +17,7 @@ export default function Cards() {
         <section class="mx-auto flex max-w-[1120px] flex-col gap-6 px-5 pt-12 pb-10 sm:px-8 lg:pt-18">
           <div class="flex items-start justify-between gap-6">
             <div class="flex max-w-[640px] flex-col gap-4">
-              <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+              <span class="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-leaf">
                 Trading cards
               </span>
               <h1 class="text-[40px] leading-[1.05] font-bold text-balance sm:text-6xl">

@@ -17,7 +17,7 @@ export default function VideoCard(props: { video: Video; compact?: boolean }) {
     >
       <div
         class={[
-          "relative flex items-center justify-center overflow-hidden rounded-2xl border-[1.5px] border-line bg-well",
+          "relative flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-well",
           short() && props.compact ? "h-[350px]" : "",
         ]}
         style={{ "aspect-ratio": short() ? "9 / 16" : "16 / 9" }}

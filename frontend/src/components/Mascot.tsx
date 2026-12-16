@@ -5,7 +5,6 @@ export type MascotVariant = "default" | "party" | "happy" | "thumbs-up" | "looki
 type Props = {
   variant: MascotVariant;
   class?: string;
-  sticker?: boolean;
   alt?: string;
 };
 
@@ -14,7 +13,7 @@ export default function Mascot(props: Props) {
     <img
       src={asset(`logos/logo-${props.variant}.png`)}
       alt={props.alt ?? ""}
-      class={[{ sticker: props.sticker }, props.class]}
+      class={props.class}
       loading="lazy"
       decoding="async"
     />
