@@ -152,13 +152,13 @@ export default function Hero() {
     <section id="top" class="overflow-hidden">
       <div class="mx-auto grid max-w-[1120px] items-center gap-12 px-5 pt-8 pb-10 sm:px-8 lg:grid-cols-2 lg:pt-12 lg:pb-12">
         <div class="flex flex-col gap-6">
-          <span class="font-display text-sm font-semibold uppercase tracking-[0.08em] text-leaf sm:text-[15px]">
+          <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
             {t("Free · Open source · iPhone, iPad and Mac")}
           </span>
-          <h1 class="text-[46px] leading-[1.02] font-bold text-balance sm:text-6xl lg:text-[76px] lg:leading-none">
+          <h1 class="text-[40px] leading-[1.08] font-bold text-balance sm:text-[52px] lg:text-[60px]">
             {t("Stream IRL straight from your iPhone.")}
           </h1>
-          <p class="max-w-[520px] text-lg leading-normal text-ink-2 text-pretty sm:text-[21px]">
+          <p class="max-w-[520px] text-lg leading-normal text-ink-2 text-pretty sm:text-xl">
             {t(
               "Moblin is a free app for going live on Twitch, YouTube, Kick and more. Chat on your " +
                 "screen and bonding for bad signal.",
@@ -221,7 +221,7 @@ export default function Hero() {
         <span class="mr-1 text-[15px] font-bold text-muted">{t("Goes live on")}</span>
         <For each={platforms}>
           {(p) => (
-            <span class="inline-flex h-10 items-center gap-2 rounded-full border-[1.5px] border-line bg-card pr-4 pl-2.5 text-[15px] font-bold text-ink-3">
+            <span class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-card pr-4 pl-2.5 text-[15px] font-bold text-ink-3">
               <BrandIcon name={p.icon} class="size-5" />
               {p.name}
             </span>

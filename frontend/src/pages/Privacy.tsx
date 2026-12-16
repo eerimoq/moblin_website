@@ -27,7 +27,7 @@ export default function Privacy() {
       <main>
         <article class="mx-auto flex max-w-[760px] flex-col gap-10 px-5 pt-12 pb-20 text-ink-2 sm:px-8 lg:pt-18 [&_li]:ml-5 [&_li]:list-disc [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
           <header class="flex flex-col gap-4">
-            <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+            <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
               moblin.app
             </span>
             <h1 class="text-[40px] leading-[1.05] font-bold text-balance text-ink sm:text-6xl">

@@ -12,10 +12,10 @@ export default function Videos() {
       <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-5 sm:px-8">
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
           <div class="flex max-w-[640px] flex-col gap-2.5">
-            <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+            <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
               {t("Videos")}
             </span>
-            <h2 class="text-4xl font-bold sm:text-[46px]">{t("Help and inspiration.")}</h2>
+            <h2 class="text-3xl font-bold sm:text-4xl">{t("Help and inspiration.")}</h2>
           </div>
           <Button href={links.youtube} variant="ghost" class="self-start md:self-auto">
             <Icon name="youtube" class="size-[22px]" />

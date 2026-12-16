@@ -14,14 +14,12 @@ export default function Donate() {
     <section id="donate" class="pt-10 pb-12">
       <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-5 sm:px-8">
         <div class="flex flex-col gap-2.5">
-          <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+          <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
             {t("Donate")}
           </span>
-          <h2 class="text-4xl font-bold sm:text-[46px]">
-            {t("Like Moblin? Give something back.")}
-          </h2>
+          <h2 class="text-3xl font-bold sm:text-4xl">{t("Like Moblin? Give something back.")}</h2>
         </div>
-        <div class="relative flex flex-col gap-5 overflow-hidden rounded-3xl border-[1.5px] border-line bg-card p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-16">
+        <div class="relative flex flex-col gap-5 overflow-hidden rounded-2xl border border-line bg-card p-8 sm:p-12 md:flex-row md:items-center md:justify-between md:gap-10 lg:px-16">
           <Mascot
             variant="heart"
             class="pointer-events-none absolute -right-8 -bottom-10 hidden w-[130px] -rotate-[8deg] opacity-30 lg:block"
@@ -35,7 +33,7 @@ export default function Donate() {
             </p>
             <div class="flex flex-col gap-4">
               <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <div class="relative shrink-0 overflow-hidden rounded-xl border-[1.5px] border-line">
+                <div class="relative shrink-0 overflow-hidden rounded-xl border border-line">
                   <img
                     src={asset("screenshots/icon-shop.webp")}
                     alt={t(

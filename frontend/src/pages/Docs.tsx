@@ -71,7 +71,7 @@ function AiNotice() {
   return (
     <div
       role="note"
-      class="flex items-start gap-3 rounded-2xl border-[1.5px] border-amber-line bg-amber-bg px-5 py-4 text-amber-ink"
+      class="flex items-start gap-3 rounded-2xl border border-amber-line bg-amber-bg px-5 py-4 text-amber-ink"
     >
       <Icon name="warning" class="mt-0.5 size-5 shrink-0" />
       <p>
@@ -160,7 +160,7 @@ function SearchBox(props: {
         placeholder={t("Search settings and guides")}
         autocomplete="off"
         spellcheck="false"
-        class="h-14 w-full rounded-2xl border-[1.5px] border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
+        class="h-14 w-full rounded-2xl border border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
       />
       <Show
         when={props.query}
@@ -257,7 +257,7 @@ function Sidebar(props: { route: Route }) {
         <a
           href="#"
           class={[
-            "rounded-lg px-2 py-1 font-display text-[15px] font-semibold uppercase tracking-[0.08em]",
+            "rounded-lg px-2 py-1 font-display text-[13px] font-bold uppercase tracking-[0.08em]",
             props.route.kind === "home" ? "text-leaf" : "text-muted hover:text-ink",
           ]}
         >
@@ -265,7 +265,7 @@ function Sidebar(props: { route: Route }) {
         </a>
       </div>
       <div class="flex flex-col gap-1">
-        <h2 class="px-2 font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">
+        <h2 class="px-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
           {t("Guides")}
         </h2>
         <ul class="flex flex-col">
@@ -291,7 +291,7 @@ function Sidebar(props: { route: Route }) {
         </ul>
       </div>
       <div class="flex flex-col gap-1">
-        <h2 class="px-2 font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">
+        <h2 class="px-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
           {t("Settings")}
         </h2>
         <ul class="flex flex-col">
@@ -434,12 +434,12 @@ function SettingsPageView(props: { page: SettingsPage }) {
           {(section, sectionIndex) => (
             <section class="flex flex-col gap-2">
               <Show when={section.header}>
-                <h2 class="px-1 font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <h2 class="px-1 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
                   {section.header}
                 </h2>
               </Show>
               <Show when={section.items.length > 0}>
-                <ul class="divide-y divide-line overflow-hidden rounded-2xl border-[1.5px] border-line bg-card">
+                <ul class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
                   <For each={section.items}>
                     {(item, itemIndex) => (
                       <ItemRow item={item} id={`item-${sectionIndex()}-${itemIndex()}`} />
@@ -497,7 +497,7 @@ function Block(props: { block: GuideBlock; id: string }) {
         {(block) => (
           <p
             id={props.id}
-            class="docs-target flow-root rounded-2xl border-[1.5px] border-amber-line bg-amber-bg px-5 py-4 text-amber-ink"
+            class="docs-target flow-root rounded-2xl border border-amber-line bg-amber-bg px-5 py-4 text-amber-ink"
           >
             {block().text}
           </p>
@@ -582,7 +582,7 @@ function GuideView(props: { guide: Guide }) {
   return (
     <article class="flow-root max-w-[720px] space-y-5">
       <header class="flex flex-col gap-3">
-        <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+        <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
           {t("Guide")}
         </span>
         <h1 class="text-[34px] leading-tight font-bold sm:text-[44px]">{props.guide.title}</h1>
@@ -596,7 +596,7 @@ function GuideView(props: { guide: Guide }) {
       </For>
       <Show when={related().length > 0}>
         <section class="clear-both flex flex-col gap-3 pt-4">
-          <h2 class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-muted">
+          <h2 class="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
             {t("Related settings")}
           </h2>
           <ul class="flex flex-wrap gap-2">
@@ -605,7 +605,7 @@ function GuideView(props: { guide: Guide }) {
                 <li>
                   <a
                     href={routeToHash({ kind: "settings", id: page.id })}
-                    class="flex flex-col rounded-xl border-[1.5px] border-line bg-card px-4 py-2 hover:border-leaf"
+                    class="flex flex-col rounded-xl border border-line bg-card px-4 py-2 hover:border-leaf"
                   >
                     <span class="font-bold">{page.title}</span>
                     <span class="text-sm text-muted">{page.path.slice(0, -1).join(" › ")}</span>
@@ -620,7 +620,7 @@ function GuideView(props: { guide: Guide }) {
         {(guide) => (
           <a
             href={routeToHash({ kind: "guide", id: guide().id })}
-            class="clear-both ml-auto flex w-fit flex-col gap-1 rounded-2xl border-[1.5px] border-line bg-card px-5 py-4 text-right hover:border-leaf"
+            class="clear-both ml-auto flex w-fit flex-col gap-1 rounded-2xl border border-line bg-card px-5 py-4 text-right hover:border-leaf"
           >
             <span class="text-sm text-muted">{t("Next guide")}</span>
             <span class="font-bold text-leaf">{guide().title} →</span>
@@ -643,7 +643,7 @@ function Overview() {
               <li>
                 <a
                   href={routeToHash({ kind: "guide", id: guide.id })}
-                  class="flex h-full flex-col gap-1.5 rounded-2xl border-[1.5px] border-line bg-card p-5 hover:border-leaf"
+                  class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-card p-5 hover:border-leaf"
                 >
                   <span class="font-display text-[19px] font-semibold">{guide.title}</span>
                   <span class="text-[15px] text-ink-2">{guide.summary}</span>
@@ -669,7 +669,7 @@ function Overview() {
               <li>
                 <a
                   href={routeToHash({ kind: "settings", id: page.id })}
-                  class="flex h-full items-center justify-between gap-3 rounded-2xl border-[1.5px] border-line bg-card px-5 py-4 hover:border-leaf"
+                  class="flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-card px-5 py-4 hover:border-leaf"
                 >
                   <span class="font-bold">{page.title}</span>
                   <span class="text-sm text-muted">{settingCount(page)}</span>
@@ -679,7 +679,7 @@ function Overview() {
           </For>
         </ul>
         <Show when={rootPage.sections.some((section) => section.items.some((i) => !i.page))}>
-          <ul class="divide-y divide-line overflow-hidden rounded-2xl border-[1.5px] border-line bg-card">
+          <ul class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
             <For each={rootPage.sections}>
               {(section, sectionIndex) => (
                 <For each={section.items}>
@@ -732,7 +732,7 @@ function SearchResults(props: { query: string }) {
               <a
                 href={routeToHash(result.entry.route)}
                 onClick={() => history.replaceState({ scroll: window.scrollY }, "")}
-                class="flex flex-col gap-1 rounded-2xl border-[1.5px] border-line bg-card px-5 py-3.5 hover:border-leaf"
+                class="flex flex-col gap-1 rounded-2xl border border-line bg-card px-5 py-3.5 hover:border-leaf"
               >
                 <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span class="font-bold text-ink">
@@ -869,7 +869,7 @@ export default function Docs() {
         <section class="border-b border-line/40 bg-band">
           <div class="mx-auto flex max-w-[1120px] flex-col gap-5 px-5 pt-10 pb-8 sm:px-8 lg:pt-14">
             <div class="flex flex-col gap-2">
-              <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
+              <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
                 {t("Documentation")}
               </span>
               <h1 class="text-[36px] leading-[1.05] font-bold text-balance sm:text-5xl">
@@ -890,7 +890,7 @@ export default function Docs() {
           <div class="mb-6 lg:hidden">
             <button
               type="button"
-              class="flex w-full items-center justify-between rounded-2xl border-[1.5px] border-line bg-card px-5 py-3 font-bold"
+              class="flex w-full items-center justify-between rounded-2xl border border-line bg-card px-5 py-3 font-bold"
               aria-expanded={menuOpen() ? "true" : "false"}
               onClick={() => setMenuOpen(!menuOpen())}
             >
@@ -898,7 +898,7 @@ export default function Docs() {
               <Icon name={menuOpen() ? "close" : "menu"} class="size-5" />
             </button>
             <Show when={menuOpen()}>
-              <div class="mt-3 rounded-2xl border-[1.5px] border-line bg-card p-3">
+              <div class="mt-3 rounded-2xl border border-line bg-card p-3">
                 <Sidebar route={route()} />
               </div>
             </Show>

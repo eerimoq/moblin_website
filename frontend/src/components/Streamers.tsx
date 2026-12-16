@@ -79,7 +79,7 @@ function ChannelRow(props: { channel: StreamerChannel }) {
       >
         <span
           role="tooltip"
-          class="pointer-events-none absolute bottom-full left-0 z-10 mb-2 hidden w-max max-w-lg rounded-xl border-[1.5px] border-line bg-card px-4 py-2 font-bold text-ink shadow-lg group-hover:block"
+          class="pointer-events-none absolute bottom-full left-0 z-10 mb-2 hidden w-max max-w-lg rounded-xl border border-line bg-card px-4 py-2 font-bold text-ink shadow-lg group-hover:block"
         >
           {props.channel.title ??
             t("{name} on {platform}", {
@@ -129,7 +129,7 @@ function Snapshot(props: { streamer: Streamer }) {
 
 function StreamerCard(props: { streamer: Streamer }) {
   return (
-    <li class="flex flex-col gap-4 rounded-3xl border-[1.5px] border-line bg-card p-5">
+    <li class="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5">
       <Snapshot streamer={props.streamer} />
       <ul class="flex flex-col gap-3">
         <For each={props.streamer.channels}>{(channel) => <ChannelRow channel={channel} />}</For>
@@ -177,7 +177,7 @@ function StreamerCard(props: { streamer: Streamer }) {
 
 function PlaceholderCard() {
   return (
-    <li class="animate-pulse rounded-3xl border-[1.5px] border-line bg-card p-5" aria-hidden="true">
+    <li class="animate-pulse rounded-2xl border border-line bg-card p-5" aria-hidden="true">
       <div class="flex items-center gap-3">
         <span class="size-11 shrink-0 rounded-full bg-ghost" />
         <span class="h-4 w-28 rounded-full bg-ghost" />
@@ -192,18 +192,11 @@ export default function Streamers() {
   return (
     <section id="streamers" class="pt-10 pb-12">
       <div class="mx-auto flex max-w-[1120px] flex-col gap-10 px-5 sm:px-8">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
-          <div class="flex max-w-[640px] flex-col gap-2.5">
-            <span class="font-display text-[15px] font-semibold uppercase tracking-[0.08em] text-leaf">
-              {t("Streamers")}
-            </span>
-            <h2 class="text-4xl font-bold sm:text-[46px]">{t("Who's streaming with Moblin.")}</h2>
-          </div>
-          <p class="max-w-[440px] text-lg text-muted">
-            {t(
-              "IRL streamers who recently went live with Moblin. Drop by their channels and say hi.",
-            )}
-          </p>
+        <div class="flex flex-col gap-2.5">
+          <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
+            {t("Streamers")}
+          </span>
+          <h2 class="text-3xl font-bold sm:text-4xl">{t("Who's streaming with Moblin.")}</h2>
         </div>
         <Errored
           fallback={
