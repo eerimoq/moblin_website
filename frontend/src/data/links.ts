@@ -43,11 +43,3 @@ export const pages = {
   cards: "/cards/",
   privacy: "/privacy/",
 } as const;
-
-export const platforms = [
-  { name: "Twitch", icon: "twitch" },
-  { name: "YouTube", icon: "youtube" },
-  { name: "Kick", icon: "kick" },
-  { name: "Facebook", icon: "facebook" },
-  { name: "OBS Studio", icon: "obs" },
-] as const;

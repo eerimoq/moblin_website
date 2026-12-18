@@ -1,8 +1,7 @@
 import { For } from "solid-js";
 import { asset } from "../asset";
-import { links, platforms } from "../data/links";
+import { links } from "../data/links";
 import Button from "./Button";
-import BrandIcon from "./BrandIcon";
 import Icon from "./Icon";
 import Mascot from "./Mascot";
 import { t } from "../i18n";
@@ -217,19 +216,44 @@ export default function Hero() {
           </div>
         </div>
       </div>
-      <div class="mx-auto flex max-w-[1120px] flex-wrap items-center gap-3 px-5 pb-10 sm:px-8 lg:pb-12">
-        <span class="mr-1 text-[15px] font-bold text-muted">{t("Goes live on")}</span>
-        <For each={platforms}>
-          {(p) => (
-            <span class="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-card pr-4 pl-2.5 text-[15px] font-bold text-ink-3">
-              <BrandIcon name={p.icon} class="size-5" />
-              {p.name}
-            </span>
-          )}
-        </For>
-        <span class="ml-1 text-[15px] text-muted">
-          {t("and anything that speaks RTMP or SRT.")}
-        </span>
+      <div class="mx-auto max-w-[1120px] px-5 pb-10 sm:px-8 lg:pb-12">
+        <a
+          href={links.cloud}
+          target="_blank"
+          rel="noopener"
+          class="group flex flex-col gap-6 rounded-2xl border border-line bg-card p-7 transition-colors hover:border-leaf sm:p-9 lg:flex-row lg:items-center lg:gap-10"
+        >
+          <div class="flex items-center gap-4 lg:w-[300px] lg:shrink-0">
+            <img src={asset("logos/logo-cloud-small.png")} alt="" class="h-14 w-auto shrink-0" />
+            <div>
+              <h2 class="text-2xl font-bold text-ink">{t("Moblin Cloud")}</h2>
+              <p class="text-base text-muted">{t("Moblin, beyond the phone.")}</p>
+            </div>
+          </div>
+          <ul class="grid flex-1 gap-5 sm:grid-cols-2">
+            <li class="flex gap-3">
+              <Icon name="location" class="size-7 shrink-0 text-leaf" />
+              <div>
+                <h3 class="text-lg font-bold text-ink">{t("Travels")}</h3>
+                <p class="text-base text-ink-2">
+                  {t("A map of the places you streamed from, with clips and pictures.")}
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <Icon name="remote" class="size-7 shrink-0 text-leaf" />
+              <div>
+                <h3 class="text-lg font-bold text-ink">{t("Remote control")}</h3>
+                <p class="text-base text-ink-2">
+                  {t("Let a friend help run your stream from anywhere.")}
+                </p>
+              </div>
+            </li>
+          </ul>
+          <span class="shrink-0 text-lg font-bold text-leaf group-hover:underline">
+            {t("Try Moblin Cloud")} →
+          </span>
+        </a>
       </div>
     </section>
   );
