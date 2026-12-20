@@ -13,6 +13,7 @@ export const links = {
   cloud,
   travels: `${cloud}travels/`,
   travelsEmbed: `${cloud}travels/embed/`,
+  travelsAdd: `${cloud}#travels`,
   appStore: "https://apps.apple.com/app/id6466745933",
   macRelease: "https://github.com/eerimoq/moblin/releases/latest",
   moblinkAndroid: "https://play.google.com/store/apps/details?id=com.eerimoq.moblink",

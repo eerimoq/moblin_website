@@ -14,10 +14,16 @@ export default function Travels() {
             </span>
             <h2 class="text-3xl font-bold sm:text-4xl">{t("Where streamers have been.")}</h2>
           </div>
-          <Button href={links.travels} variant="ghost" class="self-start md:self-auto">
-            <Icon name="globe" class="size-[22px]" />
-            {t("Open the map")}
-          </Button>
+          <div class="flex flex-wrap gap-3 self-start md:self-auto">
+            <Button href={links.travelsAdd}>
+              <Icon name="location" class="size-[22px]" />
+              {t("Add me")}
+            </Button>
+            <Button href={links.travels} variant="ghost">
+              <Icon name="globe" class="size-[22px]" />
+              {t("Open the map")}
+            </Button>
+          </div>
         </div>
         <iframe
           src={links.travelsEmbed}
