@@ -221,16 +221,21 @@ export default function Hero() {
           href={links.cloud}
           target="_blank"
           rel="noopener"
-          class="group flex flex-col gap-6 rounded-2xl border border-line bg-card p-7 transition-colors hover:border-leaf sm:p-9 lg:flex-row lg:items-center lg:gap-10"
+          class="group flex flex-col gap-6 rounded-2xl border border-line bg-card p-7 transition-colors hover:border-leaf sm:p-9"
         >
-          <div class="flex items-center gap-4 lg:w-[300px] lg:shrink-0">
-            <img src={asset("logos/logo-cloud-small.png")} alt="" class="h-14 w-auto shrink-0" />
-            <div>
-              <h2 class="text-2xl font-bold text-ink">{t("Moblin Cloud")}</h2>
-              <p class="text-base text-muted">{t("Moblin, beyond the phone.")}</p>
+          <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-4">
+            <div class="flex items-center gap-4">
+              <img src={asset("logos/logo-cloud-small.png")} alt="" class="h-14 w-auto shrink-0" />
+              <div>
+                <h2 class="text-2xl font-bold text-ink">{t("Moblin Cloud")}</h2>
+                <p class="text-base text-muted">{t("Moblin, beyond the phone.")}</p>
+              </div>
             </div>
+            <span class="shrink-0 text-lg font-bold text-leaf group-hover:underline">
+              {t("Try Moblin Cloud")} →
+            </span>
           </div>
-          <ul class="grid flex-1 gap-5 sm:grid-cols-2">
+          <ul class="grid gap-5 sm:grid-cols-3">
             <li class="flex gap-3">
               <Icon name="location" class="size-7 shrink-0 text-leaf" />
               <div>
@@ -249,10 +254,16 @@ export default function Hero() {
                 </p>
               </div>
             </li>
+            <li class="flex gap-3">
+              <Icon name="sparkles" class="size-7 shrink-0 text-leaf" />
+              <div>
+                <h3 class="text-lg font-bold text-ink">{t("AI apps")}</h3>
+                <p class="text-base text-ink-2">
+                  {t("Ask Claude, Mistral or another AI app to switch scene or build one.")}
+                </p>
+              </div>
+            </li>
           </ul>
-          <span class="shrink-0 text-lg font-bold text-leaf group-hover:underline">
-            {t("Try Moblin Cloud")} →
-          </span>
         </a>
       </div>
     </section>

@@ -6,6 +6,7 @@ export type IconName =
   | "bell"
   | "bonding"
   | "remote"
+  | "sparkles"
   | "plug"
   | "tap"
   | "discord"
@@ -192,6 +193,9 @@ export default function Icon(props: Props) {
         <Match when={props.name === "video"}>
           <rect x="3" y="6" width="13" height="12" rx="2" />
           <path d="m16 10.5 5-3v9l-5-3" />
+        </Match>
+        <Match when={props.name === "sparkles"}>
+          <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" />
         </Match>
       </Switch>
     </svg>
