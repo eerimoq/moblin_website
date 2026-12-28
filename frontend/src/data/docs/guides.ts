@@ -66,6 +66,7 @@ export const guides: Guide[] = [
         ],
       },
       { type: "h", text: t("Go live") },
+      { type: "card", id: "background" },
       {
         type: "p",
         text: t(
@@ -74,10 +75,20 @@ export const guides: Guide[] = [
         ),
       },
       { type: "h", text: t("Good to know") },
+      { type: "card", id: "website" },
       {
         type: "list",
         items: [
           t("To select another stream, turn on its toggle in Settings → Streams."),
+          t(
+            "Background streaming, in the stream's settings, keeps you live and recording " +
+              "when the app is in the background.",
+          ),
+          t(
+            "Go live notification, in the stream's settings, posts to Discord and lists you " +
+              "on moblin.app. Send it from the dialog after tapping Go Live, or with the Stream " +
+              "quick button.",
+          ),
           t("Resolution, FPS and codec are in Settings → Streams → <your stream> → Video."),
           t("The stream URL is in Settings → Streams → <your stream> → URL."),
           t("Swipe left on a stream in the list to duplicate or delete it."),
@@ -89,7 +100,7 @@ export const guides: Guide[] = [
         ],
       },
     ],
-    related: ["streams", "stream", "stream-video"],
+    related: ["streams", "stream", "stream-video", "background-streaming", "go-live-notification"],
   },
   {
     id: "quick-buttons",
@@ -157,8 +168,8 @@ export const guides: Guide[] = [
         ],
       },
       { type: "video", id: "2nCTa-3D9vM" },
+      { type: "video", id: "qJaUdIUuIhM" },
       { type: "h", text: t("Zoom and scene controls") },
-      { type: "video", id: "5v07BwaDe0s" },
       {
         type: "p",
         text: t(
@@ -419,6 +430,7 @@ export const guides: Guide[] = [
         ),
       },
       { type: "h", text: t("Adaptive bitrate") },
+      { type: "card", id: "abr" },
       {
         type: "p",
         text: t(
@@ -564,6 +576,7 @@ export const guides: Guide[] = [
           ),
         ],
       },
+      { type: "card", id: "vtuber" },
       {
         type: "p",
         text: t(
@@ -1295,6 +1308,7 @@ export const guides: Guide[] = [
         ),
       },
       { type: "h", text: t("Install the plugin on the computer") },
+      { type: "video", id: "biypDyBuCzw" },
       {
         type: "p",
         text: t(
@@ -1515,6 +1529,327 @@ export const guides: Guide[] = [
     ],
     related: ["srt-la", "adaptive-bitrate", "stream-video", "obs-remote-control"],
   },
+  {
+    id: "camera",
+    title: t("Camera, zoom and portrait"),
+    summary: t("Pick a lens, zoom, stream in portrait and control focus, exposure and colors."),
+    blocks: [
+      { type: "h", text: t("Pick a camera") },
+      {
+        type: "list",
+        items: [
+          t(
+            "Each scene has its own camera. Pick it in Settings → Scenes → <your scene> → " +
+              "Video source → Name: a back or front lens such as Wide, Ultra wide or " +
+              "Telephoto, or an external camera.",
+          ),
+          t(
+            "Triple, Dual and Wide dual switch lens as you zoom. The (auto) ones keep several " +
+              "lenses powered on to switch quickly, which uses more energy. The (low power) " +
+              "ones have one lens active at a time.",
+          ),
+          t(
+            "Mirror front camera, in Settings → Camera, is Stream and screen, Screen only " +
+              "or Off.",
+          ),
+        ],
+      },
+      {
+        type: "tip",
+        text: t(
+          "The ultra wide lens does not perform well in low light, and the auto cameras use " +
+            "it when zoom is 0.5-1.0x.",
+        ),
+      },
+      { type: "h", text: t("Zoom") },
+      { type: "video", id: "5v07BwaDe0s" },
+      {
+        type: "list",
+        items: [
+          t("Pinch the video to zoom, or tap a zoom preset button."),
+          t(
+            "Settings → Camera → Zoom has the presets of the back and the front camera. Tap " +
+              "Create, then the preset to set its X. Speed sets how fast a preset zooms, and " +
+              "Camera switching the zoom to set when switching to the back or front camera.",
+          ),
+          t(
+            "Settings → Display → Zoom and scene controls sets the Layout of the zoom and " +
+              "scene buttons in landscape, Big buttons, and whether the zoom Buttons and " +
+              "Slider show.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Portrait") },
+      {
+        type: "list",
+        items: [
+          t(
+            "To stream in portrait, turn on Settings → Streams → <your stream> → Portrait. " +
+              "It cannot be changed while live or recording.",
+          ),
+          t(
+            "Portrait in Settings → Display, also the Portrait quick button, only turns the " +
+              "user interface, which is useful with an external camera and a portrait phone " +
+              "holder. Video position moves the video up and down.",
+          ),
+          t(
+            "Auto rotate to portrait, in Settings → Display, rotates the user interface when " +
+              "the phone is held in portrait.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Stabilization, focus and colors") },
+      {
+        type: "list",
+        items: [
+          t(
+            "Video stabilization, in Settings → Camera, is Off, Standard, Cinematic or, on " +
+              "iOS 18 and later, Cinematic extended enhanced. Override video stabilization " +
+              "in a scene sets it for that scene only.",
+          ),
+          t("Fixed horizon keeps the horizon level with the phone's own cameras."),
+          t(
+            "The Camera quick button shows EXB (exposure bias), WB (white balance), ISO, EXP " +
+              "(exposure) and FOC (focus). Tap one for its slider. All but EXB have a lock " +
+              "that switches between manual and automatic.",
+          ),
+          t(
+            "With Tap screen to focus, tap the video to focus there and long press it to " +
+              "return to autofocus. It does not work well with interactive chat.",
+          ),
+          t(
+            "Camera controls adds zoom and exposure bias to the iPhone's Camera Control on " +
+              "iOS 18 and later. It takes over the volume buttons, and the selfie stick " +
+              "button stops working.",
+          ),
+          t(
+            "Color space, in Settings → Camera, offers Apple Log on supported iPhones, with " +
+              "an Apple Log LUT. Add your own .cube and .png LUTs in Settings → Camera → " +
+              "LUTs and turn them on with the LUTs quick button.",
+          ),
+        ],
+      },
+    ],
+    related: ["camera", "zoom", "zoom-and-scene-controls", "luts", "display", "scene", "stream"],
+  },
+  {
+    id: "audio",
+    title: t("Audio and mics"),
+    summary: t("Pick the mic, mute, watch the audio level and fix audio that is out of sync."),
+    blocks: [
+      { type: "h", text: t("Choose the mic") },
+      {
+        type: "steps",
+        items: [
+          t(
+            "Tap the Mic quick button, or go to Settings → Audio → Mic. The list has the " +
+              "built-in mics, external mics, and ingest streams, media players and screen " +
+              "capture.",
+          ),
+          t("Tap a connected mic to use it."),
+          t("Drag the mics into order, with the highest priority mic at the top of the list."),
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          t(
+            "Moblin switches to a mic with higher priority than the current one when it " +
+              "connects, and to the highest priority connected mic when the current one " +
+              "disconnects.",
+          ),
+          t(
+            "To use another mic in one scene, turn on Override under Mic in Settings → Scenes " +
+              "→ <your scene> and pick the mic. It is used, if connected, when you switch to " +
+              "that scene.",
+          ),
+          t(
+            "Bluetooth output only, in Settings → Audio, is on by default and makes most " +
+              "Bluetooth speakers work better. Turn it off to use a Bluetooth mic.",
+          ),
+          t("Talkback, in Settings → Talkback, plays audio from an ingest in your speakers."),
+        ],
+      },
+      { type: "h", text: t("Mute and audio level") },
+      {
+        type: "list",
+        items: [
+          t("The Mute quick button mutes the audio."),
+          t(
+            "The audio level in the status at the top right is a green, yellow and red bar. " +
+              "It shows Muted when muted.",
+          ),
+          t(
+            "Settings → Display → Status has Audio level to show or hide it and Big audio " +
+              "level meter for a larger bar.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Audio settings") },
+      {
+        type: "list",
+        items: [
+          t(
+            "Settings → Streams → <your stream> → Audio: Codec, AAC by default or Opus, and " +
+              "Bitrate, 32 to 320 Kbps and 128 Kbps by default. 128 Kbps or higher is " +
+              "recommended. WHIP generally only supports Opus.",
+          ),
+          t(
+            "Output gain, in Settings → Audio, makes all audio up to 24 dB louder. Gains adds " +
+              "-24 to 24 dB per mic on top of it.",
+          ),
+          t("Input gain is typically only supported by external mics."),
+          t(
+            "Prefer stereo mic records in stereo. It only works when the front or back mic is " +
+              "selected.",
+          ),
+          t(
+            "Output channel 1 and Output channel 2 map the mic's input channels to the output " +
+              "channels. Mono audio only uses output channel 1.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Audio and video out of sync") },
+      {
+        type: "p",
+        text: t(
+          "Go to Settings → Audio → Delays and move the mic's slider, from -0.5 to 0.5 " +
+            "seconds. A positive delay makes the audio later, a negative delay earlier.",
+        ),
+      },
+    ],
+    related: ["audio", "stream-audio", "scene", "status", "talkback"],
+  },
+  {
+    id: "macros-and-controllers",
+    title: t("Macros, keyboards and controllers"),
+    summary: t(
+      "Run several actions with one tap, and control Moblin with a keyboard, game " +
+        "controller, gimbal, selfie stick or Stream Deck.",
+    ),
+    card: "macros",
+    blocks: [
+      {
+        type: "p",
+        text: t(
+          "A macro is a sequence of actions that runs with a single tap. It can also wait " +
+            "for events, such as a new follower, before continuing.",
+        ),
+      },
+      { type: "h", text: t("Create a macro") },
+      {
+        type: "steps",
+        items: [
+          t("Go to Settings → Macros, tap Create and open the new macro to name it."),
+          t(
+            "Under Actions, tap Create for each action and pick its Function. Actions run " +
+              "from top to bottom.",
+          ),
+          t(
+            "Set Repeat to Count or Forever to run the actions more than once, and turn on " +
+              "Run at app start for macros that wait for events.",
+          ),
+          t("Tap Run to try it. Cancel stops a running macro."),
+        ],
+      },
+      { type: "h", text: t("Actions") },
+      {
+        type: "list",
+        items: [
+          t(
+            "Change things: Scene, Zoom, Filters, Reaction, Scenes (enable and disable " +
+              "scenes), Record, Snapshot, Mute, Torch, Auto scene switcher, DJI devices and " +
+              "Move to gimbal preset.",
+          ),
+          t(
+            "Tell people: Send chat message, Notification, Play sound and Send Twitch " +
+              "shoutout.",
+          ),
+          t(
+            "Control the flow: Delay (1 to 60 seconds), Wait for event, If, which runs a " +
+              "given number of the following actions if a condition is met, and Run macro.",
+          ),
+          t(
+            "Wait for event waits for a Twitch or Kick event, such as a follow, subscription " +
+              "or raid, or for Go live, End, Start recording, Stop recording and Switch scene.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Run a macro") },
+      {
+        type: "list",
+        items: [
+          t("The Macros quick button lists your macros with Run and Cancel."),
+          t(
+            "A key or button with the Macro function (see below) starts the macro, and " +
+              "cancels it when it is running.",
+          ),
+          t(
+            "With the chat bot: !moblin macro run <name> and !moblin macro cancel <name>, " +
+              "which moderators are not allowed to use by default.",
+          ),
+          t("The remote control assistant has Macros with Run and Cancel for each macro."),
+        ],
+      },
+      { type: "h", text: t("Keyboards and controllers") },
+      { type: "card", id: "gamepad" },
+      {
+        type: "list",
+        items: [
+          t(
+            "Keyboard: in Settings → Keyboard, tap Create, type the key and pick its " +
+              "Function. On Mac, turn on Global hotkey for a key to use it in any app " +
+              "together with the global hotkey modifier keys, Control, Option and Command " +
+              "by default.",
+          ),
+          t(
+            "Game controllers: Settings → Game controllers → Controller 1 is the first " +
+              "connected controller. Its buttons have defaults, such as zoom on Up and Down, " +
+              "Torch on A and Mute on B. A thumb stick can do Gimbal pan and tilt.",
+          ),
+          t(
+            "Gimbal: gimbals that support DockKit. Settings → Gimbal has the zoom Speed, " +
+              "Tracking, the functions of the Shutter button (Record by default) and Flip " +
+              "button (Switch scene by default), and Presets. Save current position adds a " +
+              "preset.",
+          ),
+          t(
+            "Selfie stick: turn on Settings → Selfie stick → Enabled to run a function, " +
+              "Switch scene by default, with the stick's button or the volume buttons. The " +
+              "volume can then only be changed in Control Center, and it does not work with " +
+              "Camera controls enabled.",
+          ),
+          t(
+            "Stream decks (iPad only): install Stream Deck Connect from the App Store and " +
+              "enable the Stream Deck Device Driver in its settings. In Settings → Stream " +
+              "decks, create a layout, pick its Model (Mini, Classic or XL), tap each key to " +
+              "set its Function, Text and Color, and select the layout as Current.",
+          ),
+        ],
+      },
+      {
+        type: "p",
+        text: t(
+          "They all share one list of functions, such as Record, Stream, Mute, Torch, Stealth " +
+            "mode, Scene, Switch scene, Widget, Macro, Play sound, Instant replay, Snapshot, " +
+            "Pause TTS, the gimbal movements and presets, and the filters. Zoom in and Zoom " +
+            "out are not available for the gimbal's buttons, the selfie stick and Stream Deck " +
+            "keys.",
+        ),
+      },
+    ],
+    related: [
+      "macros",
+      "macro",
+      "action",
+      "keyboard",
+      "game-controllers",
+      "controller-button",
+      "gimbal",
+      "selfie-stick",
+      "stream-decks",
+    ],
+  },
 ];
 
 const group = (title: string, ids: string[]) => ({
@@ -1530,6 +1865,7 @@ export const guideGroups = [
     "youtube",
     "obs-and-own-server",
     "bonding",
+    "troubleshooting",
   ]),
   group(t("On the stream"), [
     "scenes-and-widgets",
@@ -1542,12 +1878,13 @@ export const guideGroups = [
   ]),
   group(t("Control Moblin"), [
     "quick-buttons",
+    "macros-and-controllers",
     "remote-control",
     "moblin-cloud",
     "apple-watch",
     "deep-links-and-settings",
   ]),
-  group(t("Cameras and help"), ["ingests", "mobcam", "troubleshooting"]),
+  group(t("Cameras and audio"), ["camera", "audio", "ingests", "mobcam"]),
 ];
 
 export const orderedGuides = guideGroups.flatMap((group) => group.guides);

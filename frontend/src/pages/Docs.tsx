@@ -416,6 +416,9 @@ function PageRow(props: { item: SettingItem; id: string; default?: string }) {
           </Show>
         </span>
         <span class="flex shrink-0 items-center gap-3">
+          <Show when={props.item.only}>
+            <span class="text-sm text-muted">{props.item.only}</span>
+          </Show>
           <Show when={props.default}>
             <span class="text-sm text-muted">
               {t("Default {value}", { value: props.default! })}
@@ -434,6 +437,7 @@ function ItemRow(props: { item: SettingItem; id: string; items: SettingItem[] })
   const facts = () =>
     [
       props.item.type === "button" && t("Button"),
+      props.item.only,
       (props.item.default ?? twin("toggle")?.default) &&
         t("Default {value}", { value: (props.item.default ?? twin("toggle")?.default)! }),
       props.item.range && t("Range {value}", { value: props.item.range }),
@@ -1054,21 +1058,23 @@ export default function Docs() {
         </Show>
         <div
           ref={(element) => (main = element)}
-          class="mx-auto max-w-[1120px] scroll-mt-16 px-5 py-6 sm:px-8 lg:grid lg:scroll-mt-18 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 lg:py-10"
+          class="mx-auto max-w-[1120px] scroll-mt-16 px-5 pt-2 pb-6 sm:px-8 lg:grid lg:scroll-mt-18 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 lg:py-10"
         >
-          <div class="mb-6 flex flex-col gap-3 lg:hidden">
-            <Show when={!desktop()}>{search()}</Show>
-            <button
-              type="button"
-              class="flex w-full items-center justify-between rounded-xl border border-line bg-card px-4 py-2.5 font-semibold"
-              aria-expanded={menuOpen() ? "true" : "false"}
-              onClick={() => setMenuOpen(!menuOpen())}
-            >
-              {t("Browse guides and settings")}
-              <Icon name={menuOpen() ? "close" : "menu"} class="size-5" />
-            </button>
+          <div class="sticky top-16 z-10 -mx-5 mb-4 flex flex-col gap-3 bg-page/92 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+            <div class="flex gap-2">
+              <Show when={!desktop()}>{search()}</Show>
+              <button
+                type="button"
+                class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-card"
+                aria-label={t("Browse guides and settings")}
+                aria-expanded={menuOpen() ? "true" : "false"}
+                onClick={() => setMenuOpen(!menuOpen())}
+              >
+                <Icon name={menuOpen() ? "close" : "list"} class="size-5" />
+              </button>
+            </div>
             <Show when={menuOpen()}>
-              <div class="rounded-xl border border-line bg-card p-3">
+              <div class="max-h-[65vh] overflow-y-auto rounded-xl border border-line bg-card p-3">
                 <Sidebar route={route()} />
               </div>
             </Show>
