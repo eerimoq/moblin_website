@@ -1,6 +1,6 @@
 {
-  "commit": "696fce63dbde99e86b70fec0a4237e03b163a948",
-  "date": "2026-12-06",
+  "commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
+  "date": "2026-12-28",
   "pages": [
     {
       "id": "settings",
@@ -261,11 +261,6 @@
               "label": "App mode",
               "options": ["Streaming", "Chat phone"],
               "default": "Streaming"
-            },
-            {
-              "type": "toggle",
-              "label": "Show all settings",
-              "default": "Off"
             }
           ]
         }
@@ -326,11 +321,6 @@
             },
             {
               "type": "page",
-              "label": "Multi streaming",
-              "page": "multi-streaming"
-            },
-            {
-              "type": "page",
               "label": "RIST",
               "page": "rist"
             },
@@ -343,6 +333,11 @@
               "type": "setting",
               "label": "Mobcam",
               "description": "Connect this device to a computer with a USB cable and run the Moblin Mobcam host tool on the computer to receive the stream. The computer connects to the port above over the cable.\n\nChange the port by editing the URL."
+            },
+            {
+              "type": "page",
+              "label": "Multi streaming",
+              "page": "multi-streaming"
             }
           ]
         },
@@ -714,67 +709,6 @@
       ]
     },
     {
-      "id": "multi-streaming",
-      "title": "Multi streaming",
-      "path": ["Settings", "Streams", "Stream", "Multi streaming"],
-      "parent": "stream",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "note",
-              "label": "Stream to additional destinations directly from this device."
-            },
-            {
-              "type": "note",
-              "label": "⚠️ This will increase network bandwidth usage, system load and device heat."
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Destination",
-              "page": "destination"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "destination",
-      "title": "Destination",
-      "path": ["Settings", "Streams", "Stream", "Multi streaming", "Destination"],
-      "parent": "multi-streaming",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Name"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "URL"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "rist",
       "title": "RIST",
       "path": ["Settings", "Streams", "Stream", "RIST"],
@@ -926,6 +860,71 @@
             {
               "type": "setting",
               "label": "URLs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multi-streaming",
+      "title": "Multi streaming",
+      "path": ["Settings", "Streams", "Stream", "Multi streaming"],
+      "parent": "stream",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "note",
+              "label": "Stream to additional destinations directly from this device."
+            },
+            {
+              "type": "note",
+              "label": "⚠️ This will increase network bandwidth usage, system load and device heat."
+            },
+            {
+              "type": "note",
+              "label": "Only RTMP streams can have additional destinations. This stream uses …."
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Destination",
+              "page": "destination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "destination",
+      "title": "Destination",
+      "path": ["Settings", "Streams", "Stream", "Multi streaming", "Destination"],
+      "parent": "multi-streaming",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "URL"
             }
           ]
         }
@@ -1402,6 +1401,10 @@
             {
               "type": "note",
               "label": "A low-quality low-latency stream sent to a WHIP server. Can be used to preview the stream from another device."
+            },
+            {
+              "type": "note",
+              "label": "⚠️ Preview stream audio does not support 44.1 kHz. Select 48 kHz mixer output in Audio settings."
             }
           ]
         },
@@ -2288,6 +2291,11 @@
               "type": "toggle",
               "label": "Fill frame",
               "default": "Off"
+            },
+            {
+              "type": "toggle",
+              "label": "Face effects",
+              "default": "On"
             }
           ]
         },
@@ -2300,6 +2308,17 @@
               "label": "Quick switch group",
               "options": ["-- None --", "1", "2", "3", "4"],
               "default": "-- None --"
+            }
+          ]
+        },
+        {
+          "header": "Mic",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Audio mixer",
+              "page": "audio-mixer"
             }
           ]
         },
@@ -2632,6 +2651,21 @@
             {
               "type": "setting",
               "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "picker",
+              "label": "Identify by",
+              "options": ["Stream id", "Port"]
+            },
+            {
+              "type": "setting",
+              "label": "SRT port"
             },
             {
               "type": "setting",
@@ -3152,7 +3186,7 @@
           "items": [
             {
               "type": "note",
-              "label": "Use a display, an application or a window as video source in scenes and widgets."
+              "label": "Use a display, an application or a window as video source and mic."
             }
           ]
         },
@@ -3217,6 +3251,246 @@
       ]
     },
     {
+      "id": "audio-mixer",
+      "title": "Audio mixer",
+      "path": ["Settings", "Scenes", "Scene", "Audio mixer"],
+      "parent": "scene",
+      "sections": [
+        {
+          "header": "Scene: …",
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Mic override",
+              "default": "Off"
+            },
+            {
+              "type": "picker",
+              "label": "Mic"
+            },
+            {
+              "type": "setting",
+              "label": "Gain"
+            },
+            {
+              "type": "setting",
+              "label": "Delay"
+            }
+          ]
+        },
+        {
+          "header": "Output, all scenes",
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Gain"
+            },
+            {
+              "type": "picker",
+              "label": "Channels",
+              "options": ["Mono", "Stereo"],
+              "default": "Mono"
+            },
+            {
+              "type": "picker",
+              "label": "Sample rate"
+            }
+          ]
+        },
+        {
+          "header": "Mic priority, all scenes",
+          "footer": "Only one of these mics can be used at a time. The highest priority connected mic is used, unless a scene overrides it.",
+          "items": []
+        },
+        {
+          "header": "Shortcut",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Audio",
+              "page": "audio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "path": ["Settings", "Audio"],
+      "parent": "settings",
+      "sections": [
+        {
+          "header": "Shortcut",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Audio",
+              "page": "stream-audio"
+            },
+            {
+              "type": "page",
+              "label": "Audio mixer",
+              "page": "audio-mixer"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Mic",
+              "page": "mic"
+            },
+            {
+              "type": "setting",
+              "label": "Delays",
+              "description": "A positive delay makes the audio later, a negative delay earlier.\n\nUse to synchronize audio and video."
+            },
+            {
+              "type": "setting",
+              "label": "Gains",
+              "description": "Added to the output gain when the mic is selected."
+            }
+          ]
+        },
+        {
+          "header": "Input gain",
+          "footer": "Typically only supported by external mics.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Input gain"
+            }
+          ]
+        },
+        {
+          "header": "Output gain",
+          "footer": "0.0 dB by default, leaving the input level unchanged.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Output gain"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Makes most Bluetooth speakers work better.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Bluetooth output only",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Only works when front or back mic is selected.\n\nSwitching between mono and stereo mics may not work.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Prefer stereo mic",
+              "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": "Input to output channel mapping",
+          "footer": "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Output channel 1"
+            },
+            {
+              "type": "setting",
+              "label": "Output channel 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mic",
+      "title": "Mic",
+      "path": ["Settings", "Audio", "Mic"],
+      "parent": "audio",
+      "sections": [
+        {
+          "header": "Scene: …",
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Mic override",
+              "default": "Off"
+            },
+            {
+              "type": "picker",
+              "label": "Mic"
+            },
+            {
+              "type": "setting",
+              "label": "Gain"
+            },
+            {
+              "type": "setting",
+              "label": "Delay"
+            }
+          ]
+        },
+        {
+          "header": "Output, all scenes",
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Gain"
+            },
+            {
+              "type": "picker",
+              "label": "Channels",
+              "options": ["Mono", "Stereo"],
+              "default": "Mono"
+            },
+            {
+              "type": "picker",
+              "label": "Sample rate"
+            }
+          ]
+        },
+        {
+          "header": "Mic priority, all scenes",
+          "footer": "Only one of these mics can be used at a time. The highest priority connected mic is used, unless a scene overrides it.",
+          "items": []
+        },
+        {
+          "header": "Shortcut",
+          "footer": null,
+          "items": [
+            {
+              "type": "page",
+              "label": "Audio",
+              "page": "audio"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Highest priority mic at the top of the list.",
+          "items": []
+        }
+      ]
+    },
+    {
       "id": "widget",
       "title": "Widget",
       "path": ["Settings", "Scenes", "Widget"],
@@ -3250,11 +3524,6 @@
               "type": "page",
               "label": "Text",
               "page": "text"
-            },
-            {
-              "type": "page",
-              "label": "Crop",
-              "page": "crop"
             },
             {
               "type": "page",
@@ -3614,13 +3883,35 @@
           "footer": null,
           "items": [
             {
+              "type": "picker",
+              "label": "Source",
+              "options": ["URL", "Files"],
+              "default": "URL"
+            },
+            {
               "type": "setting",
               "label": "URL"
-            },
+            }
+          ]
+        },
+        {
+          "header": "Website",
+          "footer": "A single HTML file, or a zip file with an index.html at its root.",
+          "items": []
+        },
+        {
+          "header": null,
+          "footer": "When \"Match size in scene\" is enabled, the webpage is rendered in the width and height the widget has in each scene, without scaling.",
+          "items": [
             {
               "type": "setting",
               "label": "Style sheet",
               "description": "For example:\n\nbody {background-color: powderblue;}\n\nh1 {color: blue;}\n\np {color: red;}"
+            },
+            {
+              "type": "toggle",
+              "label": "Match size in scene",
+              "default": "Off"
             },
             {
               "type": "setting",
@@ -4421,40 +4712,6 @@
       ]
     },
     {
-      "id": "crop",
-      "title": "Crop",
-      "path": ["Settings", "Scenes", "Widget", "Crop"],
-      "parent": "widget",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "picker",
-              "label": "Source widget"
-            },
-            {
-              "type": "setting",
-              "label": "X"
-            },
-            {
-              "type": "setting",
-              "label": "Y"
-            },
-            {
-              "type": "setting",
-              "label": "Width"
-            },
-            {
-              "type": "setting",
-              "label": "Height"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "map",
       "title": "Map",
       "path": ["Settings", "Scenes", "Widget", "Map"],
@@ -5039,7 +5296,7 @@
             {
               "type": "setting",
               "label": "Unknown",
-              "description": "Download enhanced and premium voices in iOS Settings → Accessibility → Live Speech → Preferred Voices."
+              "description": "Download enhanced and premium voices in System Settings → Accessibility → Live Speech → Voice and click the info icon.\n\nDownload enhanced and premium voices in iOS Settings → Accessibility → Live Speech → Preferred Voices."
             }
           ]
         }
@@ -5794,6 +6051,17 @@
               "label": "Zoom",
               "default": "0.75",
               "range": "0 – 1"
+            }
+          ]
+        },
+        {
+          "header": "Face effects",
+          "footer": "Show reactions, face effects, beauty and face positioned alerts on this video source.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Enabled",
+              "default": "Off"
             }
           ]
         },
@@ -6587,6 +6855,16 @@
               "type": "picker",
               "label": "Messages",
               "default": "5"
+            },
+            {
+              "type": "toggle",
+              "label": "Maximum age",
+              "default": "Off"
+            },
+            {
+              "type": "setting",
+              "label": "Maximum age",
+              "description": "Maximum message age in seconds."
             },
             {
               "type": "picker",
@@ -7498,7 +7776,7 @@
         },
         {
           "header": null,
-          "footer": "!moblin location data reset\nResets distances, average speed and slope.\n\n!moblin location data split\nReset split distance.",
+          "footer": "!moblin location on\nEnables location tracking.\n\n!moblin location off\nDisables location tracking.\n\n!moblin location data reset\nResets distances, average speed and slope.\n\n!moblin location data split\nReset split distance.",
           "items": [
             {
               "type": "page",
@@ -7542,7 +7820,7 @@
         },
         {
           "header": null,
-          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown, poop or dragon.",
+          "footer": "Perform reaction.\n\n<reaction> is hearts, fireworks, balloons, confetti, lasers, glasses, sparkle, pope, pizzachef, clown, poop, dragon, megacook or swarmit.",
           "items": [
             {
               "type": "page",
@@ -8224,6 +8502,17 @@
         },
         {
           "header": null,
+          "footer": "Also say messages from other channels in a shared chat session.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Shared chat",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
           "footer": "Do not say messages that are likely spam or bot commands.",
           "items": [
             {
@@ -8241,6 +8530,11 @@
               "type": "toggle",
               "label": "Filter mentions",
               "default": "On"
+            },
+            {
+              "type": "toggle",
+              "label": "Only at the start of the message",
+              "default": "Off"
             }
           ]
         },
@@ -8360,7 +8654,7 @@
             {
               "type": "toggle",
               "label": "Show in chat",
-              "default": "Off"
+              "default": "On"
             },
             {
               "type": "toggle",
@@ -8370,22 +8664,22 @@
             {
               "type": "toggle",
               "label": "Text to speech",
-              "default": "Off"
+              "default": "On"
             },
             {
               "type": "toggle",
               "label": "Chat bot",
-              "default": "Off"
+              "default": "On"
             },
             {
               "type": "toggle",
               "label": "Poll",
-              "default": "Off"
+              "default": "On"
             },
             {
               "type": "toggle",
               "label": "Print",
-              "default": "Off"
+              "default": "On"
             }
           ]
         }
@@ -8951,9 +9245,10 @@
               "default": "Off"
             },
             {
-              "type": "toggle",
-              "label": "Mirror front camera on stream",
-              "default": "On"
+              "type": "picker",
+              "label": "Mirror front camera",
+              "options": ["Stream and screen", "Screen only", "Off"],
+              "default": "Stream and screen"
             },
             {
               "type": "note",
@@ -9118,102 +9413,6 @@
             {
               "type": "setting",
               "label": "To … camera"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "audio",
-      "title": "Audio",
-      "path": ["Settings", "Audio"],
-      "parent": "settings",
-      "sections": [
-        {
-          "header": "Shortcut",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Audio",
-              "page": "stream-audio"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Mic",
-              "description": "Highest priority mic at the top of the list."
-            },
-            {
-              "type": "setting",
-              "label": "Delays",
-              "description": "A positive delay makes the audio later, a negative delay earlier.\n\nUse to synchronize audio and video."
-            },
-            {
-              "type": "setting",
-              "label": "Gains",
-              "description": "Added to the output gain when the mic is selected."
-            }
-          ]
-        },
-        {
-          "header": "Input gain",
-          "footer": "Typically only supported by external mics.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Input gain"
-            }
-          ]
-        },
-        {
-          "header": "Output gain",
-          "footer": "0.0 dB by default, leaving the input level unchanged.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Output gain"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Makes most Bluetooth speakers work better.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Bluetooth output only",
-              "default": "On"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Only works when front or back mic is selected.\n\nSwitching between mono and stereo mics may not work.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Prefer stereo mic",
-              "default": "Off"
-            }
-          ]
-        },
-        {
-          "header": "Input to output channel mapping",
-          "footer": "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Output channel 1"
-            },
-            {
-              "type": "setting",
-              "label": "Output channel 2"
             }
           ]
         }
@@ -10412,6 +10611,32 @@
               "page": "no-key-set"
             }
           ]
+        },
+        {
+          "header": "Global hotkey modifier keys",
+          "footer": "Keys with global hotkey enabled work in any app when pressed together with these modifier keys. At least one of Control, Option and Command must be enabled.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Control",
+              "default": "On"
+            },
+            {
+              "type": "toggle",
+              "label": "Option",
+              "default": "On"
+            },
+            {
+              "type": "toggle",
+              "label": "Shift",
+              "default": "Off"
+            },
+            {
+              "type": "toggle",
+              "label": "Command",
+              "default": "On"
+            }
+          ]
         }
       ]
     },
@@ -10428,6 +10653,17 @@
             {
               "type": "setting",
               "label": "Key"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Works in any app when pressed together with the global hotkey modifier keys.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Global hotkey",
+              "default": "Off"
             }
           ]
         },
@@ -10854,28 +11090,43 @@
         },
         {
           "header": null,
-          "footer": "Alerts widget that shows messages on stream. Messages always show in chat. Create one in Settings → Scenes and add it to the scenes you stream with.",
+          "footer": "Puts the place you are at on your public map when you go live, unless your current place is within 25 km. Needs location, and never adds a place in a privacy region.",
+          "items": [
+            {
+              "type": "page",
+              "label": "Place",
+              "page": "place"
+            },
+            {
+              "type": "toggle",
+              "label": "Add a place when going live",
+              "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Location",
+              "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": "Widgets",
+          "footer": "Viewers can only spin the wheel or request videos while a widget is picked. Create widgets in Settings → Scenes and add them to your scenes.",
           "items": [
             {
               "type": "picker",
               "label": "Message"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Wheel of luck widget that viewers spin. Viewers can only spin while one is picked. Create one in Settings → Scenes and add it to the scenes you stream with.",
-          "items": [
+            },
             {
               "type": "picker",
               "label": "Wheel of luck"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Browser widget that plays the YouTube videos and Twitch clips viewers request, instead of its own page. Viewers can only request them while one is picked. Sign in to YouTube in Moblin's browser to play videos with your account. Create one in Settings → Scenes and add it to the scenes you stream with.",
-          "items": [
+            },
             {
               "type": "picker",
               "label": "Media share"
@@ -10888,11 +11139,40 @@
         },
         {
           "header": null,
-          "footer": "Moblin Cloud API server. Default is ….",
+          "footer": "Moblin Cloud API server.",
           "items": [
             {
               "type": "setting",
               "label": "URL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place",
+      "title": "Place",
+      "path": ["Settings", "Moblin Cloud", "Place"],
+      "parent": "moblin-cloud",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Location",
+              "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "The published place you are at today is current, by its dates.\n\nI'm here publishes the place you are at, dated today, or keeps your current place when it is within 25 km.\n\nAdd texts, pictures, links and tags to your places at cloud.moblin.app.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Planned"
             }
           ]
         }
@@ -12093,6 +12373,11 @@
             },
             {
               "type": "toggle",
+              "label": "Audio mixer",
+              "default": "Off"
+            },
+            {
+              "type": "toggle",
               "label": "Enhanced Moblin SRT",
               "default": "Off"
             },
@@ -12104,6 +12389,11 @@
             {
               "type": "toggle",
               "label": "SRT(LA) packet padding",
+              "default": "Off"
+            },
+            {
+              "type": "toggle",
+              "label": "Smooth map",
               "default": "Off"
             }
           ]
