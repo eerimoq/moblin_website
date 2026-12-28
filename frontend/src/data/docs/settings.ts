@@ -8,6 +8,7 @@ export type SettingItem = {
   default?: string;
   range?: string;
   description?: string;
+  only?: string;
 };
 
 export type SettingsSection = {

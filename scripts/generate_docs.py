@@ -290,20 +290,86 @@ class Struct:
     file: int = 0
 
 
-def parse_arrays(tokens, arrays):
+@dataclass
+class Constants:
+    arrays: dict
+    enum_arrays: dict
+    numbers: dict
+    ranges: dict
+    functions: dict
+
+
+def number_value(tokens):
+    if len(tokens) == 1 and tokens[0].kind == "number":
+        return tokens[0].value.replace("_", "")
+    if len(tokens) == 2 and is_punct(tokens, 0, "-") and tokens[1].kind == "number":
+        return "-" + tokens[1].value.replace("_", "")
+    return None
+
+
+def split_range(tokens):
+    for k in range(len(tokens) - 2):
+        if all(is_punct(tokens, k + offset, ".") for offset in range(3)):
+            return tokens[:k], tokens[k + 3 :]
+    return None
+
+
+def implicit_members(tokens):
+    members = []
+    for k in range(1, len(tokens)):
+        if is_ident(tokens, k) and is_punct(tokens, k - 1, "."):
+            if k == 1 or (tokens[k - 2].kind == "punct" and tokens[k - 2].value in "[(,:{="):
+                members.append(tokens[k].value)
+    return members
+
+
+def parse_constant(tokens, i, j, top_level, constants):
+    name = tokens[i + 1].value
+    if is_punct(tokens, j + 1, "["):
+        end = matching(tokens, j + 1)
+        values = literal_list(tokens[j + 2 : end])
+        if values:
+            constants.arrays.setdefault(name, values)
+        elif is_punct(tokens, j - 1, "]") and is_ident(tokens, j - 2):
+            members = implicit_members(tokens[j + 1 : end])
+            if members and len(members) == len(split_arguments(tokens[j + 2 : end])):
+                constants.enum_arrays.setdefault(name, (tokens[j - 2].value, members, None))
+    elif is_ident(tokens, j + 1) and is_punct(tokens, j + 2, ".") and is_ident(tokens, j + 3, "allCases"):
+        raw = is_ident(tokens, j + 5, "map") and is_ident(tokens, j + 9, "rawValue")
+        constants.enum_arrays.setdefault(name, (tokens[j + 1].value, None, "rawValue" if raw else None))
+    elif top_level:
+        end = j + 1
+        while end < len(tokens) and (tokens[end].kind == "number" or tokens[end].value in ".-"):
+            end += 1
+        if end < len(tokens) and tokens[end].kind == "punct":
+            return
+        bounds = split_range(tokens[j + 1 : end])
+        if bounds and number_value(bounds[0]) and number_value(bounds[1]):
+            constants.ranges[name] = (number_value(bounds[0]), number_value(bounds[1]))
+        elif number_value(tokens[j + 1 : end]):
+            constants.numbers.setdefault(name, set()).add(number_value(tokens[j + 1 : end]))
+
+
+def parse_constants(tokens, file, constants):
+    depth = 0
     for i in range(len(tokens) - 4):
+        if tokens[i].kind == "punct":
+            depth += {"{": 1, "}": -1}.get(tokens[i].value, 0)
+        if is_ident(tokens, i, "func") and is_ident(tokens, i + 1):
+            signature = "".join(token.value for token in tokens[i + 2 : i + 7])
+            if signature == "()->[" and is_punct(tokens, i + 8, "]") and is_punct(tokens, i + 9, "{"):
+                body = tokens[i + 10 : matching(tokens, i + 9)]
+                constants.functions.setdefault(tokens[i + 1].value, []).append(
+                    (file, tokens[i + 7].value, body)
+                )
         if not is_ident(tokens, i, "let") or not is_ident(tokens, i + 1):
             continue
         j = i + 2
         if is_punct(tokens, j, ":"):
             while j < len(tokens) and not is_punct(tokens, j, "=") and j < i + 8:
                 j += 1
-        if not is_punct(tokens, j, "=") or not is_punct(tokens, j + 1, "["):
-            continue
-        end = matching(tokens, j + 1)
-        values = literal_list(tokens[j + 2 : end])
-        if values:
-            arrays.setdefault(tokens[i + 1].value, values)
+        if is_punct(tokens, j, "="):
+            parse_constant(tokens, i, j, depth == 0, constants)
 
 
 def literal_list(tokens):
@@ -349,7 +415,11 @@ def parse_declarations(tokens, file, structs, file_structs, classes, enums, init
                 for prop, overrides in class_inits.items():
                     inits[(name, prop)] = overrides
             if token.value in ("enum", "extension"):
-                enum = enums.setdefault(name, {"cases": [], "raw": {}, "strings": {}})
+                enum = enums.setdefault(
+                    name, {"cases": [], "raw": {}, "strings": {}, "methods": {}, "string": False}
+                )
+                if token.value == "enum" and any(is_ident([t], 0, "String") for t in header):
+                    enum["string"] = True
                 parse_enum(body, enum, token.value == "enum")
             i = j + 1
             continue
@@ -361,7 +431,7 @@ def parse_default(value):
     if not value:
         return None
     if value[0].kind in ("number", "string"):
-        if len(value) < 2 or not is_punct(value, 1, "."):
+        if len(value) < 2 or value[1].kind != "punct" or value[1].value not in "./*+-":
             result = (value[0].kind, value[0].value)
     elif is_ident(value, 0, "true") or is_ident(value, 0, "false"):
         result = ("bool", value[0].value)
@@ -379,6 +449,16 @@ def parse_default(value):
             if value[k + 3].kind == "string":
                 result = ("string", value[k + 3].value)
     return result
+
+
+def parse_reference(value):
+    owner = None
+    if is_ident(value, 0) and is_punct(value, 1, ".") and value[0].value[:1].isupper():
+        owner = value[0].value
+        value = value[2:]
+    if not is_ident(value, 0) or (len(value) > 1 and value[1].kind == "punct" and value[1].value != "}"):
+        return None
+    return ("reference", (None if owner == "Self" else owner, value[0].value))
 
 
 def parse_init(body, j):
@@ -424,7 +504,7 @@ def parse_properties(body, inits):
                         if not is_punct(body, j, "="):
                             default = ("nil", "nil")
                 if is_punct(body, j, "="):
-                    default = parse_default(body[j + 1 : j + 9])
+                    default = parse_default(body[j + 1 : j + 9]) or parse_reference(body[j + 1 : j + 5])
                     overrides = parse_init(body, j + 1)
                     if overrides:
                         inits[name] = overrides
@@ -457,28 +537,26 @@ def parse_enum(body, enum, is_enum):
                     j += 1
                 else:
                     break
-        elif (
-            is_ident(body, i, "func")
-            and is_ident(body, i + 1)
-            and body[i + 1].value
-            in (
-                "toString",
-                "toLocalizedString",
-                "toUserString",
-            )
-        ):
+        elif is_ident(body, i, "func") and is_ident(body, i + 1):
             j = i + 2
-            while j < len(body) and not is_punct(body, j, "{"):
+            while j < len(body) and not is_punct(body, j, "{") and not is_ident(body, j, "func"):
                 j += 1
-            end = matching(body, j)
-            parse_to_string(body[j + 1 : end], enum)
-            i = end
+            if is_punct(body, j, "{"):
+                end = matching(body, j)
+                method = enum["methods"].setdefault(body[i + 1].value, {})
+                parse_to_string(body[j + 1 : end], method)
+                if body[i + 1].value in ("toString", "toLocalizedString", "toUserString"):
+                    for case, text in method.items():
+                        enum["strings"].setdefault(case, text)
+                i = end
         i += 1
 
 
-def parse_to_string(body, enum):
+def parse_to_string(body, strings):
     i = 0
     while i < len(body):
+        if is_ident(body, i, "default") and is_ident(body, i + 2, "rawValue"):
+            strings.setdefault("", "rawValue")
         if is_ident(body, i, "case"):
             names = []
             j = i + 1
@@ -494,7 +572,7 @@ def parse_to_string(body, enum):
                 while k < len(body) and not is_ident(body, k, "case") and not is_ident(body, k, "default"):
                     if body[k].kind == "string":
                         for name in names:
-                            enum["strings"].setdefault(name, body[k].value)
+                            strings.setdefault(name, body[k].value)
                         break
                     k += 1
             i = j
@@ -502,16 +580,17 @@ def parse_to_string(body, enum):
 
 
 class Extractor:
-    def __init__(self, structs, file_structs, classes, enums, inits, arrays):
+    def __init__(self, structs, file_structs, classes, enums, inits, constants):
         self.structs = structs
         self.file_structs = file_structs
         self.inits = inits
-        self.arrays = arrays
+        self.constants = constants
         self.classes = classes
         self.enums = enums
         self.pages = []
         self.page_ids = {}
         self.view_pages = {}
+        self.sliders = {}
 
     def make_page(self, title, key, parent, build, extend=False):
         if key in self.view_pages:
@@ -549,7 +628,9 @@ class Extractor:
     def struct(self, name, file):
         return self.file_structs.get(file, {}).get(name) or self.structs.get(name)
 
-    def walk(self, view, scope, page, section, stack, strings=None, file=None, content=None, outer=None):
+    def walk(
+        self, view, scope, page, section, stack, strings=None, file=None, content=None, outer=None, only=None
+    ):
         struct = self.struct(view, file)
         local = {name: type_name for name, (type_name, _) in struct.properties.items() if type_name}
         local.update(scope)
@@ -567,6 +648,7 @@ class Extractor:
             "file": struct.file,
             "content": content,
             "outer": outer,
+            "only": only,
         }
         body_start = None
         for i in range(len(struct.tokens) - 1):
@@ -635,13 +717,24 @@ class Extractor:
                             end = matching(tokens, end + 2)
                     i = end + 1
                     continue
+                only = platform_condition(tokens[i + 1 : j])
+                if only and j < len(tokens):
+                    end = matching(tokens, j)
+                    outer = context["only"] + ", " if context["only"] else ""
+                    section = self.process(tokens[j + 1 : end], section, dict(context, only=outer + only[0]))
+                    if is_ident(tokens, end + 1, "else") and is_punct(tokens, end + 2, "{"):
+                        branch = tokens[end + 3 : matching(tokens, end + 2)]
+                        section = self.process(branch, section, dict(context, only=outer + only[1]))
+                        end = matching(tokens, end + 2)
+                    i = end + 1
+                    continue
             if name == "TextButtonView" and is_punct(tokens, i + 1, "("):
                 end = matching(tokens, i + 1)
                 arguments = split_arguments(tokens[i + 2 : end])
                 if arguments and arguments[0][0] is None:
                     text = clean(literal(arguments[0][1]) or "")
                     if text and text not in ("Create", "Add", "Help", "Cancel"):
-                        add_item(section, {"type": "button", "label": text})
+                        add_item(section, {"type": "button", "label": text}, context["only"])
                 i = end + 1
                 if is_punct(tokens, i, "{"):
                     i = matching(tokens, i) + 1
@@ -658,8 +751,11 @@ class Extractor:
                     continue
             if name in ("Slider", "SliderView") and is_punct(tokens, i + 1, "("):
                 end = matching(tokens, i + 1)
+                arguments = split_arguments(tokens[i + 2 : end])
                 if pending and i - pending_end < 40:
-                    self.add_slider(pending, split_arguments(tokens[i + 2 : end]), section, context)
+                    self.add_slider(pending, arguments, context, section)
+                else:
+                    self.sliders.setdefault(id(section), []).append((arguments, context))
                 pending = ""
                 i = end + 1
                 continue
@@ -703,9 +799,9 @@ class Extractor:
                         item = {"type": "variable", "label": text}
                         if "description" in context["strings"]:
                             item["description"] = context["strings"]["description"]
-                        add_item(section, item)
+                        add_item(section, item, context["only"])
                     elif text and (name != "Text" or len(text) >= 40):
-                        add_item(section, {"type": "note", "label": text})
+                        add_item(section, {"type": "note", "label": text}, context["only"])
                     elif text and name == "Text":
                         pending = text
                         pending_end = end + 1
@@ -730,32 +826,58 @@ class Extractor:
                         file=context["file"],
                         content=tokens[i + 2 : end],
                         outer=context,
+                        only=context["only"],
                     )
                     i = end + 1
                     continue
             i += 1
         return section
 
-    def add_slider(self, label, arguments, section, context):
+    def property_label(self, arguments, page):
+        for name, value in arguments:
+            if (
+                name == "value"
+                and len(value) > 2
+                and value[0].value.startswith("$")
+                and is_ident(value, len(value) - 1)
+            ):
+                words = re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+", value[-1].value)
+                label = " ".join(word if word.isupper() else word.lower() for word in words)
+                prefix = page["title"].lower() + " "
+                if label.startswith(prefix):
+                    label = label[len(prefix) :]
+                return label[0].upper() + label[1:]
+        return None
+
+    def closure_range(self, tokens):
+        bounds = {}
+        for k in range(len(tokens) - 3):
+            if is_ident(tokens, k) and is_punct(tokens, k + 2, "=") and tokens[k + 3].kind == "number":
+                if tokens[k + 1].kind == "punct" and tokens[k + 1].value in "<>":
+                    bounds[tokens[k + 1].value] = format_number(tokens[k + 3].value)
+        return f"{bounds['>']} – {bounds['<']}" if len(bounds) == 2 else None
+
+    def add_slider(self, label, arguments, context, section):
         item = {"type": "setting", "label": label}
         low = high = None
         for name, value in arguments:
-            text = "".join(token.value for token in value)
             if name == "in":
-                match = re.fullmatch(r"(-?[\d.]*\d)\.\.\.(-?[\d.]*\d)", text)
-                if match:
-                    low, high = match.groups()
-            elif name == "minimum" and re.fullmatch(r"-?[\d.]+", text):
-                low = text
-            elif name == "maximum" and re.fullmatch(r"-?[\d.]+", text):
-                high = text
+                bounds = split_range(value)
+                if bounds:
+                    low, high = self.number(bounds[0]), self.number(bounds[1])
+                elif len(value) == 1:
+                    low, high = self.constants.ranges.get(value[0].value, (None, None))
+            elif name == "minimum":
+                low = self.number(value)
+            elif name == "maximum":
+                high = self.number(value)
             elif name == "value":
                 prop = self.resolve_binding(value, context["scope"])
                 if prop and prop[1] and prop[1][0] == "number":
-                    item["default"] = re.sub(r"\.0$", "", prop[1][1].replace("_", ""))
+                    item["default"] = format_number(prop[1][1])
         if low is not None and high is not None:
-            item["range"] = re.sub(r"\.0$", "", low) + " – " + re.sub(r"\.0$", "", high)
-        add_item(section, item)
+            item["range"] = format_number(low) + " – " + format_number(high)
+        add_item(section, item, context["only"])
 
     def process_section(self, tokens, i, section, context):
         page = context["page"]
@@ -789,9 +911,18 @@ class Extractor:
             j = closure_end + 1
         page["sections"].append(new)
         self.process(content, new, context)
+        sliders = self.sliders.pop(id(new), [])
+        single = len(sliders) == 1 and not any(item["type"] != "note" for item in new["items"])
+        for arguments, slider_context in sliders:
+            label = (new["header"] or page["title"]) if single else self.property_label(arguments, page)
+            if label:
+                self.add_slider(label, arguments, slider_context, new)
+        if single:
+            new["items"].insert(0, new["items"].pop())
         if new["header"] and not any(item["type"] != "note" for item in new["items"]):
             if any(token.kind == "ident" and token.value in CONTROLS for token in content):
-                new["items"].insert(0, {"type": "setting", "label": new["header"]})
+                add_item(new, {"type": "setting", "label": new["header"]}, context["only"])
+                new["items"].insert(0, new["items"].pop())
         loose = new_section()
         page["sections"].append(loose)
         return j, loose
@@ -854,7 +985,7 @@ class Extractor:
                 self.walk, view, scope, stack=context["stack"] + [view], file=context["file"]
             )
             child = self.make_page(title, (enum_name, title), page, build, extend=True)
-            add_item(section, {"type": "page", "label": title, "page": child["id"]})
+            add_item(section, {"type": "page", "label": title, "page": child["id"]}, context["only"])
         self.process(default, section, context)
         return end + 1
 
@@ -919,7 +1050,7 @@ class Extractor:
                         prop = self.resolve_binding(value, context["scope"])
                         if prop and prop[1] and prop[1][0] == "bool":
                             item["default"] = "On" if prop[1][1] == "true" else "Off"
-                add_item(section, item)
+                add_item(section, item, context["only"])
                 return
 
     def process_navigation_link(self, tokens, i, section, context):
@@ -947,8 +1078,10 @@ class Extractor:
             end = matching(tokens, j + 2)
             label = tokens[j + 3 : end]
             j = end + 1
+        nested = False
         if title is None and label is not None:
             title = self.label_text(label, strings=context["strings"], file=context["file"])
+            nested = title != self.label_text(label, 2, context["strings"], context["file"])
         if title and (PLACEHOLDER in title or title.startswith("--")):
             title = None
         destination = destination or []
@@ -970,31 +1103,35 @@ class Extractor:
         if view is None:
             if not destination:
                 if title:
-                    add_item(section, {"type": "setting", "label": title})
+                    add_item(section, {"type": "setting", "label": title}, context["only"])
                 return j
+            if nested:
+                title = self.navigation_title(destination) or title
             static = title is not None
             title = title or self.navigation_title(destination)
             title = title or self.fallback_title(context["stack"][-1], page)
             key = (context["stack"][-1], context["file"], title)
 
             def build_inline(child, child_section):
-                child_context: dict = dict(context, page=child, called=set())
+                child_context: dict = dict(context, page=child, called=set(), only=None)
                 self.process(destination, child_section, child_context)
 
             if label is not None and static:
                 self.label_toggle(label, title, section, context)
             child = self.make_page(title, key, page, build_inline)
-            add_item(section, {"type": "page", "label": title, "page": child["id"]})
+            add_item(section, {"type": "page", "label": title, "page": child["id"]}, context["only"])
             return j
         arguments = split_arguments(destination[k + 2 : call_end])
         struct = self.struct(view, context["file"])
         setting = self.title_setting(view, arguments, context)
         if setting is not None:
             setting["label"] = title or setting["label"]
-            add_item(section, setting)
+            add_item(section, setting, context["only"])
             return j
         if view in INLINE_ONLY or "Wizard" in view:
             return j
+        if nested:
+            title = self.navigation_title(destination) or self.view_navigation_title(struct) or title
         static = title is not None
         title = title or self.navigation_title(destination) or self.view_navigation_title(struct)
         title = title or self.fallback_title(view, page, context["stack"][0])
@@ -1011,7 +1148,7 @@ class Extractor:
         if label is not None and static:
             self.label_toggle(label, title, section, context)
         child = self.make_page(title, (view, struct.file, title), page, build_view)
-        add_item(section, {"type": "page", "label": title, "page": child["id"]})
+        add_item(section, {"type": "page", "label": title, "page": child["id"]}, context["only"])
         return j
 
     def fallback_title(self, view, page, parent=None):
@@ -1114,8 +1251,10 @@ class Extractor:
                 description += [clean(literal(value))] if clean(literal(value)) else []
             elif name == "value" and "sensitive" not in names:
                 prop = self.resolve_property(value, context["scope"])
-                if prop and prop[1] and prop[1][0] in ("number", "string") and clean(prop[1][1]):
-                    item["default"] = prop[1][1].replace("_", "") if prop[1][0] == "number" else prop[1][1]
+                if prop and prop[1] and prop[1][0] == "number":
+                    item["default"] = format_number(prop[1][1])
+                elif prop and prop[1] and prop[1][0] == "string" and clean(prop[1][1]):
+                    item["default"] = prop[1][1]
             elif name == "items" and value and value[0].kind == "ident" and value[0].value in self.enums:
                 enum_name = value[0].value
                 options = [self.enum_string(enum_name, case) for case in self.enums[enum_name]["cases"]]
@@ -1140,7 +1279,11 @@ class Extractor:
             return j, section
         setting = self.title_setting(view, arguments, context)
         if setting is not None:
-            add_item(section, setting)
+            if is_punct(tokens, j, "{"):
+                bounds = self.closure_range(tokens[j + 1 : matching(tokens, j)])
+                if bounds:
+                    setting["range"] = bounds
+            add_item(section, setting, context["only"])
             return j, section
         if view in INLINE_ONLY:
             return j, section
@@ -1169,6 +1312,7 @@ class Extractor:
             file=context["file"],
             content=content,
             outer=outer,
+            only=context["only"],
         )
         return j, section
 
@@ -1203,7 +1347,9 @@ class Extractor:
 
     def resolve_property(self, tokens, scope):
         if (
-            is_ident(tokens, 0, "String")
+            is_ident(tokens, 0)
+            and tokens[0].value
+            in ("String", "Int", "Float", "Double", "formatOneDecimal", "formatTwoDecimals")
             and is_punct(tokens, 1, "(")
             and matching(tokens, 1) == len(tokens) - 1
         ):
@@ -1217,11 +1363,12 @@ class Extractor:
         if owner is None or owner not in self.classes:
             return None
         prop = self.classes[owner].get(path[-1].value)
-        if prop is None:
-            return None
         overrides = self.resolve_overrides(path[:-2], scope) or {}
-        if path[-1].value in overrides:
-            return (prop[0], overrides[path[-1].value])
+        if prop and path[-1].value in overrides:
+            prop = (prop[0], overrides[path[-1].value])
+        elif prop and prop[1] and prop[1][0] == "reference":
+            target = self.classes.get(prop[1][1][0] or owner, {}).get(prop[1][1][1])
+            prop = (prop[0], target[1] if target and target[1] and target[1][0] != "reference" else None)
         return prop
 
     def process_control(self, tokens, i, section, context):
@@ -1259,21 +1406,21 @@ class Extractor:
         options = None
         values: dict = {}
         if kind == "Picker":
-            options, values = self.picker_options(content)
-            if options and len(options) <= 5 and len("".join(options)) <= 60:
+            options, values = self.picker_options(content, context["file"])
+            if options and len(options) <= 40:
                 item["options"] = options
         if prop and prop[1]:
             if kind == "Picker":
                 default = values.get(prop[1][1].replace("_", ""))
                 if default is None and prop[1][0] == "case" and prop[0]:
                     default = self.enum_string(prop[0], prop[1][1])
-                if default not in (options or []):
-                    default = None
+                    if default not in (options or []):
+                        default = None
             else:
                 default = self.format_default(prop, kind)
             if default is not None:
                 item["default"] = default
-        add_item(section, item)
+        add_item(section, item, context["only"])
         return j
 
     def enum_string(self, enum_name, case):
@@ -1282,19 +1429,92 @@ class Extractor:
             return None
         return clean(enum["strings"].get(case) or enum["raw"].get(case))
 
-    def option_text(self, tokens, param, value):
-        if len(tokens) == 1 and tokens[0].kind == "string":
-            names = INTERPOLATION.findall(tokens[0].value)
-            if all(name == param for name in names):
-                return clean(tokens[0].value.replace(f"\x01{param}\x02", value))
-            return None
-        if is_ident(tokens, 0, "String") and is_punct(tokens, 1, "(") and len(tokens) == 4:
-            tokens = tokens[2:3]
-        if len(tokens) == 1 and is_ident(tokens, 0, param):
-            return value
-        return None
+    def enum_text(self, enum_name, case, method):
+        enum = self.enums[enum_name]
+        methods = enum["methods"].get(method, {})
+        text = methods.get(case)
+        if method == "rawValue" or (text is None and "" in methods):
+            text = enum["raw"].get(case) or (case if enum["string"] else None)
+        return clean(text) or (text if text and "\x01" not in text else None)
 
-    def for_each_options(self, source, closure):
+    def option_text(self, tokens, param, value, enum_name):
+        if enum_name:
+            method = len(tokens) == 3 or (len(tokens) == 5 and is_punct(tokens, 3, "("))
+            if method and is_ident(tokens, 0, param) and is_punct(tokens, 1, ".") and is_ident(tokens, 2):
+                return self.enum_text(enum_name, value, tokens[2].value)
+            return None
+        if len(tokens) == 1 and tokens[0].kind == "string":
+            return format_text(tokens[0].value, param, value)
+        if any(token.kind == "string" for token in tokens):
+            return None
+        return format_value("".join(token.value for token in tokens), param, value)
+
+    def function_values(self, source, file):
+        functions = self.constants.functions.get(source[-3].value, [])
+        if len(source) == 5 and is_punct(source, 1, "."):
+            functions = [function for function in functions if function[1] == source[0].value]
+        elif len(source) == 3:
+            functions = [function for function in functions if function[0] == file]
+        else:
+            functions = []
+        for _, type_name, body in functions[:1]:
+            if type_name not in self.enums:
+                return None, literal_list(body[1:-1]) if is_punct(body, 0, "[") else None
+            if any(is_ident(body, k, "allCases") for k in range(len(body))):
+                return type_name, self.enums[type_name]["cases"]
+            return type_name, implicit_members(body)
+        return None, None
+
+    def range_values(self, source, name):
+        bounds = re.fullmatch(r"(\d+)(\.\.\.|\.\.<)(\w+)", name)
+        stop = self.number(source[-1:]) if bounds else None
+        if not bounds or not stop or not stop.isdigit() or int(stop) - int(bounds.group(1)) > 40:
+            return None
+        last = int(stop) + (1 if bounds.group(2) == "..." else 0)
+        return [str(number) for number in range(int(bounds.group(1)), last)]
+
+    def option_values(self, source, file):
+        name = "".join(token.value for token in source)
+        enum_name = None
+        values = None
+        if is_punct(source, 0, "[") and matching(source, 0) == len(source) - 1:
+            values = literal_list(source[1:-1])
+        elif name.endswith("()") and is_ident(source, len(source) - 3):
+            enum_name, values = self.function_values(source, file)
+        elif len(source) == 3 and is_ident(source, 2, "allCases"):
+            enum_name = source[0].value
+            values = self.enums.get(enum_name, {}).get("cases")
+        elif name in self.constants.enum_arrays:
+            enum_name, values, method = self.constants.enum_arrays[name]
+            values = values or self.enums.get(enum_name, {}).get("cases")
+            if method and values and enum_name in self.enums:
+                values = [self.enum_text(enum_name, value, method) for value in values]
+                enum_name = None
+        elif name in self.constants.arrays:
+            values = self.constants.arrays[name]
+        else:
+            values = self.range_values(source, name)
+        if enum_name and enum_name not in self.enums:
+            return None, None
+        if enum_name and any(value not in self.enums[enum_name]["cases"] for value in values or []):
+            return None, None
+        return enum_name, values
+
+    def number(self, tokens):
+        while (
+            len(tokens) > 3
+            and is_ident(tokens, 0)
+            and tokens[0].value in ("Float", "Double", "CGFloat", "Int")
+            and is_punct(tokens, 1, "(")
+            and matching(tokens, 1) == len(tokens) - 1
+        ):
+            tokens = tokens[2:-1]
+        if len(tokens) == 1 and tokens[0].kind == "ident":
+            values = self.constants.numbers.get(tokens[0].value, ())
+            return next(iter(values)) if len(values) == 1 else None
+        return number_value(tokens)
+
+    def for_each_options(self, source, closure, file):
         param = "$0"
         if is_ident(closure, 0) and is_ident(closure, 1, "in"):
             param = closure[0].value
@@ -1305,45 +1525,27 @@ class Extractor:
                 break
         if text is None:
             return None
-        source = split_arguments(source)[0][1]
-        if source and source[0].kind == "ident" and source[0].value in self.enums:
-            if len(source) != 3 or not is_ident(source, 2, "allCases"):
-                return None
-            if not (is_ident(text, 0, param) and is_ident(text, 2, "toString") and len(text) == 5):
-                return None
-            enum_name = source[0].value
-            cases = self.enums[enum_name]["cases"]
-            options = [(case, self.enum_string(enum_name, case)) for case in cases]
-            return options if options and all(option for _, option in options) else None
-        values = None
-        if is_punct(source, 0, "[") and matching(source, 0) == len(source) - 1:
-            values = literal_list(source[1:-1])
-        elif len(source) == 1 and source[0].kind == "ident":
-            values = self.arrays.get(source[0].value)
-        else:
-            match = re.fullmatch(r"(\d+)(\.\.\.|\.\.<)(\d+)", "".join(token.value for token in source))
-            if match and int(match.group(3)) - int(match.group(1)) <= 20:
-                stop = int(match.group(3)) + (1 if match.group(2) == "..." else 0)
-                values = [str(number) for number in range(int(match.group(1)), stop)]
+        enum_name, values = self.option_values(split_arguments(source)[0][1], file)
         if not values:
             return None
-        options = [(value, self.option_text(text, param, value)) for value in values]
+        options = [(value, self.option_text(text, param, value, enum_name)) for value in values]
         return options if all(option for _, option in options) else None
 
-    def picker_options(self, content):
+    def picker_options(self, content, file):
         options = []
         values: dict = {}
+        dynamic = False
         k = 0
         while k < len(content):
             if is_ident(content, k, "ForEach") and is_punct(content, k + 1, "("):
                 end = matching(content, k + 1)
                 if not is_punct(content, end + 1, "{"):
-                    return None, {}
+                    return None, values
                 closure_end = matching(content, end + 1)
-                found = self.for_each_options(content[k + 2 : end], content[end + 2 : closure_end])
+                found = self.for_each_options(content[k + 2 : end], content[end + 2 : closure_end], file)
                 if found is None:
-                    return None, {}
-                for value, option in found:
+                    dynamic = True
+                for value, option in found or []:
                     options.append(option)
                     values.setdefault(value, option)
                 k = closure_end + 1
@@ -1365,6 +1567,8 @@ class Extractor:
                 k = end + 1
                 continue
             k += 1
+        if dynamic:
+            return None, values
         return dedupe(options) or None, values
 
     def format_default(self, prop, kind):
@@ -1380,13 +1584,102 @@ class Extractor:
         return None
 
 
+def format_number(value):
+    return re.sub(r"\.0$", "", value.replace("_", ""))
+
+
+def format_duration(seconds):
+    if not 0 <= seconds < 86400:
+        return None
+    parts = [(seconds // 3600, "hr"), (seconds % 3600 // 60, "min"), (seconds % 60, "sec")]
+    return ", ".join(f"{count} {unit}" for count, unit in parts if count) or "0 sec"
+
+
+def format_bitrate(bitrate):
+    for size, step, unit in ((1_000_000, 100_000, "Mbps"), (1000, 1000, "Kbps")):
+        if size <= bitrate < 1000 * size and bitrate % step == 0:
+            return f"{bitrate / size:g} {unit}"
+    return None
+
+
+def format_text(text, param, value):
+    for expression in INTERPOLATION.findall(text):
+        replacement = format_value(expression.replace(" ", ""), param, value)
+        if replacement is None:
+            return None
+        text = text.replace(f"\x01{expression}\x02", replacement)
+    return text.strip() or None
+
+
+def format_value(expression, param, value):
+    formatter = None
+    for name, argument, function in (
+        ("formatShortDuration", "seconds", format_duration),
+        ("formatBytesPerSecond", "speed", format_bitrate),
+    ):
+        if expression.startswith(f"{name}({argument}:") and expression.endswith(")"):
+            expression = expression[len(name) + len(argument) + 2 : -1]
+            formatter = function
+    integer = formatter is not None
+    while match := re.fullmatch(r"(String|Int|Int64|UInt32|Float|Double)\((.*)\)", expression):
+        integer = integer or "Int" in match.group(1)
+        expression = match.group(2)
+    if expression != param:
+        return None
+    if integer and re.fullmatch(r"-?\d+(\.\d+)?", value):
+        value = str(int(float(value)))
+    if formatter:
+        return formatter(int(value)) if value.isdigit() else None
+    return value
+
+
+def platform_condition(tokens):
+    text = "".join(token.value for token in tokens)
+    names = None
+    negated = False
+    match = re.fullmatch(r"(!?)is(Mac|Phone|Pad)\(\)", text)
+    if match:
+        name = {"Mac": "Mac", "Phone": "iPhone", "Pad": "iPad"}[match.group(2)]
+        names = (name, f"Not on {name}")
+        negated = bool(match.group(1))
+    match = re.fullmatch(r"#(un)?available\(iOS([\d.]+?)(\.0)?(,\*)?\)", text)
+    if match:
+        names = (f"iOS {match.group(2)} and later", f"Before iOS {match.group(2)}")
+        negated = bool(match.group(1))
+    return names[::-1] if names and negated else names
+
+
+def interpolation_text(expression, enums, constants):
+    match = re.fullmatch(r'(?:String\(localized: *)?"([^"\\]*)"\)?', expression)
+    if match:
+        return match.group(1)
+    match = re.fullmatch(r"(\w+)\.(\w+)\.(\w+)\(\)", expression)
+    if match:
+        return enums.get(match.group(1), {}).get("methods", {}).get(match.group(3), {}).get(match.group(2))
+    values = constants.numbers.get(expression, ())
+    return next(iter(values)) if len(values) == 1 else None
+
+
+def resolve_interpolations(tokens, enums, constants):
+    for token in tokens:
+        if token.kind == "string" and "\x01" in token.value:
+            token.value = INTERPOLATION.sub(
+                lambda match: interpolation_text(match.group(1), enums, constants) or match.group(0),
+                token.value,
+            )
+
+
 def new_section():
     return {"header": None, "footer": None, "items": []}
 
 
-def add_item(section, item):
+def add_item(section, item, only):
+    if only:
+        item["only"] = only
     for existing in section["items"]:
         if existing["label"] == item["label"] and existing["type"] == item["type"]:
+            if existing.get("only") != only:
+                existing.pop("only", None)
             return
     section["items"].append(item)
 
@@ -1460,8 +1753,9 @@ def collapse_trivial_pages(pages):
                     if item.get("page") == page["id"]:
                         del item["page"]
                         item["type"] = settings[0]["type"] if settings else "setting"
-                        if settings and "default" in settings[0]:
-                            item["default"] = settings[0]["default"]
+                        for key in ("default", "range"):
+                            if settings and key in settings[0]:
+                                item[key] = settings[0][key]
                         if texts:
                             item["description"] = "\n\n".join(dedupe(texts))
         removed.add(page["id"])
@@ -1638,14 +1932,16 @@ def main():
     classes: dict = {}
     enums: dict = {}
     inits: dict = {}
-    arrays: dict = {}
+    constants = Constants({}, {}, {}, {}, {})
     paths = sorted((args.moblin / "Moblin").rglob("*.swift"))
     paths += sorted((args.moblin / "Moblin Watch" / "Shared").rglob("*.swift"))
-    for file, path in enumerate(paths):
-        tokens = tokenize(path.read_text())
+    sources = [tokenize(path.read_text()) for path in paths]
+    for file, tokens in enumerate(sources):
         parse_declarations(tokens, file, structs, file_structs, classes, enums, inits)
-        parse_arrays(tokens, arrays)
-    extractor = Extractor(structs, file_structs, classes, enums, inits, arrays)
+        parse_constants(tokens, file, constants)
+    for tokens in sources:
+        resolve_interpolations(tokens, enums, constants)
+    extractor = Extractor(structs, file_structs, classes, enums, inits, constants)
     extractor.make_page(
         "Settings",
         "SettingsView",

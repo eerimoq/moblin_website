@@ -102,7 +102,8 @@
             {
               "type": "page",
               "label": "Screen captures",
-              "page": "screen-captures"
+              "page": "screen-captures",
+              "only": "Mac"
             },
             {
               "type": "page",
@@ -133,12 +134,14 @@
             {
               "type": "page",
               "label": "Keyboard",
-              "page": "keyboard"
+              "page": "keyboard",
+              "only": "iOS 17 and later"
             },
             {
               "type": "page",
               "label": "Stream decks",
-              "page": "stream-decks"
+              "page": "stream-decks",
+              "only": "iPad"
             },
             {
               "type": "page",
@@ -210,7 +213,8 @@
             {
               "type": "page",
               "label": "Apple Watch",
-              "page": "apple-watch"
+              "page": "apple-watch",
+              "only": "iPhone"
             }
           ]
         },
@@ -259,7 +263,8 @@
               "type": "picker",
               "label": "App mode",
               "options": ["Streaming", "Chat phone"],
-              "default": "Streaming"
+              "default": "Streaming",
+              "only": "Not on Mac"
             }
           ]
         }
@@ -377,7 +382,8 @@
             {
               "type": "toggle",
               "label": "Portrait",
-              "default": "Off"
+              "default": "Off",
+              "only": "Not on Mac"
             }
           ]
         },
@@ -424,12 +430,14 @@
             {
               "type": "toggle",
               "label": "Background streaming",
-              "default": "Off"
+              "default": "Off",
+              "only": "Not on Mac"
             },
             {
               "type": "page",
               "label": "Background streaming",
-              "page": "background-streaming"
+              "page": "background-streaming",
+              "only": "Not on Mac"
             }
           ]
         },
@@ -486,7 +494,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Estimated viewer delay"
+              "label": "Estimated viewer delay",
+              "default": "8",
+              "range": "0 – 15"
             }
           ]
         }
@@ -533,7 +543,8 @@
             },
             {
               "type": "setting",
-              "label": "Overhead bandwidth"
+              "label": "Overhead bandwidth",
+              "default": "25"
             },
             {
               "type": "toggle",
@@ -548,7 +559,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "DNS lookup strategy"
+              "label": "DNS lookup strategy",
+              "options": ["System", "IPv4", "IPv6", "IPv4 and IPv6"],
+              "default": "System"
             }
           ]
         },
@@ -602,7 +615,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Packets in flight decrease threshold"
+              "label": "Packets in flight decrease threshold",
+              "range": "200 – 700"
             }
           ]
         },
@@ -612,7 +626,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Minimum bitrate"
+              "label": "Minimum bitrate",
+              "range": "50000 – 2000000"
             }
           ]
         },
@@ -632,7 +647,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Bitrate increase speed"
+              "label": "Bitrate increase speed",
+              "range": "5 – 500"
             }
           ]
         },
@@ -642,7 +658,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Bitrate decrease speed"
+              "label": "Bitrate decrease speed",
+              "range": "10 – 50"
             }
           ]
         },
@@ -652,7 +669,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Minimum bitrate decrease speed"
+              "label": "Minimum bitrate decrease speed",
+              "range": "25000 – 2000000"
             }
           ]
         },
@@ -662,7 +680,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Packets in flight decrease threshold"
+              "label": "Packets in flight decrease threshold",
+              "range": "50 – 5000"
             }
           ]
         },
@@ -672,7 +691,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Allowed RTT spike"
+              "label": "Allowed RTT spike",
+              "range": "25 – 1000"
             }
           ]
         },
@@ -682,7 +702,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Minimum bitrate"
+              "label": "Minimum bitrate",
+              "range": "50000 – 2000000"
             }
           ]
         }
@@ -749,7 +770,7 @@
         },
         {
           "header": null,
-          "footer": "Select … to use standard WHIP.\n\nSelect … to exchange connection establishment information via the remote control. Configure this device as remote control assistant, and the device you are streaming to as remote control streamer.",
+          "footer": "Select Standard to use standard WHIP.\n\nSelect Remote control to exchange connection establishment information via the remote control. Configure this device as remote control assistant, and the device you are streaming to as remote control streamer.",
           "items": [
             {
               "type": "picker",
@@ -784,7 +805,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Current streamer"
+              "label": "Current streamer",
+              "default": "-- None --"
             }
           ]
         },
@@ -828,7 +850,8 @@
             },
             {
               "type": "setting",
-              "label": "Server port"
+              "label": "Server port",
+              "default": "0"
             }
           ]
         },
@@ -941,7 +964,22 @@
           "items": [
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": [
+                "3024p (4:3)",
+                "4K",
+                "1440p",
+                "1440p (4:3)",
+                "1080p",
+                "936p",
+                "720p",
+                "768p (4:3)",
+                "540p",
+                "480p",
+                "360p",
+                "240p"
+              ],
+              "default": "1080p"
             }
           ]
         },
@@ -951,7 +989,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "FPS"
+              "label": "FPS",
+              "options": ["120", "100", "60", "50", "30", "25", "15"],
+              "default": "30"
             }
           ]
         },
@@ -962,7 +1002,8 @@
             {
               "type": "toggle",
               "label": "Low light boost (LLB)",
-              "default": "Off"
+              "default": "Off",
+              "only": "iOS 18 and later"
             }
           ]
         },
@@ -972,11 +1013,15 @@
           "items": [
             {
               "type": "picker",
-              "label": "Codec"
+              "label": "Codec",
+              "options": ["H.265/HEVC", "H.264/AVC"],
+              "default": "H.265/HEVC"
             },
             {
               "type": "picker",
-              "label": "Profile"
+              "label": "Profile",
+              "options": ["Baseline", "Main", "High"],
+              "default": "Main"
             }
           ]
         },
@@ -986,7 +1031,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "Rate control"
+              "label": "Rate control",
+              "options": ["ABR (Average)", "CBR (Constant)", "VBR (Variable)"],
+              "default": "ABR (Average)"
             }
           ]
         },
@@ -1012,6 +1059,7 @@
             {
               "type": "setting",
               "label": "Key frame interval",
+              "default": "2",
               "description": "Maximum key frame interval in seconds. Set to 0 for automatic."
             }
           ]
@@ -1122,7 +1170,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Thresholds"
+              "label": "Thresholds",
+              "default": "1",
+              "range": "1 – 3"
             }
           ]
         }
@@ -1171,7 +1221,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Bitrate"
+              "label": "Bitrate",
+              "range": "32 – 320"
             }
           ]
         }
@@ -1194,7 +1245,22 @@
             },
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": [
+                "3024p (4:3)",
+                "4K",
+                "1440p",
+                "1440p (4:3)",
+                "1080p",
+                "936p",
+                "720p",
+                "768p (4:3)",
+                "540p",
+                "480p",
+                "360p",
+                "240p"
+              ],
+              "default": "1080p"
             }
           ]
         },
@@ -1204,7 +1270,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "Video codec"
+              "label": "Video codec",
+              "options": ["H.265/HEVC", "H.264/AVC"],
+              "default": "H.265/HEVC"
             },
             {
               "type": "setting",
@@ -1214,6 +1282,7 @@
             {
               "type": "setting",
               "label": "Key frame interval",
+              "default": "0",
               "description": "Maximum key frame interval in seconds. Set to 0 for automatic."
             },
             {
@@ -1274,7 +1343,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Bitrate"
+              "label": "Bitrate",
+              "range": "0 – 320"
             }
           ]
         }
@@ -1343,7 +1413,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "Post trigger delay"
+              "label": "Post trigger delay",
+              "options": ["2 sec", "3 sec", "4 sec", "5 sec"],
+              "default": "3 sec"
             }
           ]
         }
@@ -1417,11 +1489,15 @@
             },
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": ["480p", "360p", "240p"],
+              "default": "360p"
             },
             {
               "type": "picker",
-              "label": "Video bitrate"
+              "label": "Video bitrate",
+              "options": ["2 Mbps", "1.5 Mbps", "1 Mbps", "500 Kbps", "250 Kbps"],
+              "default": "500 Kbps"
             }
           ]
         }
@@ -1565,7 +1641,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum bits"
+              "label": "Minimum bits",
+              "default": "0"
             },
             {
               "type": "toggle",
@@ -1575,6 +1652,7 @@
             {
               "type": "picker",
               "label": "Minimum watch streak",
+              "options": ["1", "3", "5", "10", "15", "20", "25"],
               "default": "5"
             }
           ]
@@ -1639,7 +1717,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum bits"
+              "label": "Minimum bits",
+              "default": "0"
             },
             {
               "type": "toggle",
@@ -1649,6 +1728,7 @@
             {
               "type": "picker",
               "label": "Minimum watch streak",
+              "options": ["1", "3", "5", "10", "15", "20", "25"],
               "default": "5"
             }
           ]
@@ -1789,7 +1869,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum kicks"
+              "label": "Minimum kicks",
+              "default": "0"
             }
           ]
         }
@@ -1837,7 +1918,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum kicks"
+              "label": "Minimum kicks",
+              "default": "0"
             }
           ]
         }
@@ -1953,7 +2035,8 @@
             },
             {
               "type": "button",
-              "label": "Login"
+              "label": "Login",
+              "only": "iOS 17.4 and later"
             }
           ]
         },
@@ -2155,7 +2238,8 @@
             {
               "type": "toggle",
               "label": "Moblin website",
-              "default": "Off"
+              "default": "Off",
+              "only": "Not on Mac"
             }
           ]
         }
@@ -2206,7 +2290,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Base URL"
+              "label": "Base URL",
+              "default": "https://rtirl.com/api"
             },
             {
               "type": "setting",
@@ -2354,7 +2439,8 @@
             },
             {
               "type": "picker",
-              "label": "Rotation"
+              "label": "Rotation",
+              "options": ["0°", "90°", "180°", "270°"]
             },
             {
               "type": "toggle",
@@ -2368,7 +2454,9 @@
             },
             {
               "type": "picker",
-              "label": "Video stabilization"
+              "label": "Video stabilization",
+              "options": ["Off", "Standard", "Cinematic", "Cinematic extended enhanced"],
+              "default": "Off"
             },
             {
               "type": "toggle",
@@ -2448,11 +2536,13 @@
             },
             {
               "type": "picker",
-              "label": "Display"
+              "label": "Display",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Application"
+              "label": "Application",
+              "default": "-- None --"
             },
             {
               "type": "picker",
@@ -2486,7 +2576,8 @@
             },
             {
               "type": "picker",
-              "label": "Device"
+              "label": "Device",
+              "default": "Any"
             }
           ]
         },
@@ -2502,7 +2593,8 @@
             {
               "type": "page",
               "label": "Screen captures",
-              "page": "screen-captures"
+              "page": "screen-captures",
+              "only": "Mac"
             }
           ]
         }
@@ -2556,7 +2648,8 @@
             {
               "type": "page",
               "label": "Mobcam client",
-              "page": "mobcam-client"
+              "page": "mobcam-client",
+              "only": "Mac"
             }
           ]
         },
@@ -2898,7 +2991,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Virtual port"
+              "label": "Virtual port",
+              "default": "2"
             }
           ]
         },
@@ -2909,6 +3003,7 @@
             {
               "type": "setting",
               "label": "Latency",
+              "default": "2000",
               "description": "5 or more milliseconds. 2000 ms by default."
             }
           ]
@@ -2989,6 +3084,7 @@
             {
               "type": "setting",
               "label": "Latency",
+              "default": "2000",
               "description": "5 or more milliseconds. 2000 ms by default."
             }
           ]
@@ -3076,6 +3172,7 @@
             {
               "type": "setting",
               "label": "Latency",
+              "default": "100",
               "description": "5 or more milliseconds. 100 ms by default."
             }
           ]
@@ -3165,6 +3262,7 @@
             {
               "type": "setting",
               "label": "Latency",
+              "default": "100",
               "description": "5 or more milliseconds. 100 ms by default."
             }
           ]
@@ -3233,7 +3331,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Device"
+              "label": "Device",
+              "default": "Any"
             }
           ]
         },
@@ -3254,6 +3353,7 @@
             {
               "type": "setting",
               "label": "Latency",
+              "default": "100",
               "description": "5 or more milliseconds. 100 ms by default."
             }
           ]
@@ -3317,11 +3417,13 @@
             },
             {
               "type": "picker",
-              "label": "Display"
+              "label": "Display",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Application"
+              "label": "Application",
+              "default": "-- None --"
             },
             {
               "type": "picker",
@@ -3515,7 +3617,9 @@
             },
             {
               "type": "setting",
-              "label": "Opacity"
+              "label": "Opacity",
+              "default": "0.5",
+              "range": "0 – 1"
             },
             {
               "type": "page",
@@ -3538,7 +3642,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Corner radius"
+              "label": "Corner radius",
+              "default": "0.1",
+              "range": "0 – 1"
             }
           ]
         },
@@ -3594,7 +3700,21 @@
           "items": [
             {
               "type": "setting",
-              "label": "Pan, tilt and zoom"
+              "label": "Pan",
+              "default": "0",
+              "range": "-180 – 180"
+            },
+            {
+              "type": "setting",
+              "label": "Tilt",
+              "default": "0",
+              "range": "-90 – 90"
+            },
+            {
+              "type": "setting",
+              "label": "Inverse field of view",
+              "default": "90",
+              "range": "30 – 170"
             }
           ]
         }
@@ -3612,7 +3732,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Desqueeze factor"
+              "label": "Desqueeze factor",
+              "default": "1.33"
             }
           ]
         }
@@ -3771,11 +3892,13 @@
             },
             {
               "type": "setting",
-              "label": "Width"
+              "label": "Width",
+              "default": "500"
             },
             {
               "type": "setting",
-              "label": "Height"
+              "label": "Height",
+              "default": "500"
             }
           ]
         },
@@ -3957,11 +4080,13 @@
             },
             {
               "type": "setting",
-              "label": "Minimum width"
+              "label": "Minimum width",
+              "default": "300"
             },
             {
               "type": "setting",
-              "label": "Corner radius"
+              "label": "Corner radius",
+              "default": "10"
             }
           ]
         },
@@ -3971,7 +4096,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Delay"
+              "label": "Delay",
+              "default": "0",
+              "range": "0 – 10"
             }
           ]
         }
@@ -4389,7 +4516,8 @@
             },
             {
               "type": "variable",
-              "label": "{subtitles:<language-identifier>}"
+              "label": "{subtitles:<language-identifier>}",
+              "only": "iOS 26 and later"
             }
           ]
         }
@@ -4408,7 +4536,8 @@
             {
               "type": "variable",
               "label": "{heartRate}",
-              "description": "Show heart rate."
+              "description": "Show heart rate.",
+              "only": "iPhone"
             },
             {
               "type": "variable",
@@ -4601,7 +4730,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Size"
+              "label": "Size",
+              "range": "500 – 10000"
             }
           ]
         },
@@ -4611,7 +4741,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Delay"
+              "label": "Delay",
+              "range": "0 – 10"
             }
           ]
         },
@@ -4736,11 +4867,25 @@
           "items": [
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Time"
+              "label": "Time",
+              "options": [
+                "5 sec",
+                "10 sec",
+                "15 sec",
+                "30 sec",
+                "45 sec",
+                "1 min",
+                "1 min, 30 sec",
+                "2 min",
+                "3 min",
+                "4 min",
+                "5 min"
+              ]
             }
           ]
         },
@@ -5227,7 +5372,8 @@
             },
             {
               "type": "picker",
-              "label": "Comparison"
+              "label": "Comparison",
+              "options": ["=", ">="]
             }
           ]
         },
@@ -5428,7 +5574,8 @@
             },
             {
               "type": "picker",
-              "label": "Comparison"
+              "label": "Comparison",
+              "options": ["=", ">="]
             }
           ]
         },
@@ -5844,7 +5991,8 @@
             },
             {
               "type": "setting",
-              "label": "Model"
+              "label": "Model",
+              "default": "gemini-3.5-flash-lite"
             },
             {
               "type": "setting",
@@ -5877,7 +6025,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Rotation"
+              "label": "Rotation",
+              "options": ["0°", "90°", "180°", "270°"]
             },
             {
               "type": "toggle",
@@ -5945,11 +6094,13 @@
             },
             {
               "type": "picker",
-              "label": "Display"
+              "label": "Display",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Application"
+              "label": "Application",
+              "default": "-- None --"
             },
             {
               "type": "picker",
@@ -5983,7 +6134,8 @@
             },
             {
               "type": "picker",
-              "label": "Device"
+              "label": "Device",
+              "default": "Any"
             }
           ]
         },
@@ -5999,7 +6151,8 @@
             {
               "type": "page",
               "label": "Screen captures",
-              "page": "screen-captures"
+              "page": "screen-captures",
+              "only": "Mac"
             }
           ]
         }
@@ -6018,6 +6171,19 @@
             {
               "type": "picker",
               "label": "Sport",
+              "options": [
+                "Generic",
+                "Padel",
+                "Golf",
+                "Golf full scorecard",
+                "Basketball",
+                "Generic 2",
+                "Generic sets",
+                "Hockey",
+                "Football",
+                "Tennis",
+                "Volleyball"
+              ],
               "default": "Generic"
             },
             {
@@ -6096,7 +6262,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Maximum"
+              "label": "Maximum",
+              "default": "45"
             },
             {
               "type": "picker",
@@ -6220,11 +6387,13 @@
           "items": [
             {
               "type": "setting",
-              "label": "Home"
+              "label": "Home",
+              "default": "🇸🇪 Moblin"
             },
             {
               "type": "setting",
-              "label": "Away"
+              "label": "Away",
+              "default": "🇸🇪 Moblin"
             }
           ]
         },
@@ -6234,7 +6403,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Maximum"
+              "label": "Maximum",
+              "default": "45"
             },
             {
               "type": "picker",
@@ -6269,7 +6439,8 @@
           "items": [
             {
               "type": "setting",
-              "label": "Title"
+              "label": "Title",
+              "default": "⛳ Masters 2026"
             },
             {
               "type": "picker",
@@ -6460,7 +6631,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Hole …"
+              "label": "Hole …",
+              "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
             }
           ]
         }
@@ -6663,6 +6835,7 @@
             {
               "type": "picker",
               "label": "Showtime",
+              "options": ["3s", "5s", "10s", "15s", "30s", "60s", "120s"],
               "default": "5s"
             }
           ]
@@ -6723,6 +6896,7 @@
             {
               "type": "picker",
               "label": "Messages",
+              "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
               "default": "5"
             },
             {
@@ -6733,6 +6907,7 @@
             {
               "type": "setting",
               "label": "Maximum age",
+              "default": "30",
               "description": "Maximum message age in seconds."
             },
             {
@@ -6797,11 +6972,13 @@
             {
               "type": "picker",
               "label": "Minimum combo",
+              "options": ["2", "3", "4", "5", "6", "7", "8", "9", "10"],
               "default": "3"
             },
             {
               "type": "picker",
               "label": "Timeout",
+              "options": ["3s", "4s", "5s", "6s", "7s", "8s", "9s", "10s"],
               "default": "5s"
             }
           ]
@@ -6866,6 +7043,23 @@
             {
               "type": "picker",
               "label": "Weight",
+              "options": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "20",
+                "40",
+                "60",
+                "80",
+                "100"
+              ],
               "default": "1"
             }
           ]
@@ -6957,11 +7151,38 @@
             {
               "type": "picker",
               "label": "Focus",
+              "options": [
+                "1 min",
+                "2 min",
+                "3 min",
+                "5 min",
+                "10 min",
+                "15 min",
+                "20 min",
+                "25 min",
+                "30 min",
+                "45 min",
+                "60 min",
+                "90 min",
+                "120 min"
+              ],
               "default": "30 min"
             },
             {
               "type": "picker",
               "label": "Break",
+              "options": [
+                "1 min",
+                "2 min",
+                "3 min",
+                "5 min",
+                "7 min",
+                "10 min",
+                "15 min",
+                "20 min",
+                "25 min",
+                "30 min"
+              ],
               "default": "5 min"
             }
           ]
@@ -6989,11 +7210,24 @@
             {
               "type": "picker",
               "label": "Focus",
+              "options": [
+                "Sun",
+                "Bolt",
+                "Cap",
+                "Book",
+                "Play",
+                "Brain",
+                "Pencil",
+                "Flame",
+                "Timer",
+                "Target"
+              ],
               "default": "Sun"
             },
             {
               "type": "picker",
               "label": "Break",
+              "options": ["Cup", "Dance", "Walk", "Music", "Leaf", "Controller", "Fork and knife"],
               "default": "Cup"
             }
           ]
@@ -7133,7 +7367,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Current"
+              "label": "Current",
+              "default": "-- None --"
             }
           ]
         },
@@ -7208,11 +7443,25 @@
           "items": [
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Time"
+              "label": "Time",
+              "options": [
+                "5 sec",
+                "10 sec",
+                "15 sec",
+                "30 sec",
+                "45 sec",
+                "1 min",
+                "1 min, 30 sec",
+                "2 min",
+                "3 min",
+                "4 min",
+                "5 min"
+              ]
             }
           ]
         }
@@ -7230,11 +7479,13 @@
           "items": [
             {
               "type": "picker",
-              "label": "Live scene"
+              "label": "Live scene",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Fallback scene"
+              "label": "Fallback scene",
+              "default": "-- None --"
             }
           ]
         }
@@ -7349,6 +7600,7 @@
             {
               "type": "setting",
               "label": "Maximum age",
+              "default": "30",
               "description": "Maximum message age in seconds."
             },
             {
@@ -7440,6 +7692,7 @@
             {
               "type": "setting",
               "label": "Big GIF scale",
+              "default": "2",
               "range": "1 – 10"
             },
             {
@@ -7868,7 +8121,8 @@
             },
             {
               "type": "setting",
-              "label": "Model"
+              "label": "Model",
+              "default": "gemini-3.5-flash-lite"
             },
             {
               "type": "setting",
@@ -7910,6 +8164,7 @@
             {
               "type": "picker",
               "label": "Cooldown",
+              "options": ["-- None --", "1s", "2s", "3s", "5s", "10s", "15s", "30s", "60s"],
               "default": "-- None --"
             }
           ]
@@ -7977,6 +8232,7 @@
             {
               "type": "picker",
               "label": "Cooldown",
+              "options": ["-- None --", "1s", "2s", "3s", "5s", "10s", "15s", "30s", "60s"],
               "default": "-- None --"
             }
           ]
@@ -8056,6 +8312,7 @@
             {
               "type": "picker",
               "label": "Cooldown",
+              "options": ["-- None --", "1s", "2s", "3s", "5s", "10s", "15s", "30s", "60s"],
               "default": "-- None --"
             }
           ]
@@ -8148,6 +8405,7 @@
             {
               "type": "picker",
               "label": "Cooldown",
+              "options": ["-- None --", "1s", "2s", "3s", "5s", "10s", "15s", "30s", "60s"],
               "default": "-- None --"
             }
           ]
@@ -8341,6 +8599,18 @@
               "type": "page",
               "label": "ElevenLabs",
               "page": "elevenlabs"
+            },
+            {
+              "type": "setting",
+              "label": "Say volume",
+              "default": "0.6",
+              "range": "0.3 – 1"
+            },
+            {
+              "type": "setting",
+              "label": "Rate",
+              "default": "0.4",
+              "range": "0.3 – 0.6"
             }
           ]
         },
@@ -8350,7 +8620,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Pause between messages"
+              "label": "Pause between messages",
+              "default": "1",
+              "range": "0.5 – 15"
             }
           ]
         },
@@ -8360,7 +8632,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Default language"
+              "label": "Default language",
+              "default": "App language"
             },
             {
               "type": "toggle",
@@ -8751,7 +9024,8 @@
             {
               "type": "toggle",
               "label": "Auto rotate to portrait",
-              "default": "Off"
+              "default": "Off",
+              "only": "Not on Mac"
             }
           ]
         },
@@ -8762,13 +9036,15 @@
             {
               "type": "toggle",
               "label": "Portrait",
-              "default": "Off"
+              "default": "Off",
+              "only": "Not on Mac"
             },
             {
               "type": "setting",
               "label": "Video position",
               "default": "0",
-              "range": "0 – 1"
+              "range": "0 – 1",
+              "only": "Not on Mac"
             }
           ]
         }
@@ -8841,7 +9117,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "Page"
+              "label": "Page",
+              "options": ["1", "2", "3", "4", "5"],
+              "only": "iOS 17 and later"
             }
           ]
         },
@@ -9158,7 +9436,8 @@
             },
             {
               "type": "picker",
-              "label": "Video stabilization"
+              "label": "Video stabilization",
+              "options": ["Off", "Standard", "Cinematic", "Cinematic extended enhanced"]
             },
             {
               "type": "toggle",
@@ -9227,7 +9506,9 @@
           "items": [
             {
               "type": "picker",
-              "label": "Color space"
+              "label": "Color space",
+              "options": ["Standard RGB", "P3 D65", "HLG BT2020", "Apple Log", "Apple Log 2"],
+              "default": "Standard RGB"
             },
             {
               "type": "toggle",
@@ -9319,6 +9600,7 @@
             {
               "type": "setting",
               "label": "X",
+              "default": "1",
               "description": "Allowed range is … - …."
             }
           ]
@@ -9361,11 +9643,15 @@
             {
               "type": "setting",
               "label": "Delays",
+              "default": "0",
+              "range": "-0.5 – 0.5",
               "description": "A positive delay makes the audio later, a negative delay earlier.\n\nUse to synchronize audio and video."
             },
             {
               "type": "setting",
               "label": "Gains",
+              "default": "0",
+              "range": "-24 – 24",
               "description": "Added to the output gain when the mic is selected."
             }
           ]
@@ -9376,7 +9662,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Input gain"
+              "label": "Input gain",
+              "default": "1",
+              "range": "0 – 1"
             }
           ]
         },
@@ -9386,7 +9674,9 @@
           "items": [
             {
               "type": "setting",
-              "label": "Output gain"
+              "label": "Output gain",
+              "default": "0",
+              "range": "0 – 24"
             }
           ]
         },
@@ -9496,7 +9786,8 @@
             },
             {
               "type": "setting",
-              "label": "Count"
+              "label": "Count",
+              "default": "5"
             }
           ]
         },
@@ -9541,23 +9832,50 @@
             {
               "type": "picker",
               "label": "Function",
+              "options": [
+                "-- None --",
+                "Scene",
+                "Zoom",
+                "Filters",
+                "Reaction",
+                "Scenes",
+                "Record",
+                "Snapshot",
+                "Mute",
+                "Torch",
+                "Auto scene switcher",
+                "DJI devices",
+                "Move to gimbal preset",
+                "Send chat message",
+                "Notification",
+                "Play sound",
+                "Send Twitch shoutout",
+                "Delay",
+                "Wait for event",
+                "If",
+                "Run macro"
+              ],
               "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Auto scene switcher"
+              "label": "Auto scene switcher",
+              "default": "-- None --"
             },
             {
               "type": "setting",
-              "label": "X"
+              "label": "X",
+              "default": "1"
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "default": "-- None --"
             },
             {
               "type": "page",
@@ -9596,11 +9914,48 @@
             {
               "type": "picker",
               "label": "Reaction",
+              "options": [
+                "Fireworks",
+                "Balloons",
+                "Hearts",
+                "Confetti",
+                "Lasers",
+                "Rain",
+                "Glasses",
+                "Sparkle",
+                "Pope",
+                "Pizza chef",
+                "Clown",
+                "Poop",
+                "Dragon",
+                "Mega cook",
+                "Swarm it"
+              ],
               "default": "Fireworks"
             },
             {
               "type": "picker",
               "label": "Event",
+              "options": [
+                "Twitch follow",
+                "Twitch subscription",
+                "Twitch gift subscription",
+                "Twitch resubscription",
+                "Twitch reward",
+                "Twitch raid",
+                "Twitch bits",
+                "Twitch watch streak",
+                "Kick subscription",
+                "Kick gift subscriptions",
+                "Kick reward",
+                "Kick raid",
+                "Kick kicks",
+                "Go live",
+                "End",
+                "Start recording",
+                "Stop recording",
+                "Switch scene"
+              ],
               "default": "Twitch follow"
             },
             {
@@ -9610,7 +9965,9 @@
             },
             {
               "type": "picker",
-              "label": "Comparison"
+              "label": "Comparison",
+              "options": ["=", "!=", "<", "<=", ">", ">=", "Contains"],
+              "default": "="
             },
             {
               "type": "page",
@@ -9620,11 +9977,13 @@
             {
               "type": "picker",
               "label": "Actions to run",
+              "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
               "default": "1"
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "default": "-- None --"
             }
           ]
         },
@@ -10258,7 +10617,7 @@
         },
         {
           "header": "Playlist",
-          "footer": "The playlist holds at most … songs. The oldest song is removed when a song is added to a full playlist.",
+          "footer": "The playlist holds at most 250 songs. The oldest song is removed when a song is added to a full playlist.",
           "items": []
         }
       ]
@@ -10286,6 +10645,7 @@
             {
               "type": "setting",
               "label": "Speed",
+              "default": "50",
               "range": "10 – 100"
             },
             {
@@ -10392,7 +10752,8 @@
             },
             {
               "type": "button",
-              "label": "Save current position"
+              "label": "Save current position",
+              "only": "iOS 18 and later"
             }
           ]
         }
@@ -10645,8 +11006,8 @@
           "items": [
             {
               "type": "page",
-              "label": "No key set",
-              "page": "no-key-set"
+              "label": "Keyboard key",
+              "page": "keyboard-key"
             }
           ]
         },
@@ -10657,31 +11018,35 @@
             {
               "type": "toggle",
               "label": "Control",
-              "default": "On"
+              "default": "On",
+              "only": "Mac"
             },
             {
               "type": "toggle",
               "label": "Option",
-              "default": "On"
+              "default": "On",
+              "only": "Mac"
             },
             {
               "type": "toggle",
               "label": "Shift",
-              "default": "Off"
+              "default": "Off",
+              "only": "Mac"
             },
             {
               "type": "toggle",
               "label": "Command",
-              "default": "On"
+              "default": "On",
+              "only": "Mac"
             }
           ]
         }
       ]
     },
     {
-      "id": "no-key-set",
-      "title": "No key set",
-      "path": ["Settings", "Keyboard", "No key set"],
+      "id": "keyboard-key",
+      "title": "Keyboard key",
+      "path": ["Settings", "Keyboard", "Keyboard key"],
       "parent": "keyboard",
       "sections": [
         {
@@ -10701,7 +11066,8 @@
             {
               "type": "toggle",
               "label": "Global hotkey",
-              "default": "Off"
+              "default": "Off",
+              "only": "Mac"
             }
           ]
         },
@@ -10769,7 +11135,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Current"
+              "label": "Current",
+              "default": "-- None --"
             }
           ]
         },
@@ -11015,7 +11382,8 @@
           "items": [
             {
               "type": "picker",
-              "label": "Current streamer"
+              "label": "Current streamer",
+              "default": "-- None --"
             }
           ]
         },
@@ -11159,15 +11527,18 @@
           "items": [
             {
               "type": "picker",
-              "label": "Message"
+              "label": "Message",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Wheel of luck"
+              "label": "Wheel of luck",
+              "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Media share"
+              "label": "Media share",
+              "default": "-- None --"
             },
             {
               "type": "note",
@@ -11278,7 +11649,7 @@
         },
         {
           "header": "RTMP",
-          "footer": "Select … if you want the DJI camera to stream to Moblin's RTMP server on this device. Select … to make the DJI camera stream to any destination.",
+          "footer": "Select Server if you want the DJI camera to stream to Moblin's RTMP server on this device. Select Custom to make the DJI camera stream to any destination.",
           "items": [
             {
               "type": "picker",
@@ -11325,11 +11696,24 @@
           "items": [
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": ["1080p", "720p", "480p"],
+              "default": "1080p"
             },
             {
               "type": "picker",
-              "label": "Bitrate"
+              "label": "Bitrate",
+              "options": [
+                "20 Mbps",
+                "16 Mbps",
+                "12 Mbps",
+                "10 Mbps",
+                "8 Mbps",
+                "6 Mbps",
+                "4 Mbps",
+                "2 Mbps"
+              ],
+              "default": "6 Mbps"
             },
             {
               "type": "picker",
@@ -11345,7 +11729,9 @@
             },
             {
               "type": "picker",
-              "label": "Video codec"
+              "label": "Video codec",
+              "options": ["H.265/HEVC", "H.264/AVC"],
+              "default": "H.265/HEVC"
             }
           ]
         },
@@ -11534,11 +11920,15 @@
           "items": [
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": ["1080p", "720p", "480p"],
+              "default": "1080p"
             },
             {
               "type": "picker",
-              "label": "Maximum bitrate"
+              "label": "Maximum bitrate",
+              "options": ["8 Mbps", "6 Mbps", "4 Mbps", "2 Mbps", "1 Mbps", "800 Kbps"],
+              "default": "6 Mbps"
             },
             {
               "type": "picker",
@@ -11643,7 +12033,9 @@
             },
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": ["1080p", "720p", "480p"],
+              "default": "1080p"
             }
           ]
         }
@@ -11700,7 +12092,7 @@
         },
         {
           "header": "RTMP",
-          "footer": "Select … if you want the GoPro camera to stream to Moblin's RTMP server on this device. Select … to make the GoPro camera stream to any destination.",
+          "footer": "Select Server if you want the GoPro camera to stream to Moblin's RTMP server on this device. Select Custom to make the GoPro camera stream to any destination.",
           "items": [
             {
               "type": "picker",
@@ -11927,7 +12319,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum bits"
+              "label": "Minimum bits",
+              "default": "0"
             },
             {
               "type": "toggle",
@@ -11937,6 +12330,7 @@
             {
               "type": "picker",
               "label": "Minimum watch streak",
+              "options": ["1", "3", "5", "10", "15", "20", "25"],
               "default": "5"
             }
           ]
@@ -11996,7 +12390,8 @@
             },
             {
               "type": "setting",
-              "label": "Minimum kicks"
+              "label": "Minimum kicks",
+              "default": "0"
             }
           ]
         }
@@ -12372,7 +12767,9 @@
             },
             {
               "type": "picker",
-              "label": "Notification rate"
+              "label": "Notification rate",
+              "options": ["1 min", "30 sec", "15 sec", "5 sec", "1 sec"],
+              "default": "30 sec"
             }
           ]
         }
@@ -12459,7 +12856,8 @@
           "items": [
             {
               "type": "button",
-              "label": "Install"
+              "label": "Install",
+              "only": "Mac"
             }
           ]
         },
@@ -12469,7 +12867,8 @@
           "items": [
             {
               "type": "button",
-              "label": "Check for updates"
+              "label": "Check for updates",
+              "only": "Mac"
             }
           ]
         }
@@ -12524,7 +12923,8 @@
             },
             {
               "type": "setting",
-              "label": "Maximum log lines"
+              "label": "Maximum log lines",
+              "default": "500"
             },
             {
               "type": "toggle",
@@ -12571,6 +12971,7 @@
             {
               "type": "setting",
               "label": "Builtin audio and video delay",
+              "default": "0.07",
               "range": "0 – 4"
             },
             {
@@ -12861,7 +13262,9 @@
             },
             {
               "type": "setting",
-              "label": "Audio"
+              "label": "Audio",
+              "default": "128",
+              "range": "32 – 320"
             },
             {
               "type": "page",
@@ -12922,15 +13325,34 @@
           "items": [
             {
               "type": "picker",
-              "label": "Resolution"
+              "label": "Resolution",
+              "options": [
+                "3024p (4:3)",
+                "4K",
+                "1440p",
+                "1440p (4:3)",
+                "1080p",
+                "936p",
+                "720p",
+                "768p (4:3)",
+                "540p",
+                "480p",
+                "360p",
+                "240p"
+              ],
+              "default": "1080p"
             },
             {
               "type": "picker",
-              "label": "FPS"
+              "label": "FPS",
+              "options": ["120", "100", "60", "50", "30", "25", "15"],
+              "default": "30"
             },
             {
               "type": "picker",
-              "label": "Codec"
+              "label": "Codec",
+              "options": ["H.265/HEVC", "H.264/AVC"],
+              "default": "H.265/HEVC"
             },
             {
               "type": "picker",
@@ -12939,6 +13361,7 @@
             {
               "type": "setting",
               "label": "Key frame interval",
+              "default": "2",
               "description": "Maximum key frame interval in seconds. Set to 0 for automatic."
             },
             {
@@ -12971,7 +13394,9 @@
             },
             {
               "type": "picker",
-              "label": "DNS lookup strategy"
+              "label": "DNS lookup strategy",
+              "options": ["System", "IPv4", "IPv6", "IPv4 and IPv6"],
+              "default": "System"
             }
           ]
         }
@@ -13073,7 +13498,10 @@
           "items": [
             {
               "type": "picker",
-              "label": "Page"
+              "label": "Page",
+              "options": ["1", "2", "3", "4", "5"],
+              "default": "1",
+              "only": "iOS 17 and later"
             }
           ]
         }
