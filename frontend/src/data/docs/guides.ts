@@ -37,7 +37,7 @@ export const guides: Guide[] = [
         items: [
           t(
             "Tap Setup in the control bar. With a stream already, tap the gear icon and go to " +
-              "Settings → Streams → Create.",
+              "[[Settings → Streams]] → Create.",
           ),
           t(
             "Pick the platform: Twitch, Kick, YouTube, SOOP, OBS or doink.tv, Mobcam to use " +
@@ -79,7 +79,7 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("To select another stream, turn on its toggle in Settings → Streams."),
+          t("To select another stream, turn on its toggle in [[Settings → Streams]]."),
           t(
             "Background streaming, in the stream's settings, keeps you live and recording " +
               "when the app is in the background.",
@@ -89,8 +89,8 @@ export const guides: Guide[] = [
               "on moblin.app. Send it from the dialog after tapping Go Live, or with the Stream " +
               "quick button.",
           ),
-          t("Resolution, FPS and codec are in Settings → Streams → <your stream> → Video."),
-          t("The stream URL is in Settings → Streams → <your stream> → URL."),
+          t("Resolution, FPS and codec are in [[Settings → Streams → <your stream> → Video]]."),
+          t("The stream URL is in [[Settings → Streams → <your stream>]] → URL."),
           t("Swipe left on a stream in the list to duplicate or delete it."),
           t(
             "The Switch stream quick button switches to another stream and goes live " +
@@ -119,7 +119,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Go to Settings → Display → Quick buttons."),
+          t("Go to [[Settings → Display → Quick buttons]]."),
           t("Turn buttons on or off in the page lists. Use Filter to find a button by name."),
           t("Tap a button to set its page, position and background color."),
           t("Under Appearance, set Scroll, Two columns, Big buttons and Show name."),
@@ -173,16 +173,16 @@ export const guides: Guide[] = [
       {
         type: "p",
         text: t(
-          "The zoom preset and scene buttons are shown on top of the video, never on " +
-            "stream. Settings → Display → Zoom and scene controls sets their Layout in " +
-            "landscape (stacked, in one row or in columns), Big buttons, and whether the zoom " +
-            "Buttons and Slider show.",
+          "The zoom preset and scene buttons are shown on top of the video, never on stream. " +
+            "[[Settings → Display → Zoom and scene controls]] sets their Layout in landscape " +
+            "(stacked, in one row or in columns), Big buttons, and whether the zoom Buttons and " +
+            "Slider show.",
         ),
       },
       {
         type: "p",
         text: t(
-          "Settings → Display → Status chooses the status information shown on top of the " +
+          "[[Settings → Display → Status]] chooses the status information shown on top of the " +
             "video.",
         ),
       },
@@ -198,7 +198,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Open the create stream wizard (Settings → Streams → Create) and pick Twitch."),
+          t("Open the create stream wizard ([[Settings → Streams]] → Create) and pick Twitch."),
           t(
             "Tap Login (optional; fills in your channel name, channel id and stream key), or " +
               "enter your Channel name and optionally the Channel id.",
@@ -220,8 +220,8 @@ export const guides: Guide[] = [
       {
         type: "p",
         text: t(
-          "Title and Category are in Settings → Streams → <your stream> → Twitch when logged " +
-            "in. Under Alerts, choose which events are shown in Chat and as Toasts.",
+          "Title and Category are in [[Settings → Streams → <your stream> → Twitch]] when " +
+            "logged in. Under Alerts, choose which events are shown in Chat and as Toasts.",
         ),
       },
       {
@@ -256,7 +256,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Open the create stream wizard (Settings → Streams → Create) and pick Kick."),
+          t("Open the create stream wizard ([[Settings → Streams]] → Create) and pick Kick."),
           t("Tap Login (optional, but simplifies the setup), or enter your Channel name."),
           t(
             "Pick a network setup. For Moblin → Kick, copy the Stream URL and Stream key from" +
@@ -271,8 +271,8 @@ export const guides: Guide[] = [
         items: [
           t("Chat and viewer count only need the channel name."),
           t(
-            "When logged in, Settings → Streams → <your stream> → Kick lets you set Title and" +
-              " Category.",
+            "When logged in, [[Settings → Streams → <your stream> → Kick]] lets you set Title " +
+              "and Category.",
           ),
           t(
             "Under Alerts, choose which events are shown in Chat and as Toasts: " +
@@ -293,7 +293,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Open the create stream wizard (Settings → Streams → Create) and pick YouTube."),
+          t("Open the create stream wizard ([[Settings → Streams]] → Create) and pick YouTube."),
           t(
             "Tap Login (optional; fetches your channel handle and stream key), or enter your " +
               "Channel handle, which chat needs.",
@@ -315,8 +315,8 @@ export const guides: Guide[] = [
               "must be live on YouTube for this to work.",
           ),
           t(
-            "Or tap Fetch Video IDs, or enter them, in Settings → Streams → <your stream> → " +
-              "YouTube.",
+            "Or tap Fetch Video IDs, or enter them, in [[Settings → Streams → <your stream> → " +
+              "YouTube]].",
           ),
           t("The viewer count needs login and a Video ID."),
         ],
@@ -350,7 +350,7 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "Settings → Streams → Create → OBS (or pick a platform and the Moblin → OBS → " +
+            "[[Settings → Streams]] → Create → OBS (or pick a platform and the Moblin → OBS → " +
               "platform network setup).",
           ),
           t(
@@ -373,8 +373,8 @@ export const guides: Guide[] = [
               "address, port and password.",
           ),
           t(
-            "On the wizard's OBS remote control page, or later in Settings → Streams → <your " +
-              "stream> → OBS remote control, turn on Enabled and enter the URL " +
+            "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your " +
+              "stream> → OBS remote control]], turn on Enabled and enter the URL " +
               "(ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name " +
               "that receives the stream from Moblin.",
           ),
@@ -407,8 +407,8 @@ export const guides: Guide[] = [
         type: "p",
         text: t(
           "Pick Custom in the wizard (SRT(LA), RTMP(S), RIST or WHIP), or the My server(s) " +
-            "network setup (SRT(LA) or RTMP(S)), to stream to an SRT server, SRTLA receiver " +
-            "or BELABOX cloud. Settings → Streams → <your stream> → SRT(LA) has Latency (3000 " +
+            "network setup (SRT(LA) or RTMP(S)), to stream to an SRT server, SRTLA receiver or " +
+            "BELABOX cloud. [[Settings → Streams → <your stream> → SRT(LA)]] has Latency (3000 " +
             "ms by default), adaptive bitrate and connection priorities.",
         ),
       },
@@ -435,7 +435,7 @@ export const guides: Guide[] = [
         type: "p",
         text: t(
           "On by default, it lowers the bitrate when the network cannot keep up. Choose the " +
-            "algorithm in Settings → Streams → <your stream> → SRT(LA) → Adaptive bitrate. " +
+            "algorithm in [[Settings → Streams → <your stream> → SRT(LA) → Adaptive bitrate]]. " +
             "BELABOX (the default) and Fast IRL are the safest.",
         ),
       },
@@ -448,7 +448,7 @@ export const guides: Guide[] = [
               "low priority. Disabled connections are not used.",
           ),
           t(
-            "Turn them on and set them in Settings → Streams → <your stream> → SRT(LA) → " +
+            "Turn them on and set them in [[Settings → Streams → <your stream> → SRT(LA)]] → " +
               "Connection priorities, or with the Connection priorities quick button.",
           ),
         ],
@@ -459,7 +459,7 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "On the streaming device, go to Settings → Moblink, set a Password and turn on " +
+            "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on " +
               "Enabled under Streamer.",
           ),
           t(
@@ -481,7 +481,7 @@ export const guides: Guide[] = [
         type: "tip",
         text: t(
           "The Bonding status in the top left shows how each connection performs. Turn on " +
-            "Bonding RTTs in Settings → Display → Status for round-trip times.",
+            "Bonding RTTs in [[Settings → Display → Status]] for round-trip times.",
         ),
       },
     ],
@@ -490,75 +490,114 @@ export const guides: Guide[] = [
   {
     id: "scenes-and-widgets",
     title: t("Scenes and widgets"),
-    summary: t("Build scenes from a camera and widgets such as text, images, browsers and maps."),
+    summary: t("Create, change and delete scenes and widgets in the scene editor."),
     blocks: [
       {
         type: "p",
         text: t(
           "A scene has a video source (a camera, screen capture, ingest or media player) " +
-            "and a list of widgets. A widget can be used in zero or more scenes. Switch " +
-            "scenes with the scene buttons on top of the video.",
+            "and a list of widgets. A widget can be used in zero or more scenes, with its own " +
+            "layout in each. Almost all of it is done in the scene editor, on top of the video.",
         ),
       },
-      { type: "h", text: t("Create a scene") },
+      { type: "h", text: t("Open the scene editor") },
       {
         type: "p",
         text: t(
-          "Go to Settings → Scenes and tap Create under Scenes. The wizard asks for a name " +
-            "and a video source. On Mac, Settings → Screen captures adds displays, " +
-            "applications and windows as video sources.",
+          "Tap the Scene editor quick button, or Scene editor in [[Settings → Scenes]]. It " +
+            "shows the video with an outline around each widget, and a toolbar: at the side " +
+            "in landscape, at the bottom in portrait. The toolbar starts with the scenes and " +
+            "undo buttons; the rest are for the scene, or for the widget when one is selected.",
         ),
       },
-      { type: "h", text: t("Create a widget") },
-      { type: "video", id: "LvI8mal2Rk4" },
-      {
-        type: "steps",
-        items: [
-          t(
-            "Go to Settings → Scenes and tap Create under Widgets, or open a scene and tap " +
-              "Create or Add under its Widgets.",
-          ),
-          t(
-            "Pick a Type and a Name and follow the wizard. The new widget is added to that " +
-              "scene, or to the current scene.",
-          ),
-          t("Place it with the Scene editor. Its layout is per scene."),
-        ],
-      },
-      { type: "h", text: t("Scene editor") },
-      {
-        type: "p",
-        text: t(
-          "Open it from Settings → Scenes or with the Scene editor quick button. It outlines " +
-            "each widget on top of the video, so you see the result while you change it.",
-        ),
-      },
+      { type: "h", text: t("Scenes") },
       {
         type: "list",
         items: [
           t(
-            "Tap a widget to select it, drag it to move it and drag a corner to resize it. " +
-              "It snaps to the edges and center of the video and to other widgets.",
+            "The scenes button lists the scenes. Tap one to edit it, drag them to reorder, " +
+              "and tap Create scene for the wizard, which asks for a name and a video source.",
           ),
+          t(
+            "With Switch to scene on, picking a scene also makes it the live scene. Turn it " +
+              "off to edit another scene without viewers noticing: the video is then black, " +
+              "marked Scene not live.",
+          ),
+          t(
+            "The eye enables or disables the scene; a disabled scene cannot be switched to. " +
+              "The sliders button opens the scene's settings, " +
+              "such as its name and video source, and the trash deletes it.",
+          ),
+        ],
+      },
+      { type: "h", text: t("Add and create widgets") },
+      { type: "video", id: "LvI8mal2Rk4" },
+      {
+        type: "steps",
+        items: [
+          t("With no widget selected, tap +."),
+          t(
+            "Tap a widget in the list to add it to the scene, or Create widget to make a new " +
+              "one: pick a Type and a Name and follow the wizard.",
+          ),
+          t("The widget is added to the scene and selected, ready to be placed."),
+        ],
+      },
+      {
+        type: "p",
+        text: t(
+          "The trash next to a widget in that list deletes it everywhere, which is how to " +
+            "clean up widgets no scene uses.",
+        ),
+      },
+      { type: "h", text: t("Select, move, resize and crop") },
+      {
+        type: "list",
+        items: [
+          t(
+            "Tap a widget to select it. Tap the same spot again for the widget under it, or " +
+              "pick it from the list button when it is hard to hit. Tap outside to deselect.",
+          ),
+          t(
+            "Drag the selected widget to move it. It snaps to the edges and center of the " +
+              "video and to other widgets.",
+          ),
+          t("Drag a corner to resize it."),
           t(
             "Drag the edge handles of an image, browser, map, QR code, video source or " +
               "snapshot widget to crop it.",
           ),
+          t("Undo takes back the latest layout changes, up to 50, in the scene you are editing."),
+        ],
+      },
+      { type: "h", text: t("Change, hide, remove and delete a widget") },
+      {
+        type: "p",
+        text: t("With a widget selected, the toolbar has:"),
+      },
+      {
+        type: "list",
+        items: [
+          t("The eye, which shows or hides the widget in every scene it is in."),
+          t("The two layer buttons, which move it in front of or behind the other widgets."),
           t(
-            "With a widget selected, the buttons show or hide it, change its layer, open its " +
-              "settings and remove or delete it. Its settings start with the layout, with " +
-              "Copy layout and Paste layout to reuse it in other scenes.",
+            "The sliders button, which opens its settings next to the video, so you see " +
+              "every change. They start with the layout in this scene, with Copy layout and " +
+              "Paste layout to reuse it in other scenes.",
           ),
           t(
-            "With no widget selected, the buttons switch, create, enable, configure and delete " +
-              "scenes and add widgets. Undo takes back the latest layout changes.",
-          ),
-          t(
-            "Widgets shown through a Scene widget are edited in the same way, and change in " +
-              "the scene they belong to. Select the Scene widget and tap + to add widgets to " +
-              "its scene.",
+            "The trash, which asks whether to remove the widget from this scene only or to " +
+              "delete it everywhere.",
           ),
         ],
+      },
+      {
+        type: "p",
+        text: t(
+          "Widgets shown through a Scene widget are edited in the same way, and change in " +
+            "the scene they belong to. Select the Scene widget and tap + to add widgets to " +
+            "its scene.",
+        ),
       },
       { type: "h", text: t("Widget types") },
       { type: "card", id: "pip" },
@@ -585,12 +624,15 @@ export const guides: Guide[] = [
             "Mask.",
         ),
       },
+      { type: "h", text: t("In Settings") },
       {
-        type: "tip",
+        type: "p",
         text: t(
-          "Settings → Scenes also has Scene switching, Auto scene switchers and Disconnect " +
-            "protection, which shows a fallback scene when the live scene's video source " +
-            "disconnects.",
+          "[[Settings → Scenes]] lists the same scenes and widgets, each with the settings the " +
+            "editor opens, and has what the editor does not: Scene switching, Auto scene " +
+            "switchers and Disconnect protection, which shows a fallback scene when the live " +
+            "scene's video source disconnects. On Mac, [[Settings → Screen captures]] adds " +
+            "displays, applications and windows as video sources.",
         ),
       },
     ],
@@ -624,7 +666,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Open Settings → Scenes → <your text widget> → Text."),
+          t("Open [[Settings → Scenes → <your text widget> → Text]]."),
           t(
             "Pick a ready-made text under Suggestions, or open a category under Variables and " +
               "tap a variable to add it to the text.",
@@ -684,7 +726,7 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("Turn chat on or off in Settings → Chat → Enabled."),
+          t("Turn chat on or off in [[Settings → Chat]] → Enabled."),
           t(
             "The Chat quick button reads and sends messages. Messages you send go to all " +
               "platforms you are logged in to (Twitch and Kick).",
@@ -697,12 +739,15 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("Settings → Chat → Appearance: font, colors, timestamps, badges and animated emotes."),
           t(
-            "Settings → Chat → Layout: height, width, bottom position, New messages at top " +
+            "[[Settings → Chat → Appearance]]: font, colors, timestamps, badges and animated " +
+              "emotes.",
+          ),
+          t(
+            "[[Settings → Chat → Layout]]: height, width, bottom position, New messages at top " +
               "and Mirrored.",
           ),
-          t("Maximum age, in Settings → Chat and in the Chat widget, hides old messages."),
+          t("Maximum age, in [[Settings → Chat]] and in the Chat widget, hides old messages."),
         ],
       },
       { type: "h", text: t("Emotes") },
@@ -710,11 +755,11 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "BTTV, FFZ and 7TV emotes are turned on per stream in Settings → Streams → <your " +
-              "stream> → Emotes. They are off by default.",
+            "BTTV, FFZ and 7TV emotes are turned on per stream in [[Settings → Streams → <your " +
+              "stream> → Emotes]]. They are off by default.",
           ),
           t(
-            "Reload emotes in Settings → Chat fetches them again, for example after the " +
+            "Reload emotes in [[Settings → Chat]] fetches them again, for example after the " +
               "channel added new ones.",
           ),
         ],
@@ -723,7 +768,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Turn on Settings → Chat → Text to speech to have messages read aloud."),
+          t("Turn on [[Settings → Chat → Text to speech]] to have messages read aloud."),
           t(
             "Pick voices (Apple's, TTS.Monster or ElevenLabs), the pause between messages and " +
               "a default language or Detect language per message.",
@@ -742,7 +787,7 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Settings → Chat → Filters match messages by username and message start. The " +
+            "[[Settings → Chat → Filters]] match messages by username and message start. The " +
               "first match decides if the message is shown in chat and the activity feed, read " +
               "aloud, handled by the chat bot, counted in polls or printed.",
           ),
@@ -776,10 +821,10 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "For Twitch alerts, log in to Twitch in Settings → Streams → <your stream> → " +
-              "Twitch. Kick alerts need the channel name and chat enabled.",
+            "For Twitch alerts, log in to Twitch in [[Settings → Streams → <your stream> → " +
+              "Twitch]]. Kick alerts need the channel name and chat enabled.",
           ),
-          t("Create a widget of type Alerts in Settings → Scenes and add it to your scenes."),
+          t("Create a widget of type Alerts in [[Settings → Scenes]] and add it to your scenes."),
           t(
             "Open the widget, pick an alert, for example Twitch → Follows or Kick → Gift " +
               "subscriptions, and turn it on.",
@@ -845,8 +890,8 @@ export const guides: Guide[] = [
               "which cannot be changed later.",
           ),
           t(
-            "In the dashboard's Moblin section, tap Show QR code and scan it with the camera " +
-              "of the device running Moblin. Or copy the key into Settings → Moblin Cloud → " +
+            "In the dashboard's Moblin section, tap Show QR code and scan it with the camera of " +
+              "the device running Moblin. Or copy the key into [[Settings → Moblin Cloud]] → " +
               "Moblin Cloud key and turn on Enabled. Up to 5 devices can use the key.",
           ),
           t("Turn on the ways to tip you want in the dashboard and set their amounts."),
@@ -858,19 +903,19 @@ export const guides: Guide[] = [
         items: [
           t(
             "Message: always shows in Moblin's chat. To also show it as an alert, create an " +
-              "Alerts widget, or use the one you have, and pick it under Settings → Moblin " +
-              "Cloud → Message. Style it in the widget under Moblin Cloud → Message.",
+              "Alerts widget, or use the one you have, and pick it under [[Settings → Moblin " +
+              "Cloud]] → Message. Style it in the widget under Moblin Cloud → Message.",
           ),
           t(
             "Wheel of luck: create a Wheel of luck widget with your options and pick it under " +
-              "Settings → Moblin Cloud → Wheel of luck. Your page draws the same wheel.",
+              "[[Settings → Moblin Cloud]] → Wheel of luck. Your page draws the same wheel.",
           ),
           t("Effect: viewers play one of Moblin's sounds. It needs no widget."),
           t(
-            "Media share: viewers share YouTube videos and Twitch clips. Create a Browser " +
-              "widget with Mode Audio and video only and Local only off, and pick it under " +
-              "Settings → Moblin Cloud → Media share. Set the price per video and the longest " +
-              "video in the dashboard.",
+            "Media share: viewers share YouTube videos and Twitch clips. Create a Browser widget " +
+              "with Mode Audio and video only and Local only off, and pick it under [[Settings → " +
+              "Moblin Cloud]] → Media share. Set the price per video and the longest video in the " +
+              "dashboard.",
           ),
         ],
       },
@@ -921,8 +966,8 @@ export const guides: Guide[] = [
               "connected device.",
           ),
           t(
-            "Travels: your places are on your page's map. Add them in the dashboard, or turn " +
-              "on Settings → Moblin Cloud → Add a place when going live, which needs Location.",
+            "Travels: your places are on your page's map. Add them in the dashboard, or turn on " +
+              "[[Settings → Moblin Cloud]] → Add a place when going live, which needs Location.",
           ),
           t(
             "Keep your key to yourself, since anyone with it can connect as your Moblin. " +
@@ -974,7 +1019,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Turn on Settings → Chat → Bot."),
+          t("Turn on [[Settings → Chat → Bot]]."),
           t(
             "In Bot → Commands, pick a command and set who may use it: Moderators, " +
               "Subscribers (with a Minimum subscriber tier) and Others, an optional Cooldown, " +
@@ -1013,9 +1058,8 @@ export const guides: Guide[] = [
       {
         type: "tip",
         text: t(
-          "Set Estimated viewer delay in Settings → Streams → <your stream>. It makes " +
-            "snapshots taken by the chat bot match what viewers saw, without delaying the " +
-            "stream.",
+          "Set Estimated viewer delay in [[Settings → Streams → <your stream>]]. It makes " +
+            "snapshots taken by the chat bot match what viewers saw, without delaying the stream.",
         ),
       },
     ],
@@ -1033,7 +1077,7 @@ export const guides: Guide[] = [
           t("Tap the Record quick button to record to an MP4 file, live or not."),
           t("Find recordings in Settings → Recordings."),
           t(
-            "Settings → Streams → <your stream> → Recording sets resolution, codec, bitrate " +
+            "[[Settings → Streams → <your stream> → Recording]] sets resolution, codec, bitrate " +
               "and folder, records without widgets (Clean recordings) and can start and stop " +
               "recording with the stream.",
           ),
@@ -1051,7 +1095,7 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "Turn on Settings → Streams → <your stream> → Replay → Enabled. Post trigger " +
+            "Turn on [[Settings → Streams → <your stream> → Replay]] → Enabled. Post trigger " +
               "delay sets how many seconds are recorded after the button is pressed.",
           ),
           t(
@@ -1071,9 +1115,9 @@ export const guides: Guide[] = [
               "widget shows it on stream.",
           ),
           t(
-            "To upload snapshots to Discord, create a webhook in your Discord server's " +
-              "settings and paste its URL as Webhook URL in Settings → Streams → <your stream> " +
-              "→ Snapshot. Chat bot webhook URL is for snapshots taken with the chat bot.",
+            "To upload snapshots to Discord, create a webhook in your Discord server's settings " +
+              "and paste its URL as Webhook URL in [[Settings → Streams → <your stream> → " +
+              "Snapshot]]. Chat bot webhook URL is for snapshots taken with the chat bot.",
           ),
           t(
             "Snapshots are only uploaded while live, unless you turn off Only when live. " +
@@ -1096,7 +1140,7 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "Turn on Settings → Location → Enabled and allow Moblin to access your location " +
+            "Turn on [[Settings → Location]] → Enabled and allow Moblin to access your location " +
               "in iOS Settings.",
           ),
           t(
@@ -1112,12 +1156,12 @@ export const guides: Guide[] = [
         items: [
           t(
             "Reset when going live resets distances, average speed and slope. Split, in " +
-              "Settings → Location, resets the split distance and altitude.",
+              "[[Settings → Location]], resets the split distance and altitude.",
           ),
           t("Privacy regions: inside one, your location is not shared with any service."),
           t(
-            "RealtimeIRL: turn it on and enter your Push key in Settings → Streams → <your " +
-              "stream> → RealtimeIRL to send your location to https://rtirl.com.",
+            "RealtimeIRL: turn it on and enter your Push key in [[Settings → Streams → <your " +
+              "stream> → RealtimeIRL]] to send your location to https://rtirl.com.",
           ),
           t(
             "With the chat bot, viewers can zoom out the map widget temporarily with !moblin " +
@@ -1146,7 +1190,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Set the same Password in Settings → Remote control on both devices."),
+          t("Set the same Password in [[Settings → Remote control]] on both devices."),
           t(
             "On the assistant device, go to Assistant, tap Create and select the new streamer " +
               "as Current streamer. Open it and copy one of its URLs (port 2345).",
@@ -1176,15 +1220,15 @@ export const guides: Guide[] = [
       {
         type: "p",
         text: t(
-          "Settings → Remote control → Web → Enabled lets any browser on your network " +
-            "monitor and control the device (port 80 by default). There is no authentication " +
-            "or encryption, so be careful.",
+          "[[Settings → Remote control → Web]] → Enabled lets any browser on your network " +
+            "monitor and control the device (port 80 by default). There is no authentication or " +
+            "encryption, so be careful.",
         ),
       },
       {
         type: "tip",
         text: t(
-          "Settings → Scenes → Remote scene shows the widgets of a scene on the device the " +
+          "[[Settings → Scenes]] → Remote scene shows the widgets of a scene on the device the " +
             "assistant is connected to.",
         ),
       },
@@ -1229,16 +1273,16 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "In Settings → Ingests, open a server, add a stream (each stream receives one " +
-              "publisher) and turn the server on. Disable the server to change its settings. " +
-              "For a client, create a stream, enter the URL and turn the stream on.",
+            "In [[Settings → Ingests]], open a server, add a stream (each stream receives one " +
+              "publisher) and turn the server on. Disable the server to change its settings. For a " +
+              "client, create a stream, enter the URL and turn the stream on.",
           ),
           t(
             "For a server, enter one of the stream's publish URLs in the sending device, " +
               "usually the WiFi or Personal Hotspot URL.",
           ),
           t(
-            "In Settings → Scenes → <your scene> → Video source, pick the stream by name. It " +
+            "In [[Settings → Scenes → <your scene>]] → Video source, pick the stream by name. It " +
               "can also be shown with a Video source widget.",
           ),
         ],
@@ -1259,8 +1303,8 @@ export const guides: Guide[] = [
         items: [
           t("Create an RTMP server stream as above and turn the RTMP server on."),
           t(
-            "DJI: in Settings → DJI devices, tap Create and select the camera, which is " +
-              "controlled over Bluetooth. GoPro: Settings → GoPro pairs HERO9 Black or newer.",
+            "DJI: in [[Settings → DJI devices]], tap Create and select the camera, which is " +
+              "controlled over Bluetooth. GoPro: [[Settings → GoPro]] pairs HERO9 Black or newer.",
           ),
           t("Enter the WiFi network's SSID and password that the camera should use."),
           t(
@@ -1359,9 +1403,8 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "In Moblin, open Settings → Streams → Create, pick Mobcam and tap Next, then " +
-              "Create. Auto go live on that page goes live whenever the app enters the " +
-              "foreground.",
+            "In Moblin, open [[Settings → Streams]] → Create, pick Mobcam and tap Next, then " +
+              "Create. Auto go live on that page goes live whenever the app enters the foreground.",
           ),
           t(
             "Connect the phone to the computer with the USB cable. The first time, unlock the " +
@@ -1388,8 +1431,8 @@ export const guides: Guide[] = [
       {
         type: "tip",
         text: t(
-          "For the lowest latency, keep Settings → Camera → Video stabilization Off and set " +
-            "Settings → Debug → Builtin audio and video delay to 0.",
+          "For the lowest latency, keep [[Settings → Camera]] → Video stabilization Off and " +
+            "set [[Settings → Debug]] → Builtin audio and video delay to 0.",
         ),
       },
     ],
@@ -1419,7 +1462,7 @@ export const guides: Guide[] = [
       {
         type: "list",
         items: [
-          t("Settings → Apple Watch is only on iPhone."),
+          t("[[Settings → Apple Watch]] is only on iPhone."),
           t("Chat: font size, timestamps, badges and notifications on new messages."),
           t("Display: show or hide thermal state, audio level and bitrate."),
           t(
@@ -1448,7 +1491,7 @@ export const guides: Guide[] = [
       {
         type: "p",
         text: t(
-          "Open Settings → Deep link creator and fill in Streams, Quick buttons or Web " +
+          "Open [[Settings → Deep link creator]] and fill in Streams, Quick buttons or Web " +
             "browser. A QR code and a Copy to clipboard button appear once something differs " +
             "from the defaults.",
         ),
@@ -1458,8 +1501,8 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Settings → Import and export settings exports all settings and imports them from " +
-              "a file or the clipboard.",
+            "[[Settings → Import and export settings]] exports all settings and imports them " +
+              "from a file or the clipboard.",
           ),
           t(
             "Exported settings may contain stream keys, so do not share them. To move a setup " +
@@ -1491,8 +1534,8 @@ export const guides: Guide[] = [
               "live. End the stream first.",
           ),
           t(
-            "Bitrate is under Settings → Streams → <your stream> → Video. While live, use the " +
-              "Bitrate quick button.",
+            "Bitrate is under [[Settings → Streams → <your stream> → Video]]. While live, use " +
+              "the Bitrate quick button.",
           ),
         ],
       },
@@ -1539,9 +1582,9 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Each scene has its own camera. Pick it in Settings → Scenes → <your scene> → " +
-              "Video source → Name: a back or front lens such as Wide, Ultra wide or " +
-              "Telephoto, or an external camera.",
+            "Each scene has its own camera. Pick it in [[Settings → Scenes → <your scene>]] → " +
+              "Video source → Name: a back or front lens such as Wide, Ultra wide or Telephoto, or " +
+              "an external camera.",
           ),
           t(
             "Triple, Dual and Wide dual switch lens as you zoom. The (auto) ones keep several " +
@@ -1549,8 +1592,8 @@ export const guides: Guide[] = [
               "ones have one lens active at a time.",
           ),
           t(
-            "Mirror front camera, in Settings → Camera, is Stream and screen, Screen only " +
-              "or Off.",
+            "Mirror front camera, in [[Settings → Camera]], is Stream and screen, Screen only or " +
+              "Off.",
           ),
         ],
       },
@@ -1568,14 +1611,14 @@ export const guides: Guide[] = [
         items: [
           t("Pinch the video to zoom, or tap a zoom preset button."),
           t(
-            "Settings → Camera → Zoom has the presets of the back and the front camera. Tap " +
+            "[[Settings → Camera → Zoom]] has the presets of the back and the front camera. Tap " +
               "Create, then the preset to set its X. Speed sets how fast a preset zooms, and " +
               "Camera switching the zoom to set when switching to the back or front camera.",
           ),
           t(
-            "Settings → Display → Zoom and scene controls sets the Layout of the zoom and " +
-              "scene buttons in landscape, Big buttons, and whether the zoom Buttons and " +
-              "Slider show.",
+            "[[Settings → Display → Zoom and scene controls]] sets the Layout of the zoom and " +
+              "scene buttons in landscape, Big buttons, and whether the zoom Buttons and Slider " +
+              "show.",
           ),
         ],
       },
@@ -1584,16 +1627,16 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "To stream in portrait, turn on Settings → Streams → <your stream> → Portrait. " +
+            "To stream in portrait, turn on [[Settings → Streams → <your stream>]] → Portrait. " +
               "It cannot be changed while live or recording.",
           ),
           t(
-            "Portrait in Settings → Display, also the Portrait quick button, only turns the " +
+            "Portrait in [[Settings → Display]], also the Portrait quick button, only turns the " +
               "user interface, which is useful with an external camera and a portrait phone " +
               "holder. Video position moves the video up and down.",
           ),
           t(
-            "Auto rotate to portrait, in Settings → Display, rotates the user interface when " +
+            "Auto rotate to portrait, in [[Settings → Display]], rotates the user interface when " +
               "the phone is held in portrait.",
           ),
         ],
@@ -1603,9 +1646,9 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Video stabilization, in Settings → Camera, is Off, Standard, Cinematic or, on " +
-              "iOS 18 and later, Cinematic extended enhanced. Override video stabilization " +
-              "in a scene sets it for that scene only.",
+            "Video stabilization, in [[Settings → Camera]], is Off, Standard, Cinematic or, on " +
+              "iOS 18 and later, Cinematic extended enhanced. Override video stabilization in a " +
+              "scene sets it for that scene only.",
           ),
           t("Fixed horizon keeps the horizon level with the phone's own cameras."),
           t(
@@ -1623,9 +1666,9 @@ export const guides: Guide[] = [
               "button stops working.",
           ),
           t(
-            "Color space, in Settings → Camera, offers Apple Log on supported iPhones, with " +
-              "an Apple Log LUT. Add your own .cube and .png LUTs in Settings → Camera → " +
-              "LUTs and turn them on with the LUTs quick button.",
+            "Color space, in [[Settings → Camera]], offers Apple Log on supported iPhones, with " +
+              "an Apple Log LUT. Add your own .cube and .png LUTs in [[Settings → Camera → LUTs]] " +
+              "and turn them on with the LUTs quick button.",
           ),
         ],
       },
@@ -1642,9 +1685,8 @@ export const guides: Guide[] = [
         type: "steps",
         items: [
           t(
-            "Tap the Mic quick button, or go to Settings → Audio → Mic. The list has the " +
-              "built-in mics, external mics, and ingest streams, media players and screen " +
-              "capture.",
+            "Tap the Mic quick button, or go to [[Settings → Audio]] → Mic. The list has the " +
+              "built-in mics, external mics, and ingest streams, media players and screen capture.",
           ),
           t("Tap a connected mic to use it."),
           t("Drag the mics into order, with the highest priority mic at the top of the list."),
@@ -1659,15 +1701,15 @@ export const guides: Guide[] = [
               "disconnects.",
           ),
           t(
-            "To use another mic in one scene, turn on Override under Mic in Settings → Scenes " +
-              "→ <your scene> and pick the mic. It is used, if connected, when you switch to " +
+            "To use another mic in one scene, turn on Override under Mic in [[Settings → Scenes " +
+              "→ <your scene>]] and pick the mic. It is used, if connected, when you switch to " +
               "that scene.",
           ),
           t(
-            "Bluetooth output only, in Settings → Audio, is on by default and makes most " +
+            "Bluetooth output only, in [[Settings → Audio]], is on by default and makes most " +
               "Bluetooth speakers work better. Turn it off to use a Bluetooth mic.",
           ),
-          t("Talkback, in Settings → Talkback, plays audio from an ingest in your speakers."),
+          t("Talkback, in [[Settings → Talkback]], plays audio from an ingest in your speakers."),
         ],
       },
       { type: "h", text: t("Mute and audio level") },
@@ -1680,7 +1722,7 @@ export const guides: Guide[] = [
               "It shows Muted when muted.",
           ),
           t(
-            "Settings → Display → Status has Audio level to show or hide it and Big audio " +
+            "[[Settings → Display → Status]] has Audio level to show or hide it and Big audio " +
               "level meter for a larger bar.",
           ),
         ],
@@ -1690,13 +1732,13 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Settings → Streams → <your stream> → Audio: Codec, AAC by default or Opus, and " +
-              "Bitrate, 32 to 320 Kbps and 128 Kbps by default. 128 Kbps or higher is " +
-              "recommended. WHIP generally only supports Opus.",
+            "[[Settings → Streams → <your stream> → Audio]]: Codec, AAC by default or Opus, and " +
+              "Bitrate, 32 to 320 Kbps and 128 Kbps by default. 128 Kbps or higher is recommended. " +
+              "WHIP generally only supports Opus.",
           ),
           t(
-            "Output gain, in Settings → Audio, makes all audio up to 24 dB louder. Gains adds " +
-              "-24 to 24 dB per mic on top of it.",
+            "Output gain, in [[Settings → Audio]], makes all audio up to 24 dB louder. Gains " +
+              "adds -24 to 24 dB per mic on top of it.",
           ),
           t("Input gain is typically only supported by external mics."),
           t(
@@ -1713,7 +1755,7 @@ export const guides: Guide[] = [
       {
         type: "p",
         text: t(
-          "Go to Settings → Audio → Delays and move the mic's slider, from -0.5 to 0.5 " +
+          "Go to [[Settings → Audio]] → Delays and move the mic's slider, from -0.5 to 0.5 " +
             "seconds. A positive delay makes the audio later, a negative delay earlier.",
         ),
       },
@@ -1740,7 +1782,7 @@ export const guides: Guide[] = [
       {
         type: "steps",
         items: [
-          t("Go to Settings → Macros, tap Create and open the new macro to name it."),
+          t("Go to [[Settings → Macros]], tap Create and open the new macro to name it."),
           t(
             "Under Actions, tap Create for each action and pick its Function. Actions run " +
               "from top to bottom.",
@@ -1797,33 +1839,31 @@ export const guides: Guide[] = [
         type: "list",
         items: [
           t(
-            "Keyboard: in Settings → Keyboard, tap Create, type the key and pick its " +
-              "Function. On Mac, turn on Global hotkey for a key to use it in any app " +
-              "together with the global hotkey modifier keys, Control, Option and Command " +
-              "by default.",
+            "Keyboard: in [[Settings → Keyboard]], tap Create, type the key and pick its " +
+              "Function. On Mac, turn on Global hotkey for a key to use it in any app together " +
+              "with the global hotkey modifier keys, Control, Option and Command by default.",
           ),
           t(
-            "Game controllers: Settings → Game controllers → Controller 1 is the first " +
-              "connected controller. Its buttons have defaults, such as zoom on Up and Down, " +
-              "Torch on A and Mute on B. A thumb stick can do Gimbal pan and tilt.",
+            "Game controllers: [[Settings → Game controllers → Controller]] 1 is the first " +
+              "connected controller. Its buttons have defaults, such as zoom on Up and Down, Torch " +
+              "on A and Mute on B. A thumb stick can do Gimbal pan and tilt.",
           ),
           t(
-            "Gimbal: gimbals that support DockKit. Settings → Gimbal has the zoom Speed, " +
-              "Tracking, the functions of the Shutter button (Record by default) and Flip " +
-              "button (Switch scene by default), and Presets. Save current position adds a " +
-              "preset.",
+            "Gimbal: gimbals that support DockKit. [[Settings → Gimbal]] has the zoom Speed, " +
+              "Tracking, the functions of the Shutter button (Record by default) and Flip button " +
+              "(Switch scene by default), and Presets. Save current position adds a preset.",
           ),
           t(
-            "Selfie stick: turn on Settings → Selfie stick → Enabled to run a function, " +
-              "Switch scene by default, with the stick's button or the volume buttons. The " +
-              "volume can then only be changed in Control Center, and it does not work with " +
-              "Camera controls enabled.",
+            "Selfie stick: turn on [[Settings → Selfie stick]] → Enabled to run a function, " +
+              "Switch scene by default, with the stick's button or the volume buttons. The volume " +
+              "can then only be changed in Control Center, and it does not work with Camera " +
+              "controls enabled.",
           ),
           t(
-            "Stream decks (iPad only): install Stream Deck Connect from the App Store and " +
-              "enable the Stream Deck Device Driver in its settings. In Settings → Stream " +
-              "decks, create a layout, pick its Model (Mini, Classic or XL), tap each key to " +
-              "set its Function, Text and Color, and select the layout as Current.",
+            "Stream decks (iPad only): install Stream Deck Connect from the App Store and enable " +
+              "the Stream Deck Device Driver in its settings. In [[Settings → Stream decks]], " +
+              "create a layout, pick its Model (Mini, Classic or XL), tap each key to set its " +
+              "Function, Text and Color, and select the layout as Current.",
           ),
         ],
       },

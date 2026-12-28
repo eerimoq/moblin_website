@@ -1,6 +1,6 @@
 import { t } from "../../i18n";
 import { guides } from "./guides";
-import { settings } from "./settings";
+import { plainSettingsPaths, settings } from "./settings";
 
 export type Route =
   | { kind: "home" }
@@ -76,7 +76,7 @@ function buildIndex(): SearchEntry[] {
           "guide",
           heading ? t("{guide}: {heading}", { guide: guide.title, heading }) : guide.title,
           [t("Guides"), guide.title],
-          text,
+          plainSettingsPaths(text),
           { kind: "guide", id: guide.id, anchor: `block-${index}` },
           0,
         ),

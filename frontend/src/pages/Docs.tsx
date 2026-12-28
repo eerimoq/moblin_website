@@ -39,6 +39,7 @@ import {
   rootPage,
   settings,
   settingsPages,
+  plainSettingsPaths,
   splitSettingsPaths,
   type SettingItem,
   type SettingsPage,
@@ -711,7 +712,7 @@ function Block(props: { block: GuideBlock; id: string }) {
                   <Show when={block().links} fallback={<Linked text={item} />} keyed>
                     {(links) =>
                       fill(
-                        item,
+                        plainSettingsPaths(item),
                         Object.fromEntries(
                           Object.entries(links).map(([name, link]) => [
                             name,

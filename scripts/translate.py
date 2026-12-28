@@ -60,7 +60,9 @@ Keep technical terms and product names (Moblin, Moblin Cloud, Mobcam, Moblink, T
 Apple Music, bitrate, SRT, RTMP, OBS, ...) untranslated when that is what native speakers use. \
 Placeholders in curly braces such as {name} and {link} must appear in every translation exactly \
 as in the English string, untranslated and with the same count; move them if grammar requires \
-it. Preserve newlines and leading/trailing whitespace. Each string comes with the source files \
+it. Double square brackets such as [[Settings → Chat]] mark a path in the app's settings: \
+translate the path and keep the brackets around the same path, with the same count. \
+Preserve newlines and leading/trailing whitespace. Each string comes with the source files \
 it is used in; use them to pick the right meaning but never translate them."""
 
 

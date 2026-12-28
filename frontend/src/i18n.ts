@@ -73,6 +73,12 @@ export function t(english: string, values: Record<string, string | number> = {})
   );
 }
 
+const sources = new Map(Object.entries(strings).map(([english, text]) => [text, english]));
+
+export function source(text: string): string {
+  return sources.get(text) ?? text;
+}
+
 export function fill(text: string, values: Record<string, JSX.Element>): JSX.Element {
   return text.split(/(\{\w+\})/).map((part) => {
     const name = /^\{(\w+)\}$/.exec(part)?.[1];

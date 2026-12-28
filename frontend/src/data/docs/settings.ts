@@ -1,3 +1,4 @@
+import { source } from "../../i18n";
 import data from "./settings.json";
 
 export type SettingItem = {
@@ -75,45 +76,43 @@ for (const page of settings.pages) {
   }
 }
 
+function pageOfPath(path: string): SettingsPage | undefined {
+  let page = rootPage;
+  let rest = path.slice(rootPage.title.length);
+  while (rest) {
+    const segment = rest.slice(3);
+    const own = /^<your ([^>]+)>/.exec(segment);
+    const children = pagesByParent.get(page.id) ?? [];
+    const child = own
+      ? children.find((child) => ` ${own[1]}`.endsWith(` ${child.title.toLowerCase()}`))
+      : children
+          .filter((child) => segment.startsWith(child.title))
+          .sort((a, b) => b.title.length - a.title.length)[0];
+    if (!child) {
+      return undefined;
+    }
+    page = child;
+    rest = segment.slice(own ? own[0].length : child.title.length);
+  }
+  return page;
+}
+
+const marked = /\[\[(.*?)\]\]/g;
+
+export function plainSettingsPaths(text: string): string {
+  return text.replace(marked, "$1");
+}
+
 export function splitSettingsPaths(
   text: string,
 ): (string | { text: string; page: SettingsPage })[] {
-  const parts: (string | { text: string; page: SettingsPage })[] = [];
-  const root = `${rootPage.title} → `;
-  let rest = text;
-  for (let start = rest.indexOf(root); start !== -1; start = rest.indexOf(root)) {
-    let page = rootPage;
-    let end = start + rootPage.title.length;
-    for (;;) {
-      const tail = rest.slice(end);
-      if (!tail.startsWith(" → ")) {
-        break;
-      }
-      const segment = tail.slice(3);
-      const own = /^<your ([^>]+)>/.exec(segment);
-      const children = pagesByParent.get(page.id) ?? [];
-      const child = own
-        ? children.find((child) => ` ${own[1]}`.endsWith(` ${child.title.toLowerCase()}`))
-        : children
-            .filter(
-              (child) =>
-                segment.startsWith(child.title) &&
-                !/[\p{L}\p{N}]/u.test(segment[child.title.length] ?? ""),
-            )
-            .sort((a, b) => b.title.length - a.title.length)[0];
-      if (!child) {
-        break;
-      }
-      page = child;
-      end += 3 + (own ? own[0].length : child.title.length);
-    }
-    if (page === rootPage) {
-      parts.push(rest.slice(0, end));
-    } else {
-      parts.push(rest.slice(0, start), { text: rest.slice(start, end), page });
-    }
-    rest = rest.slice(end);
+  const pages = [...source(text).matchAll(marked)].map((match) => pageOfPath(match[1]));
+  const pieces = text.split(marked);
+  if (pieces.length !== pages.length * 2 + 1) {
+    return [plainSettingsPaths(text)];
   }
-  parts.push(rest);
-  return parts;
+  return pieces.map((piece, index) => {
+    const page = pages[(index - 1) / 2];
+    return index % 2 === 1 && page ? { text: piece, page } : piece;
+  });
 }
