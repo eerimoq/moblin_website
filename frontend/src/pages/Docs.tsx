@@ -16,7 +16,13 @@ import Nav from "../components/Nav";
 import TradingCard from "../components/TradingCard";
 import VideoCard from "../components/VideoCard";
 import { cards } from "../data/cards";
-import { guides, type Guide, type GuideBlock } from "../data/docs/guides";
+import {
+  guideGroups,
+  guides,
+  orderedGuides,
+  type Guide,
+  type GuideBlock,
+} from "../data/docs/guides";
 import {
   hashToRoute,
   highlightParts,
@@ -31,7 +37,6 @@ import {
   ancestors,
   childPages,
   rootPage,
-  settingCount,
   settings,
   settingsPages,
   type SettingItem,
@@ -141,7 +146,7 @@ function SearchBox(props: {
       <span class="sr-only">{t("Search the documentation")}</span>
       <svg
         viewBox="0 0 24 24"
-        class="pointer-events-none absolute left-4 size-5 text-muted"
+        class="pointer-events-none absolute left-3 size-5 text-muted"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
@@ -157,22 +162,22 @@ function SearchBox(props: {
         enterkeyhint="search"
         value={props.query}
         onInput={(event) => props.onInput(event.currentTarget.value)}
-        placeholder={t("Search settings and guides")}
+        placeholder={t("Search the docs")}
         autocomplete="off"
         spellcheck="false"
-        class="h-14 w-full rounded-2xl border border-line bg-card pr-14 pl-12 text-[17px] text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
+        class="h-11 w-full rounded-xl border border-line bg-card pr-11 pl-10 text-ink placeholder:text-muted focus:border-leaf focus:outline-none"
       />
       <Show
         when={props.query}
         fallback={
-          <kbd class="pointer-events-none absolute right-4 hidden rounded-md border border-line px-2 py-0.5 font-mono text-sm text-muted sm:block">
+          <kbd class="pointer-events-none absolute right-3 hidden rounded-md border border-line px-2 py-0.5 font-mono text-sm text-muted sm:block">
             /
           </kbd>
         }
       >
         <button
           type="button"
-          class="absolute right-2 flex size-10 items-center justify-center rounded-xl text-muted hover:bg-ghost hover:text-ink"
+          class="absolute right-1 flex size-9 items-center justify-center rounded-xl text-muted hover:bg-ghost hover:text-ink"
           aria-label={t("Clear search")}
           onClick={() => props.onInput("")}
         >
@@ -247,6 +252,59 @@ function TreeNode(props: { page: SettingsPage; current?: SettingsPage }) {
   );
 }
 
+function GuideGroup(props: { title: string; guides: Guide[]; current?: string }) {
+  const containsCurrent = () => props.guides.some((guide) => guide.id === props.current);
+  const [open, setOpen] = createSignal((opened = false) => containsCurrent() || opened);
+  return (
+    <div>
+      <button
+        type="button"
+        class="flex w-full items-center rounded-lg py-1 text-left text-[15px] font-semibold text-ink hover:bg-ghost"
+        aria-expanded={open() ? "true" : "false"}
+        onClick={() => setOpen(!open())}
+      >
+        <span class="flex size-7 shrink-0 items-center justify-center text-muted">
+          <svg
+            viewBox="0 0 24 24"
+            class={["size-4 transition-transform", { "rotate-90": open() }]}
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </span>
+        {props.title}
+      </button>
+      <Show when={open()}>
+        <ul class="ml-3.5 border-l border-line pl-1">
+          <For each={props.guides}>
+            {(guide) => (
+              <li>
+                <a
+                  href={routeToHash({ kind: "guide", id: guide.id })}
+                  class={[
+                    "block rounded-lg px-2 py-1 text-[15px]",
+                    props.current === guide.id
+                      ? "bg-ghost font-bold text-leaf"
+                      : "text-ink-2 hover:bg-ghost hover:text-ink",
+                  ]}
+                  aria-current={props.current === guide.id ? "page" : undefined}
+                >
+                  {guide.title}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+      </Show>
+    </div>
+  );
+}
+
 function Sidebar(props: { route: Route }) {
   const currentPage = () =>
     props.route.kind === "settings" ? settingsPages.get(props.route.id) : undefined;
@@ -268,27 +326,11 @@ function Sidebar(props: { route: Route }) {
         <h2 class="px-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
           {t("Guides")}
         </h2>
-        <ul class="flex flex-col">
-          <For each={guides}>
-            {(guide) => (
-              <li>
-                <a
-                  href={routeToHash({ kind: "guide", id: guide.id })}
-                  class={[
-                    "block truncate rounded-lg px-2 py-1 text-[15px]",
-                    currentGuide() === guide.id
-                      ? "bg-ghost font-bold text-leaf"
-                      : "text-ink-2 hover:bg-ghost hover:text-ink",
-                  ]}
-                  aria-current={currentGuide() === guide.id ? "page" : undefined}
-                  title={guide.title}
-                >
-                  {guide.title}
-                </a>
-              </li>
-            )}
-          </For>
-        </ul>
+        <For each={guideGroups}>
+          {(group) => (
+            <GuideGroup title={group.title} guides={group.guides} current={currentGuide()} />
+          )}
+        </For>
       </div>
       <div class="flex flex-col gap-1">
         <h2 class="px-2 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
@@ -324,87 +366,125 @@ function Breadcrumbs(props: { page: SettingsPage }) {
   );
 }
 
-const typeLabels: Record<SettingItem["type"], string> = {
-  toggle: t("Toggle"),
-  picker: t("Choice"),
-  setting: t("Value"),
-  variable: t("Variable"),
-  page: t("Page"),
-  note: t("Note"),
-};
+function OnThisPage(props: {
+  route: Extract<Route, { id: string }>;
+  items: { anchor: string; text: string }[];
+}) {
+  return (
+    <Show when={props.items.length > 2}>
+      <nav aria-label={t("On this page")} class="flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
+        <For each={props.items}>
+          {(item) => (
+            <a href={routeToHash({ ...props.route, anchor: item.anchor })} class={linkClass}>
+              {item.text}
+            </a>
+          )}
+        </For>
+      </nav>
+    </Show>
+  );
+}
 
-function ItemRow(props: { item: SettingItem; id: string }) {
+const chevron = () => (
+  <svg
+    viewBox="0 0 24 24"
+    class="size-4 shrink-0 text-muted group-hover:text-leaf"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m9 6 6 6-6 6" />
+  </svg>
+);
+
+function PageRow(props: { item: SettingItem; id: string; default?: string }) {
+  return (
+    <li id={props.id} class="docs-target">
+      <a
+        href={routeToHash({ kind: "settings", id: props.item.page! })}
+        class="group flex items-center justify-between gap-4 px-5 py-2.5 hover:bg-ghost"
+      >
+        <span class="flex flex-col">
+          <span class="font-semibold text-ink group-hover:text-leaf">{props.item.label}</span>
+          <Show when={props.item.description}>
+            <span class="flex flex-col gap-1 text-[15px] text-ink-2">
+              <Paragraphs text={props.item.description!} />
+            </span>
+          </Show>
+        </span>
+        <span class="flex shrink-0 items-center gap-3">
+          <Show when={props.default}>
+            <span class="text-sm text-muted">
+              {t("Default {value}", { value: props.default! })}
+            </span>
+          </Show>
+          {chevron()}
+        </span>
+      </a>
+    </li>
+  );
+}
+
+function ItemRow(props: { item: SettingItem; id: string; items: SettingItem[] }) {
+  const twin = (type: SettingItem["type"]) =>
+    props.items.find((item) => item.type === type && item.label === props.item.label);
+  const facts = () =>
+    [
+      props.item.type === "button" && t("Button"),
+      (props.item.default ?? twin("toggle")?.default) &&
+        t("Default {value}", { value: (props.item.default ?? twin("toggle")?.default)! }),
+      props.item.range && t("Range {value}", { value: props.item.range }),
+    ].filter(Boolean);
   return (
     <Switch>
       <Match when={props.item.type === "note"}>
-        <li id={props.id} class="docs-target flex gap-3 px-5 py-3 text-ink-2 sm:px-6">
-          <Paragraphs text={props.item.label} class="text-[15px]" />
+        <li id={props.id} class="docs-target px-5 py-3 text-[15px] text-ink-2">
+          <Paragraphs text={props.item.label} />
         </li>
       </Match>
       <Match when={props.item.page && settingsPages.has(props.item.page)}>
-        <li id={props.id} class="docs-target">
-          <a
-            href={routeToHash({ kind: "settings", id: props.item.page! })}
-            class="group flex items-start justify-between gap-4 px-5 py-3.5 hover:bg-ghost sm:px-6"
-          >
-            <span class="flex flex-col gap-1">
-              <span class="font-bold text-ink group-hover:text-leaf">{props.item.label}</span>
-              <Show when={props.item.description}>
-                <span class="text-[15px] text-ink-2">{props.item.description}</span>
-              </Show>
-            </span>
-            <svg
-              viewBox="0 0 24 24"
-              class="mt-1 size-5 shrink-0 text-muted group-hover:text-leaf"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 6 6 6-6 6" />
-            </svg>
-          </a>
+        <PageRow item={props.item} id={props.id} default={twin("toggle")?.default} />
+      </Match>
+      <Match when={props.item.type === "toggle" && (twin("page") || twin("setting"))}>{null}</Match>
+      <Match when={props.item.type === "variable"}>
+        <li
+          id={props.id}
+          class="docs-target flex flex-col gap-x-4 px-5 py-2 text-[15px] sm:flex-row sm:items-baseline"
+        >
+          <code class="shrink-0 font-mono text-ink sm:w-2/5">{props.item.label}</code>
+          <span class="text-ink-2">{props.item.description}</span>
         </li>
       </Match>
       <Match when={true}>
-        <li id={props.id} class="docs-target flex flex-col gap-2 px-5 py-3.5 sm:px-6">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <span class="font-bold text-ink">{props.item.label}</span>
-            <span class="flex items-center gap-2 text-sm">
-              <Show when={props.item.range}>
-                <span class="text-muted">
-                  {tRich("Range {value}", {
-                    value: <span class="font-bold text-ink-2">{props.item.range}</span>,
-                  })}
-                </span>
-              </Show>
-              <Show when={props.item.default}>
-                <span class="text-muted">
-                  {tRich("Default {value}", {
-                    value: <span class="font-bold text-ink-2">{props.item.default}</span>,
-                  })}
-                </span>
-              </Show>
-              <span class="rounded-full border border-line px-2 py-0.5 text-[13px] font-semibold text-muted">
-                {typeLabels[props.item.type]}
-              </span>
-            </span>
+        <li id={props.id} class="docs-target flex flex-col gap-1 px-5 py-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <span class="font-semibold text-ink">{props.item.label}</span>
+            <Show when={facts().length > 0}>
+              <span class="text-sm text-muted">{facts().join(" · ")}</span>
+            </Show>
           </div>
           <Show when={props.item.description}>
             <div class="flex flex-col gap-2 text-[15px] text-ink-2">
               <Paragraphs text={props.item.description!} />
             </div>
           </Show>
-          <Show when={props.item.options}>
-            <ul class="flex flex-wrap gap-1.5" aria-label={t("Options")}>
-              <For each={props.item.options}>
-                {(option) => (
-                  <li class="rounded-lg bg-well px-2 py-0.5 text-sm text-ink-2">{option}</li>
-                )}
-              </For>
-            </ul>
+          <Show when={props.item.options} keyed>
+            {(options) => (
+              <Show
+                when={options.length > 8}
+                fallback={<p class="text-sm text-muted">{options.join(" · ")}</p>}
+              >
+                <details class="text-sm text-muted">
+                  <summary class="w-fit cursor-pointer hover:text-ink">
+                    {t("{count} options", { count: options.length })}
+                  </summary>
+                  <p class="pt-1">{options.join(" · ")}</p>
+                </details>
+              </Show>
+            )}
           </Show>
         </li>
       </Match>
@@ -414,52 +494,99 @@ function ItemRow(props: { item: SettingItem; id: string }) {
 
 function SettingsPageView(props: { page: SettingsPage }) {
   const sourceUrl = `${links.github}/tree/${settings.commit}/Moblin/View/Settings`;
+  const pageCards = () => cards.filter((card) => card.settings?.includes(props.page.id));
+  const groups = () => {
+    const groups: {
+      index: number;
+      header: string | null;
+      footer: string | null;
+      lone: boolean;
+      rows: { item: SettingItem; items: SettingItem[]; id: string }[];
+    }[] = [];
+    props.page.sections.forEach((section, index) => {
+      const rows = section.items.map((item, itemIndex) => ({
+        item,
+        items: section.items,
+        id: `item-${index}-${itemIndex}`,
+      }));
+      const lone = !section.header && rows.length === 1 && rows[0].item.type !== "note";
+      if (lone && section.footer) {
+        const item = rows[0].item;
+        rows[0].item = {
+          ...item,
+          description: [item.description, section.footer].filter(Boolean).join("\n\n"),
+        };
+      }
+      const last = groups.at(-1);
+      if (lone && last?.lone) {
+        last.rows.push(...rows);
+      } else {
+        groups.push({
+          index,
+          header: section.header,
+          footer: lone ? null : section.footer,
+          lone,
+          rows,
+        });
+      }
+    });
+    return groups;
+  };
   return (
-    <article class="flow-root space-y-6">
+    <article class="flow-root space-y-5">
       <header class="flex flex-col gap-3">
         <Breadcrumbs page={props.page} />
-        <h1 class="text-[34px] leading-tight font-bold sm:text-[44px]">{props.page.title}</h1>
+        <h1 class="text-[30px] leading-tight font-bold sm:text-[36px]">{props.page.title}</h1>
+        <OnThisPage
+          route={{ kind: "settings", id: props.page.id }}
+          items={props.page.sections.flatMap((section, index) =>
+            section.header ? [{ anchor: `section-${index}`, text: section.header }] : [],
+          )}
+        />
       </header>
       <For each={videos.filter((video) => video.settings?.includes(props.page.id))}>
         {(video) => <VideoLink video={video} />}
       </For>
-      <For each={cards.filter((card) => card.settings?.includes(props.page.id))}>
-        {(card) => <CardFigure card={card.id} class={floatedCard} />}
+      <For each={pageCards()}>
+        {(card) => (
+          <CardFigure card={card.id} class="hidden sm:float-right sm:mb-4 sm:ml-6 sm:block" />
+        )}
       </For>
       <Show
         when={props.page.sections.length > 0}
         fallback={<p class="text-ink-2">{t("This page has no settings of its own.")}</p>}
       >
-        <For each={props.page.sections}>
-          {(section, sectionIndex) => (
-            <section class="flex flex-col gap-2">
-              <Show when={section.header}>
+        <For each={groups()}>
+          {(group) => (
+            <section id={`section-${group.index}`} class="docs-target flex flex-col gap-2">
+              <Show when={group.header}>
                 <h2 class="px-1 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
-                  {section.header}
+                  {group.header}
                 </h2>
               </Show>
-              <Show when={section.items.length > 0}>
-                <ul class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
-                  <For each={section.items}>
-                    {(item, itemIndex) => (
-                      <ItemRow item={item} id={`item-${sectionIndex()}-${itemIndex()}`} />
-                    )}
+              <Show when={group.rows.length > 0}>
+                <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+                  <For each={group.rows}>
+                    {(row) => <ItemRow item={row.item} items={row.items} id={row.id} />}
                   </For>
                 </ul>
               </Show>
-              <Show when={section.footer}>
+              <Show when={group.footer}>
                 <div class="flex flex-col gap-2 px-1 text-[15px] text-muted">
-                  <Paragraphs text={section.footer!} />
+                  <Paragraphs text={group.footer!} />
                 </div>
               </Show>
             </section>
           )}
         </For>
       </Show>
+      <For each={pageCards()}>
+        {(card) => <CardFigure card={card.id} class="mx-auto sm:hidden" />}
+      </For>
       <p class="clear-both text-sm text-muted">
         {tRich(
-          "Generated by AI from the {source} of {date}. Some settings only show up for certain " +
-            "devices, streams or when Show all settings is on.",
+          "Generated by AI from the {source} of {date}, so it may be wrong. Some settings only " +
+            "show up for certain devices or streams.",
           {
             source: (
               <a href={sourceUrl} target="_blank" rel="noopener" class={linkClass}>
@@ -481,7 +608,7 @@ function Block(props: { block: GuideBlock; id: string }) {
     <Switch>
       <Match when={block("h")}>
         {(block) => (
-          <h2 id={props.id} class="docs-target pt-4 text-[26px] font-semibold">
+          <h2 id={props.id} class="docs-target pt-3 text-[22px] font-bold">
             {block().text}
           </h2>
         )}
@@ -577,16 +704,21 @@ function GuideView(props: { guide: Guide }) {
       const page = settingsPages.get(id);
       return page ? [page] : [];
     });
-  const position = () => guides.indexOf(props.guide);
-  const next = () => guides[position() + 1];
+  const next = () => orderedGuides[orderedGuides.indexOf(props.guide) + 1];
   return (
     <article class="flow-root max-w-[720px] space-y-5">
       <header class="flex flex-col gap-3">
         <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
           {t("Guide")}
         </span>
-        <h1 class="text-[34px] leading-tight font-bold sm:text-[44px]">{props.guide.title}</h1>
-        <p class="text-lg text-ink-2 sm:text-[19px]">{props.guide.summary}</p>
+        <h1 class="text-[30px] leading-tight font-bold sm:text-[36px]">{props.guide.title}</h1>
+        <p class="text-lg text-ink-2">{props.guide.summary}</p>
+        <OnThisPage
+          route={{ kind: "guide", id: props.guide.id }}
+          items={props.guide.blocks.flatMap((block, index) =>
+            block.type === "h" ? [{ anchor: `block-${index}`, text: block.text }] : [],
+          )}
+        />
       </header>
       <Show when={props.guide.card} keyed>
         {(card) => <CardFigure card={card} class={floatedCard} />}
@@ -595,20 +727,20 @@ function GuideView(props: { guide: Guide }) {
         {(block, index) => <Block block={block} id={`block-${index()}`} />}
       </For>
       <Show when={related().length > 0}>
-        <section class="clear-both flex flex-col gap-3 pt-4">
+        <section class="clear-both flex flex-col gap-2 pt-3">
           <h2 class="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
             {t("Related settings")}
           </h2>
-          <ul class="flex flex-wrap gap-2">
+          <ul class="flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
             <For each={related()}>
               {(page) => (
                 <li>
                   <a
                     href={routeToHash({ kind: "settings", id: page.id })}
-                    class="flex flex-col rounded-xl border border-line bg-card px-4 py-2 hover:border-leaf"
+                    class={linkClass}
+                    title={page.path.join(" › ")}
                   >
-                    <span class="font-bold">{page.title}</span>
-                    <span class="text-sm text-muted">{page.path.slice(0, -1).join(" › ")}</span>
+                    {page.path.slice(-2).join(" › ")}
                   </a>
                 </li>
               )}
@@ -616,11 +748,20 @@ function GuideView(props: { guide: Guide }) {
           </ul>
         </section>
       </Show>
+      <p class="clear-both text-sm text-muted">
+        {tRich("Written by AI from the Moblin source code, so it may be wrong. {discord}.", {
+          discord: (
+            <a href={links.discord} target="_blank" rel="noopener" class={linkClass}>
+              {t("Ask on Discord")}
+            </a>
+          ),
+        })}
+      </p>
       <Show when={next()}>
         {(guide) => (
           <a
             href={routeToHash({ kind: "guide", id: guide().id })}
-            class="clear-both ml-auto flex w-fit flex-col gap-1 rounded-2xl border border-line bg-card px-5 py-4 text-right hover:border-leaf"
+            class="ml-auto flex w-fit flex-col rounded-xl border border-line bg-card px-4 py-2.5 text-right hover:border-leaf"
           >
             <span class="text-sm text-muted">{t("Next guide")}</span>
             <span class="font-bold text-leaf">{guide().title} →</span>
@@ -632,84 +773,123 @@ function GuideView(props: { guide: Guide }) {
 }
 
 function Overview() {
-  const categories = childPages(rootPage);
   return (
-    <div class="flex flex-col gap-12">
+    <div class="flex flex-col gap-10">
       <section class="flex flex-col gap-5">
-        <h2 class="text-[28px] font-semibold">{t("Guides")}</h2>
-        <ul class="grid gap-4 sm:grid-cols-2">
-          <For each={guides}>
-            {(guide) => (
-              <li>
-                <a
-                  href={routeToHash({ kind: "guide", id: guide.id })}
-                  class="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-card p-5 hover:border-leaf"
-                >
-                  <span class="font-display text-[19px] font-semibold">{guide.title}</span>
-                  <span class="text-[15px] text-ink-2">{guide.summary}</span>
-                </a>
-              </li>
-            )}
-          </For>
-        </ul>
-      </section>
-      <section class="flex flex-col gap-5">
-        <div class="flex flex-col gap-2">
-          <h2 class="text-[28px] font-semibold">{t("All settings")}</h2>
-          <p class="text-ink-2">
-            {t(
-              "Every page under Settings in the app, with what each option does. Some pages only " +
-                "show up when Show all settings at the bottom of Settings is on.",
-            )}
-          </p>
-        </div>
-        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <For each={categories}>
-            {(page) => (
-              <li>
-                <a
-                  href={routeToHash({ kind: "settings", id: page.id })}
-                  class="flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-card px-5 py-4 hover:border-leaf"
-                >
-                  <span class="font-bold">{page.title}</span>
-                  <span class="text-sm text-muted">{settingCount(page)}</span>
-                </a>
-              </li>
-            )}
-          </For>
-        </ul>
-        <Show when={rootPage.sections.some((section) => section.items.some((i) => !i.page))}>
-          <ul class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
-            <For each={rootPage.sections}>
-              {(section, sectionIndex) => (
-                <For each={section.items}>
-                  {(item, itemIndex) => (
-                    <Show when={!item.page}>
-                      <ItemRow item={item} id={`item-${sectionIndex()}-${itemIndex()}`} />
-                    </Show>
+        <h2 class="text-[26px] font-bold">{t("Guides")}</h2>
+        <For each={guideGroups}>
+          {(group) => (
+            <div class="flex flex-col gap-2">
+              <h3 class="px-1 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
+                {group.title}
+              </h3>
+              <ul class="grid overflow-hidden rounded-xl border border-line bg-card sm:grid-cols-2">
+                <For each={group.guides}>
+                  {(guide) => (
+                    <li class="-mb-px -ml-px border-b border-l border-line">
+                      <a
+                        href={routeToHash({ kind: "guide", id: guide.id })}
+                        class="group flex h-full flex-col px-5 py-3 hover:bg-ghost"
+                      >
+                        <span class="font-semibold group-hover:text-leaf">{guide.title}</span>
+                        <span class="text-[15px] text-ink-2">{guide.summary}</span>
+                      </a>
+                    </li>
                   )}
                 </For>
-              )}
-            </For>
-          </ul>
-        </Show>
+              </ul>
+            </div>
+          )}
+        </For>
+      </section>
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+          <h2 class="text-[26px] font-bold">{t("All settings")}</h2>
+          <p class="text-ink-2">
+            {t("Every page under Settings in the app, with what each option does.")}
+          </p>
+        </div>
+        <ul class="grid overflow-hidden rounded-xl border border-line bg-card sm:grid-cols-2 lg:grid-cols-3">
+          <For each={childPages(rootPage)}>
+            {(page) => (
+              <li class="-mb-px -ml-px border-b border-l border-line">
+                <a
+                  href={routeToHash({ kind: "settings", id: page.id })}
+                  class="group flex items-center justify-between gap-3 px-5 py-2.5 hover:bg-ghost"
+                >
+                  <span class="font-semibold group-hover:text-leaf">{page.title}</span>
+                  {chevron()}
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
       </section>
     </div>
   );
 }
 
-const kindLabels: Record<SearchResult["entry"]["kind"], string> = {
-  guide: t("Guide"),
-  page: t("Page"),
-  setting: t("Setting"),
-};
+function ResultList(props: { title: string; results: SearchResult[]; words: string[] }) {
+  const [all, setAll] = createSignal(false);
+  const shown = () => (all() ? props.results : props.results.slice(0, 12));
+  return (
+    <Show when={props.results.length > 0}>
+      <div class="flex flex-col gap-2">
+        <h2 class="px-1 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-muted">
+          {props.title}
+        </h2>
+        <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+          <For each={shown()}>
+            {(result) => (
+              <li>
+                <a
+                  href={routeToHash(result.entry.route)}
+                  onClick={() => history.replaceState({ scroll: window.scrollY }, "")}
+                  class="group flex flex-col px-5 py-2.5 hover:bg-ghost"
+                >
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <span class="font-semibold text-ink group-hover:text-leaf">
+                      <Highlighted text={result.entry.title} words={props.words} />
+                    </span>
+                    <span class="text-sm text-muted">
+                      {result.entry.path.slice(-3).join(" › ")}
+                    </span>
+                  </span>
+                  <Show when={result.entry.text}>
+                    <span class="text-[15px] text-ink-2">
+                      <Highlighted
+                        text={snippet(result.entry.text, props.words)}
+                        words={props.words}
+                      />
+                    </span>
+                  </Show>
+                </a>
+              </li>
+            )}
+          </For>
+        </ul>
+        <Show when={!all() && props.results.length > 12}>
+          <button
+            type="button"
+            class={["w-fit px-1 text-[15px]", linkClass]}
+            onClick={() => setAll(true)}
+          >
+            {t("Show all {count}", { count: props.results.length })}
+          </button>
+        </Show>
+      </div>
+    </Show>
+  );
+}
 
 function SearchResults(props: { query: string }) {
   const words = createMemo(() => queryWords(props.query));
   const results = createMemo(() => search(props.query));
+  const of = (guide: boolean) =>
+    results().filter((result) => (result.entry.kind === "guide") === guide);
   return (
-    <section class="flex flex-col gap-4" aria-live="polite">
-      <h1 class="text-[28px] font-semibold">
+    <section class="flex flex-col gap-5" aria-live="polite">
+      <h1 class="text-[26px] font-bold">
         {results().length > 0
           ? t("Results for “{query}”", { query: props.query })
           : t("No results for “{query}”", { query: props.query })}
@@ -725,36 +905,8 @@ function SearchResults(props: { query: string }) {
           })}
         </p>
       </Show>
-      <ul class="flex flex-col gap-2">
-        <For each={results()}>
-          {(result) => (
-            <li>
-              <a
-                href={routeToHash(result.entry.route)}
-                onClick={() => history.replaceState({ scroll: window.scrollY }, "")}
-                class="flex flex-col gap-1 rounded-2xl border border-line bg-card px-5 py-3.5 hover:border-leaf"
-              >
-                <span class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span class="font-bold text-ink">
-                    <Highlighted text={result.entry.title} words={words()} />
-                  </span>
-                  <span class="rounded-full border border-line px-2 py-0.5 text-[13px] font-semibold text-muted">
-                    {kindLabels[result.entry.kind]}
-                  </span>
-                </span>
-                <Show when={result.entry.path.length > 0}>
-                  <span class="text-sm text-muted">{result.entry.path.join(" › ")}</span>
-                </Show>
-                <Show when={result.entry.text}>
-                  <span class="text-[15px] text-ink-2">
-                    <Highlighted text={snippet(result.entry.text, words())} words={words()} />
-                  </span>
-                </Show>
-              </a>
-            </li>
-          )}
-        </For>
-      </ul>
+      <ResultList title={t("Guides")} results={of(true)} words={words()} />
+      <ResultList title={t("Settings")} results={of(false)} words={words()} />
     </section>
   );
 }
@@ -781,6 +933,11 @@ export default function Docs() {
   const [menuOpen, setMenuOpen] = createSignal(false);
   let input: HTMLInputElement | undefined;
   let main: HTMLDivElement | undefined;
+  let aside: HTMLDivElement | undefined;
+  const wide = matchMedia("(min-width: 64rem)");
+  const [desktop, setDesktop] = createSignal(wide.matches);
+  const onWide = () => setDesktop(wide.matches);
+  const [hero, setHero] = createSignal(route().kind === "home" || route().kind === "search");
 
   const query = () => {
     const current = route();
@@ -798,9 +955,16 @@ export default function Docs() {
       return;
     }
     setRoute(next);
+    if (!text) {
+      setHero(true);
+    }
   };
   const onHashChange = () => {
-    setRoute(hashToRoute(location.hash));
+    const next = hashToRoute(location.hash);
+    setRoute(next);
+    if (next.kind !== "search") {
+      setHero(next.kind === "home");
+    }
     setMenuOpen(false);
   };
   const onKeyDown = (event: KeyboardEvent) => {
@@ -816,7 +980,9 @@ export default function Docs() {
   onSettled(() => {
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("keydown", onKeyDown);
+    wide.addEventListener("change", onWide);
     return () => {
+      wide.removeEventListener("change", onWide);
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -849,6 +1015,7 @@ export default function Docs() {
         }
         return;
       }
+      aside?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
       const anchor = current.kind === "home" ? undefined : current.anchor;
       const element = anchor ? document.getElementById(anchor) : null;
       if (element) {
@@ -862,35 +1029,38 @@ export default function Docs() {
     });
   });
 
+  const search = () => (
+    <SearchBox query={query()} onInput={setQuery} ref={(element) => (input = element)} />
+  );
+
   return (
     <>
       <Nav />
       <main>
-        <section class="border-b border-line/40 bg-band">
-          <div class="mx-auto flex max-w-[1120px] flex-col gap-5 px-5 pt-10 pb-8 sm:px-8 lg:pt-14">
-            <div class="flex flex-col gap-2">
-              <span class="font-display text-[13px] font-black uppercase tracking-[0.08em] text-leaf">
-                {t("Documentation")}
-              </span>
-              <h1 class="text-[36px] leading-[1.05] font-bold text-balance sm:text-5xl">
-                {t("How to use Moblin")}
-              </h1>
-              <p class="max-w-[640px] text-lg text-ink-2 text-pretty">
-                {t("Step-by-step guides and every setting in the app, searchable in one place.")}
-              </p>
+        <Show when={hero()}>
+          <section class="border-b border-line/40 bg-band">
+            <div class="mx-auto flex max-w-[1120px] flex-col gap-5 px-5 py-8 sm:px-8 lg:py-10">
+              <div class="flex flex-col gap-2">
+                <h1 class="text-[32px] leading-[1.05] font-bold text-balance sm:text-[40px]">
+                  {t("How to use Moblin")}
+                </h1>
+                <p class="max-w-[640px] text-lg text-ink-2 text-pretty">
+                  {t("Step-by-step guides and every setting in the app, searchable in one place.")}
+                </p>
+              </div>
+              <AiNotice />
             </div>
-            <AiNotice />
-            <SearchBox query={query()} onInput={setQuery} ref={(element) => (input = element)} />
-          </div>
-        </section>
+          </section>
+        </Show>
         <div
           ref={(element) => (main = element)}
-          class="mx-auto max-w-[1120px] scroll-mt-16 px-5 py-8 sm:px-8 lg:grid lg:scroll-mt-18 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10 lg:py-12"
+          class="mx-auto max-w-[1120px] scroll-mt-16 px-5 py-6 sm:px-8 lg:grid lg:scroll-mt-18 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 lg:py-10"
         >
-          <div class="mb-6 lg:hidden">
+          <div class="mb-6 flex flex-col gap-3 lg:hidden">
+            <Show when={!desktop()}>{search()}</Show>
             <button
               type="button"
-              class="flex w-full items-center justify-between rounded-2xl border border-line bg-card px-5 py-3 font-bold"
+              class="flex w-full items-center justify-between rounded-xl border border-line bg-card px-4 py-2.5 font-semibold"
               aria-expanded={menuOpen() ? "true" : "false"}
               onClick={() => setMenuOpen(!menuOpen())}
             >
@@ -898,13 +1068,17 @@ export default function Docs() {
               <Icon name={menuOpen() ? "close" : "menu"} class="size-5" />
             </button>
             <Show when={menuOpen()}>
-              <div class="mt-3 rounded-2xl border border-line bg-card p-3">
+              <div class="rounded-xl border border-line bg-card p-3">
                 <Sidebar route={route()} />
               </div>
             </Show>
           </div>
           <aside class="hidden lg:block">
-            <div class="sticky top-[calc(4.5rem+24px)] max-h-[calc(100vh-4.5rem-48px)] overflow-y-auto pr-2 pb-8">
+            <div
+              ref={(element) => (aside = element)}
+              class="sticky top-[calc(4.5rem+24px)] flex max-h-[calc(100vh-4.5rem-48px)] flex-col gap-5 overflow-y-auto pr-2 pb-8"
+            >
+              <Show when={desktop()}>{search()}</Show>
               <Sidebar route={route()} />
             </div>
           </aside>

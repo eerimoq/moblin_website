@@ -8,63 +8,51 @@ export type Command = {
 export type CommandGroup = {
   title: string;
   commands: Command[];
+  compact?: boolean;
   footer?: string;
 };
 
-const filters = [
-  "movie",
-  "grayscale",
-  "sepia",
-  "triple",
-  "twin",
-  "pixellate",
-  "4:3",
-  "whirlpool",
-  "pinch",
-];
-
-const appleReactions: [string, string][] = [
-  ["fireworks", t("Trigger Apple fireworks reaction.")],
-  ["balloons", t("Trigger Apple balloons reaction.")],
-  ["hearts", t("Trigger Apple hearts reaction.")],
-  ["confetti", t("Trigger Apple confetti reaction.")],
-  ["lasers", t("Trigger Apple lasers reaction.")],
-  ["rain", t("Trigger Apple rain reaction.")],
-];
-
-const moblinReactions: [string, string][] = [
-  ["glasses", t("Trigger glasses reaction.")],
-  ["sparkle", t("Trigger sparkle reaction.")],
-  ["pope", t("Trigger pope reaction.")],
-  ["pizzachef", t("Trigger pizza chef reaction.")],
-  ["clown", t("Trigger clown reaction.")],
-  ["poop", t("Trigger poop reaction.")],
-  ["dragon", t("Trigger dragon reaction. Open the mouth to breathe fire.")],
-];
+const reactions = (names: string[]): Command[] =>
+  names.map((name) => ({ command: `!moblin reaction ${name}`, text: "" }));
 
 export const commandGroups: CommandGroup[] = [
   {
     title: t("Apple reactions"),
-    commands: appleReactions.map(([name, text]) => ({
-      command: `!moblin reaction ${name}`,
-      text,
-    })),
+    compact: true,
+    commands: reactions(["fireworks", "balloons", "hearts", "confetti", "lasers", "rain"]),
     footer: t("Only works with the front camera."),
   },
   {
     title: t("Moblin reactions"),
-    commands: moblinReactions.map(([name, text]) => ({
-      command: `!moblin reaction ${name}`,
-      text,
-    })),
-    footer: t("Only works on faces in the scene's video source."),
+    compact: true,
+    commands: reactions([
+      "glasses",
+      "sparkle",
+      "pope",
+      "pizzachef",
+      "clown",
+      "poop",
+      "megacook",
+      "dragon",
+      "swarmit",
+    ]),
+    footer: t(
+      "Only works on faces in the scene's video source. The dragon breathes fire when the mouth " +
+        "is opened, and swarmit sends drones named after recent chatters around the head.",
+    ),
   },
   {
     title: t("Filters"),
-    commands: filters.flatMap((name) => [
-      { command: `!moblin filter ${name} on`, text: t("Turn on the {name} filter.", { name }) },
-      { command: `!moblin filter ${name} off`, text: t("Turn off the {name} filter.", { name }) },
-    ]),
+    commands: [
+      {
+        command: "!moblin filter <filter> on",
+        text: t(
+          "Turn on a filter: movie, grayscale, sepia, triple, twin, pixellate, 4:3, whirlpool " +
+            "or pinch.",
+        ),
+      },
+      { command: "!moblin filter <filter> off", text: t("Turn off a filter.") },
+    ],
   },
   {
     title: t("Music"),
@@ -91,8 +79,11 @@ export const commandGroups: CommandGroup[] = [
           "Send the text of given custom command to chat. Configure custom commands in Moblin.",
         ),
       },
-      { command: "!moblin send <message>", text: t("Send given message to chat as the bot.") },
-      { command: "!moblin help", text: t("Reply with a link to the full command list.") },
+      {
+        command: "!moblin send <message>",
+        text: t("Send given message to chat from your account."),
+      },
+      { command: "!moblin help", text: t("Reply with a link to the command list.") },
     ],
   },
   {
@@ -101,9 +92,15 @@ export const commandGroups: CommandGroup[] = [
       { command: "!moblin scene <name>", text: t("Change scene.") },
       { command: "!moblin stream start", text: t("Start streaming.") },
       { command: "!moblin stream stop", text: t("Stop streaming.") },
-      { command: "!moblin stream title <title>", text: t("Set stream title.") },
-      { command: "!moblin stream category <name>", text: t("Set stream category.") },
+      { command: "!moblin stream title <title>", text: t("Set the Twitch stream title.") },
+      { command: "!moblin stream category <name>", text: t("Set the Twitch stream category.") },
       { command: "!moblin twitch raid <channel>", text: t("Raid given Twitch channel.") },
+      { command: "!moblin obs fix", text: t("Fix OBS input.") },
+    ],
+  },
+  {
+    title: t("Camera and phone"),
+    commands: [
       { command: "!moblin zoom <x>", text: t("Set zoom for the current camera.") },
       { command: "!moblin torch on", text: t("Turn the torch on.") },
       { command: "!moblin torch off", text: t("Turn the torch off.") },
@@ -116,7 +113,6 @@ export const commandGroups: CommandGroup[] = [
       },
       { command: "!moblin vibrate off", text: t("Stop vibrating the phone.") },
       { command: "!moblin gimbal preset <name>", text: t("Move to given gimbal preset.") },
-      { command: "!moblin obs fix", text: t("Fix OBS input.") },
       { command: "!moblin snapshot", text: t("Take snapshot.") },
       {
         command: "!moblin snapshot <message>",
@@ -142,23 +138,30 @@ export const commandGroups: CommandGroup[] = [
         text: t("Trigger alerts. Configure alert names in alert widgets."),
       },
       { command: "!moblin fax <url>", text: t("Fax the streamer images.") },
-      { command: "!moblin map zoom out", text: t("Zoom out map widget temporarily.") },
       { command: "!moblin widget <name> enable", text: t("Enable given widget.") },
       { command: "!moblin widget <name> disable", text: t("Disable given widget.") },
       {
         command: "!moblin widget <name> timer <number> add <seconds>",
-        text: t("Add time to a timer."),
+        text: t("Add seconds to a timer, or remove them with a negative number."),
       },
       { command: "!moblin widget <name> wheelofluck spin", text: t("Spin the wheel of luck.") },
       {
         command: "!moblin widget <name> wheelofluck options <option>...",
         text: t("Replace the wheel of luck options."),
       },
+    ],
+  },
+  {
+    title: t("Location and map"),
+    commands: [
+      { command: "!moblin location on", text: t("Turn on location tracking.") },
+      { command: "!moblin location off", text: t("Turn off location tracking.") },
       {
         command: "!moblin location data reset",
         text: t("Reset distance, altitude, average speed and slope."),
       },
       { command: "!moblin location data split", text: t("Reset split distance and altitude.") },
+      { command: "!moblin map zoom out", text: t("Zoom out map widget temporarily.") },
     ],
   },
   {

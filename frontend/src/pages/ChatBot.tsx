@@ -81,13 +81,14 @@ export default function ChatBot() {
                 {t(
                   "Viewers type commands in Twitch, YouTube or Kick chat and Moblin does the rest. " +
                     "Turn the bot on under Settings, Chat, Bot, and pick who may use each command: " +
-                    "moderators, subscribers or everyone.",
+                    "moderators, subscribers or everyone. You can always use them all.",
                 )}
               </p>
               <p class="text-[15px] text-muted">
                 {tRich(
-                  "Replace placeholders like {placeholder} with your own text. Parts in square " +
-                    "brackets are optional.",
+                  "Replace placeholders like {placeholder} with your own text, in quotes when a " +
+                    "name has spaces. Parts in square brackets are optional. Moblin only replies " +
+                    "in Twitch and Kick chat.",
                   { placeholder: <code class="text-ink-2">&lt;name&gt;</code> },
                 )}
               </p>
@@ -99,7 +100,7 @@ export default function ChatBot() {
           </div>
         </section>
 
-        <section class="bg-band py-16 lg:py-20">
+        <section class="bg-band py-10 lg:py-12">
           <div class="mx-auto flex max-w-[1120px] flex-col gap-6 px-5 sm:px-8">
             <FilterBox query={query()} onInput={setQuery} />
             <Show when={groups().length === 0}>
@@ -109,30 +110,45 @@ export default function ChatBot() {
             </Show>
             <For each={groups()}>
               {(group) => (
-                <div class="flex flex-col gap-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+                <div class="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5 sm:p-6">
                   <h2 class="text-[23px] font-semibold">{group.title}</h2>
-                  <table class="w-full border-collapse text-base">
-                    <thead class="sr-only">
-                      <tr>
-                        <th scope="col">{t("Command")}</th>
-                        <th scope="col">{t("Description")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <For each={group.commands}>
-                        {(c) => (
-                          <tr class="block border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0 sm:table-row sm:py-0 sm:[&:first-child>td]:pt-0 sm:[&:last-child>td]:pb-0">
-                            <td class="block pb-1 align-top break-words sm:table-cell sm:w-1/2 sm:py-3 sm:pr-6">
+                  <Show
+                    when={!group.compact}
+                    fallback={
+                      <ul class="flex flex-wrap gap-x-8 gap-y-2">
+                        <For each={group.commands}>
+                          {(c) => (
+                            <li>
                               <Command text={c.command} />
-                            </td>
-                            <td class="block align-top text-ink-2 sm:table-cell sm:py-3">
-                              {c.text}
-                            </td>
-                          </tr>
-                        )}
-                      </For>
-                    </tbody>
-                  </table>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    }
+                  >
+                    <table class="w-full border-collapse text-base">
+                      <thead class="sr-only">
+                        <tr>
+                          <th scope="col">{t("Command")}</th>
+                          <th scope="col">{t("Description")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <For each={group.commands}>
+                          {(c) => (
+                            <tr class="block border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0 sm:table-row sm:py-0 sm:[&:first-child>td]:pt-0 sm:[&:last-child>td]:pb-0">
+                              <td class="block pb-1 align-top break-words sm:table-cell sm:w-1/2 sm:py-3 sm:pr-6">
+                                <Command text={c.command} />
+                              </td>
+                              <td class="block align-top text-ink-2 sm:table-cell sm:py-3">
+                                {c.text}
+                              </td>
+                            </tr>
+                          )}
+                        </For>
+                      </tbody>
+                    </table>
+                  </Show>
                   <Show when={group.footer}>
                     <p class="text-[15px] text-muted">{group.footer}</p>
                   </Show>
@@ -144,17 +160,7 @@ export default function ChatBot() {
 
         <section class="mx-auto max-w-[1120px] px-5 py-12 sm:px-8">
           <p class="text-[15px] text-muted">
-            {tRich("Kept in sync with the {list}. Something missing? Ask on {discord}.", {
-              list: (
-                <a
-                  href={links.chatBotHelp}
-                  target="_blank"
-                  rel="noopener"
-                  class="text-leaf hover:text-leaf-bright"
-                >
-                  {t("command list on GitHub")}
-                </a>
-              ),
+            {tRich("Something missing? Ask on {discord}.", {
               discord: (
                 <a
                   href={links.discord}
