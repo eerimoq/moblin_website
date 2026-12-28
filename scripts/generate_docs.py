@@ -176,6 +176,10 @@ CONTROLS = {
 
 SHEETS = {"sheet", "popover", "alert", "confirmationDialog", "fullScreenCover"}
 
+DEBUG_CONDITIONS = {"debug", "isShowingAudioMixerShortcut"}
+
+STATES = {"Planned", "Current recordings directory unavailable"}
+
 INLINE_ONLY = {"TextEditNavigationView", "MultiLineTextFieldNavigationView", "InlinePickerView"}
 
 OPEN = {"(": ")", "{": "}", "[": "]"}
@@ -621,6 +625,27 @@ class Extractor:
                 if is_ident(tokens, j - 1, "false") and (j - 1 == i + 1 or is_punct(tokens, j - 2, ",")):
                     i = matching(tokens, j) + 1
                     continue
+                if j < len(tokens) and any(
+                    tokens[k].kind == "ident" and tokens[k].value in DEBUG_CONDITIONS for k in range(i + 1, j)
+                ):
+                    end = matching(tokens, j)
+                    if is_punct(tokens, i + 1, "!"):
+                        section = self.process(tokens[j + 1 : end], section, context)
+                        if is_ident(tokens, end + 1, "else") and is_punct(tokens, end + 2, "{"):
+                            end = matching(tokens, end + 2)
+                    i = end + 1
+                    continue
+            if name == "TextButtonView" and is_punct(tokens, i + 1, "("):
+                end = matching(tokens, i + 1)
+                arguments = split_arguments(tokens[i + 2 : end])
+                if arguments and arguments[0][0] is None:
+                    text = clean(literal(arguments[0][1]) or "")
+                    if text and text not in ("Create", "Add", "Help", "Cancel"):
+                        add_item(section, {"type": "button", "label": text})
+                i = end + 1
+                if is_punct(tokens, i, "{"):
+                    i = matching(tokens, i) + 1
+                continue
             if name in SHEETS and is_punct(tokens, i - 1, ".") and is_punct(tokens, i + 1, "("):
                 i = matching(tokens, i + 1) + 1
                 while is_punct(tokens, i, "{") or (is_ident(tokens, i) and is_punct(tokens, i + 1, ":")):
@@ -953,7 +978,7 @@ class Extractor:
             key = (context["stack"][-1], context["file"], title)
 
             def build_inline(child, child_section):
-                child_context = dict(context, page=child, called=set())
+                child_context: dict = dict(context, page=child, called=set())
                 self.process(destination, child_section, child_context)
 
             if label is not None and static:
@@ -1417,6 +1442,8 @@ def collapse_trivial_pages(pages):
         if any(item["type"] == "page" for item in items):
             continue
         settings = [item for item in items if item["type"] != "note"]
+        if sum(item["type"] == "button" for item in settings) == 1:
+            settings = [item for item in settings if item["type"] != "button"]
         if len(settings) > 1:
             continue
         if settings and settings[0]["label"] not in (page["title"], "Enabled"):
@@ -1628,6 +1655,12 @@ def main():
     for page in extractor.pages:
         merge_sections(page)
     extractor.pages = collapse_trivial_pages(extractor.pages)
+    for page in extractor.pages:
+        for section in page["sections"]:
+            section["items"] = [item for item in section["items"] if item["label"] not in STATES]
+            for item in section["items"]:
+                if item.get("description") in STATES:
+                    del item["description"]
     for page in extractor.pages:
         linked = set()
         for section in page["sections"]:

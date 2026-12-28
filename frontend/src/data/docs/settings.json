@@ -194,8 +194,7 @@
           "items": [
             {
               "type": "setting",
-              "label": "Recordings",
-              "description": "Current recordings directory unavailable"
+              "label": "Recordings"
             },
             {
               "type": "page",
@@ -241,9 +240,9 @@
           "footer": null,
           "items": [
             {
-              "type": "setting",
+              "type": "page",
               "label": "Import and export settings",
-              "description": "Do not share your settings with anyone as they may contain sensitive data (stream keys, etc.)!\n\nIt is not recommended to export settings from one device and import them in another. Some settings will not work on other devices. Deep links, on the other hand, can be imported on any device.\n\nmoblin:// deep links can be used to import some settings, often using QR codes or a browser. See https://github.com/eerimoq/moblin for details."
+              "page": "import-and-export-settings"
             },
             {
               "type": "page",
@@ -1436,6 +1435,20 @@
       "sections": [
         {
           "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Login"
+            },
+            {
+              "type": "button",
+              "label": "Logout"
+            }
+          ]
+        },
+        {
+          "header": null,
           "footer": "The name of your channel.",
           "items": [
             {
@@ -1661,6 +1674,20 @@
       "sections": [
         {
           "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Login"
+            },
+            {
+              "type": "button",
+              "label": "Logout"
+            }
+          ]
+        },
+        {
+          "header": null,
           "footer": "Fetching channel info...\nChannel not found on kick.com.",
           "items": [
             {
@@ -1824,8 +1851,27 @@
       "sections": [
         {
           "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Login"
+            },
+            {
+              "type": "button",
+              "label": "Logout"
+            }
+          ]
+        },
+        {
+          "header": null,
           "footer": "Schedule a stream before going live.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Manage streams"
+            }
+          ]
         },
         {
           "header": null,
@@ -1838,6 +1884,10 @@
             {
               "type": "setting",
               "label": "Video IDs"
+            },
+            {
+              "type": "button",
+              "label": "Fetch Video IDs"
             }
           ]
         }
@@ -1894,6 +1944,20 @@
       "parent": "stream",
       "sections": [
         {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Logout"
+            },
+            {
+              "type": "button",
+              "label": "Login"
+            }
+          ]
+        },
+        {
           "header": "Stream",
           "footer": null,
           "items": [
@@ -1910,6 +1974,10 @@
             {
               "type": "picker",
               "label": "Region"
+            },
+            {
+              "type": "button",
+              "label": "Rotate stream key"
             }
           ]
         },
@@ -1930,7 +1998,12 @@
         {
           "header": null,
           "footer": "Ends the doink.tv fallback.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "End stream"
+            }
+          ]
         },
         {
           "header": "Multi streaming",
@@ -2179,6 +2252,16 @@
       "parent": "settings",
       "sections": [
         {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Scene editor"
+            }
+          ]
+        },
+        {
           "header": "Scenes",
           "footer": null,
           "items": [
@@ -2313,17 +2396,6 @@
         },
         {
           "header": "Mic",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Audio mixer",
-              "page": "audio-mixer"
-            }
-          ]
-        },
-        {
-          "header": "Mic",
           "footer": "Enable Override to automatically switch to selected mic (if available) when switching to this scene.",
           "items": [
             {
@@ -2344,6 +2416,10 @@
             {
               "type": "setting",
               "label": "Background"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         }
@@ -2386,6 +2462,16 @@
               "type": "toggle",
               "label": "Show cursor",
               "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Refresh"
             }
           ]
         },
@@ -3247,246 +3333,16 @@
               "default": "On"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "audio-mixer",
-      "title": "Audio mixer",
-      "path": ["Settings", "Scenes", "Scene", "Audio mixer"],
-      "parent": "scene",
-      "sections": [
-        {
-          "header": "Scene: …",
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Mic override",
-              "default": "Off"
-            },
-            {
-              "type": "picker",
-              "label": "Mic"
-            },
-            {
-              "type": "setting",
-              "label": "Gain"
-            },
-            {
-              "type": "setting",
-              "label": "Delay"
-            }
-          ]
-        },
-        {
-          "header": "Output, all scenes",
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Gain"
-            },
-            {
-              "type": "picker",
-              "label": "Channels",
-              "options": ["Mono", "Stereo"],
-              "default": "Mono"
-            },
-            {
-              "type": "picker",
-              "label": "Sample rate"
-            }
-          ]
-        },
-        {
-          "header": "Mic priority, all scenes",
-          "footer": "Only one of these mics can be used at a time. The highest priority connected mic is used, unless a scene overrides it.",
-          "items": []
-        },
-        {
-          "header": "Shortcut",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Audio",
-              "page": "audio"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "audio",
-      "title": "Audio",
-      "path": ["Settings", "Audio"],
-      "parent": "settings",
-      "sections": [
-        {
-          "header": "Shortcut",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Audio",
-              "page": "stream-audio"
-            },
-            {
-              "type": "page",
-              "label": "Audio mixer",
-              "page": "audio-mixer"
-            }
-          ]
         },
         {
           "header": null,
           "footer": null,
           "items": [
             {
-              "type": "page",
-              "label": "Mic",
-              "page": "mic"
-            },
-            {
-              "type": "setting",
-              "label": "Delays",
-              "description": "A positive delay makes the audio later, a negative delay earlier.\n\nUse to synchronize audio and video."
-            },
-            {
-              "type": "setting",
-              "label": "Gains",
-              "description": "Added to the output gain when the mic is selected."
+              "type": "button",
+              "label": "Refresh"
             }
           ]
-        },
-        {
-          "header": "Input gain",
-          "footer": "Typically only supported by external mics.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Input gain"
-            }
-          ]
-        },
-        {
-          "header": "Output gain",
-          "footer": "0.0 dB by default, leaving the input level unchanged.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Output gain"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Makes most Bluetooth speakers work better.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Bluetooth output only",
-              "default": "On"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Only works when front or back mic is selected.\n\nSwitching between mono and stereo mics may not work.",
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Prefer stereo mic",
-              "default": "Off"
-            }
-          ]
-        },
-        {
-          "header": "Input to output channel mapping",
-          "footer": "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Output channel 1"
-            },
-            {
-              "type": "setting",
-              "label": "Output channel 2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "mic",
-      "title": "Mic",
-      "path": ["Settings", "Audio", "Mic"],
-      "parent": "audio",
-      "sections": [
-        {
-          "header": "Scene: …",
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Mic override",
-              "default": "Off"
-            },
-            {
-              "type": "picker",
-              "label": "Mic"
-            },
-            {
-              "type": "setting",
-              "label": "Gain"
-            },
-            {
-              "type": "setting",
-              "label": "Delay"
-            }
-          ]
-        },
-        {
-          "header": "Output, all scenes",
-          "footer": null,
-          "items": [
-            {
-              "type": "setting",
-              "label": "Gain"
-            },
-            {
-              "type": "picker",
-              "label": "Channels",
-              "options": ["Mono", "Stereo"],
-              "default": "Mono"
-            },
-            {
-              "type": "picker",
-              "label": "Sample rate"
-            }
-          ]
-        },
-        {
-          "header": "Mic priority, all scenes",
-          "footer": "Only one of these mics can be used at a time. The highest priority connected mic is used, unless a scene overrides it.",
-          "items": []
-        },
-        {
-          "header": "Shortcut",
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Audio",
-              "page": "audio"
-            }
-          ]
-        },
-        {
-          "header": null,
-          "footer": "Highest priority mic at the top of the list.",
-          "items": []
         }
       ]
     },
@@ -4815,6 +4671,14 @@
               "type": "toggle",
               "label": "Reset when going live",
               "default": "Off"
+            },
+            {
+              "type": "button",
+              "label": "Split"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         },
@@ -5006,11 +4870,6 @@
               "type": "page",
               "label": "Cheers",
               "page": "cheers"
-            },
-            {
-              "type": "page",
-              "label": "Rewards",
-              "page": "rewards"
             }
           ]
         }
@@ -5140,6 +4999,16 @@
               "type": "page",
               "label": "Voices",
               "page": "voices"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
             }
           ]
         }
@@ -5278,6 +5147,16 @@
             {
               "type": "setting",
               "label": "Name"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Play"
             }
           ]
         }
@@ -5451,74 +5330,14 @@
               "page": "voices"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "rewards",
-      "title": "Rewards",
-      "path": ["Settings", "Scenes", "Widget", "Alerts", "Twitch", "Rewards"],
-      "parent": "alerts-twitch",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "page",
-              "label": "Twitch reward",
-              "page": "twitch-reward"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "twitch-reward",
-      "title": "Twitch reward",
-      "path": ["Settings", "Scenes", "Widget", "Alerts", "Twitch", "Rewards", "Twitch reward"],
-      "parent": "rewards",
-      "sections": [
-        {
-          "header": null,
-          "footer": null,
-          "items": [
-            {
-              "type": "toggle",
-              "label": "Enabled",
-              "default": "On"
-            }
-          ]
-        },
-        {
-          "header": "Media",
-          "footer": null,
-          "items": [
-            {
-              "type": "picker",
-              "label": "Type",
-              "options": ["GIF and sound", "Video"],
-              "default": "GIF and sound"
-            }
-          ]
         },
         {
           "header": null,
           "footer": null,
           "items": [
             {
-              "type": "page",
-              "label": "Image",
-              "page": "alert-image"
-            },
-            {
-              "type": "page",
-              "label": "Sound",
-              "page": "sound"
-            },
-            {
-              "type": "setting",
-              "label": "Video"
+              "type": "button",
+              "label": "Test"
             }
           ]
         }
@@ -5712,6 +5531,16 @@
               "page": "voices"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
+            }
+          ]
         }
       ]
     },
@@ -5879,6 +5708,16 @@
               "page": "voices"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
+            }
+          ]
         }
       ]
     },
@@ -5969,6 +5808,16 @@
               "label": "Type",
               "options": ["Scene", "Face"],
               "default": "Scene"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
             }
           ]
         }
@@ -6110,6 +5959,16 @@
               "type": "toggle",
               "label": "Show cursor",
               "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Refresh"
             }
           ]
         },
@@ -6319,6 +6178,16 @@
             {
               "type": "setting",
               "label": "Secondary background"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         }
@@ -7050,6 +6919,16 @@
       "parent": "widget",
       "sections": [
         {
+          "header": "Marks",
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Reset"
+            }
+          ]
+        },
+        {
           "header": "Colors",
           "footer": null,
           "items": [
@@ -7493,7 +7372,12 @@
         {
           "header": null,
           "footer": "Fetch BTTV, FFZ and 7TV emotes again, for example after the channel added new ones.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Reload emotes"
+            }
+          ]
         },
         {
           "header": "Shortcut",
@@ -8723,6 +8607,16 @@
               "label": "Nickname"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
+            }
+          ]
         }
       ]
     },
@@ -8958,13 +8852,22 @@
             {
               "type": "setting",
               "label": "Background"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         },
         {
           "header": null,
           "footer": "Show selected image instead of a black screen.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Delete image"
+            }
+          ]
         },
         {
           "header": null,
@@ -9003,6 +8906,10 @@
             {
               "type": "setting",
               "label": "Background"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         }
@@ -9014,6 +8921,20 @@
       "path": ["Settings", "Display", "Background"],
       "parent": "display",
       "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Select image"
+            },
+            {
+              "type": "button",
+              "label": "Delete image"
+            }
+          ]
+        },
         {
           "header": null,
           "footer": null,
@@ -9376,6 +9297,10 @@
             {
               "type": "setting",
               "label": "Background"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         }
@@ -9413,6 +9338,91 @@
             {
               "type": "setting",
               "label": "To … camera"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Audio",
+      "path": ["Settings", "Audio"],
+      "parent": "settings",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "setting",
+              "label": "Mic",
+              "description": "Highest priority mic at the top of the list."
+            },
+            {
+              "type": "setting",
+              "label": "Delays",
+              "description": "A positive delay makes the audio later, a negative delay earlier.\n\nUse to synchronize audio and video."
+            },
+            {
+              "type": "setting",
+              "label": "Gains",
+              "description": "Added to the output gain when the mic is selected."
+            }
+          ]
+        },
+        {
+          "header": "Input gain",
+          "footer": "Typically only supported by external mics.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Input gain"
+            }
+          ]
+        },
+        {
+          "header": "Output gain",
+          "footer": "0.0 dB by default, leaving the input level unchanged.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Output gain"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Makes most Bluetooth speakers work better.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Bluetooth output only",
+              "default": "On"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Only works when front or back mic is selected.\n\nSwitching between mono and stereo mics may not work.",
+          "items": [
+            {
+              "type": "toggle",
+              "label": "Prefer stereo mic",
+              "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": "Input to output channel mapping",
+          "footer": "Mono audio only uses output channel 1. Stereo audio uses both output channels.",
+          "items": [
+            {
+              "type": "setting",
+              "label": "Output channel 1"
+            },
+            {
+              "type": "setting",
+              "label": "Output channel 2"
             }
           ]
         }
@@ -9503,6 +9513,16 @@
               "type": "toggle",
               "label": "Run at app start",
               "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Run"
             }
           ]
         }
@@ -9972,6 +9992,16 @@
               "label": "My icons"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Restore purchases"
+            }
+          ]
         }
       ]
     },
@@ -10073,6 +10103,10 @@
               "type": "page",
               "label": "Streamer URL",
               "page": "streamer-url"
+            },
+            {
+              "type": "button",
+              "label": "Reset id"
             }
           ]
         },
@@ -10355,6 +10389,10 @@
               "type": "page",
               "label": "Preset",
               "page": "preset"
+            },
+            {
+              "type": "button",
+              "label": "Save current position"
             }
           ]
         }
@@ -11144,6 +11182,10 @@
             {
               "type": "setting",
               "label": "URL"
+            },
+            {
+              "type": "button",
+              "label": "Reset"
             }
           ]
         }
@@ -11169,12 +11211,7 @@
         {
           "header": null,
           "footer": "The published place you are at today is current, by its dates.\n\nI'm here publishes the place you are at, dated today, or keeps your current place when it is within 25 km.\n\nAdd texts, pictures, links and tags to your places at cloud.moblin.app.",
-          "items": [
-            {
-              "type": "setting",
-              "label": "Planned"
-            }
-          ]
+          "items": []
         }
       ]
     },
@@ -11320,6 +11357,26 @@
               "type": "toggle",
               "label": "Auto-restart live stream when broken",
               "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Start live stream"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Stop live stream"
             }
           ]
         }
@@ -11493,6 +11550,26 @@
               "type": "toggle",
               "label": "Auto-restart live stream when broken",
               "default": "Off"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Stop live stream"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Start live stream"
             }
           ]
         }
@@ -11766,6 +11843,16 @@
               "default": "On"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Test"
+            }
+          ]
         }
       ]
     },
@@ -11936,6 +12023,76 @@
               "page": "configuration"
             }
           ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Flash lights"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Honk"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Open trunk"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Close trunk"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Next media track"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Previous media track"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Toggle media playback"
+            }
+          ]
         }
       ]
     },
@@ -11963,12 +12120,22 @@
         {
           "header": null,
           "footer": "Moblin identifies itself to the vehicle with this key. Tap the button below to add it to your vehicle.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Generate new key"
+            }
+          ]
         },
         {
           "header": null,
           "footer": "Remove keys in Controls → Locks on your Tesla's center screen.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Add key to vehicle"
+            }
+          ]
         }
       ]
     },
@@ -12278,8 +12445,33 @@
         },
         {
           "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Version history"
+            }
+          ]
+        },
+        {
+          "header": null,
           "footer": "Downloading the update. The installer opens when it is ready.",
-          "items": []
+          "items": [
+            {
+              "type": "button",
+              "label": "Install"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Check for updates"
+            }
+          ]
         }
       ]
     },
@@ -12311,6 +12503,16 @@
       "path": ["Settings", "Debug"],
       "parent": "settings",
       "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Log"
+            }
+          ]
+        },
         {
           "header": null,
           "footer": null,
@@ -12530,6 +12732,39 @@
       ]
     },
     {
+      "id": "import-and-export-settings",
+      "title": "Import and export settings",
+      "path": ["Settings", "Import and export settings"],
+      "parent": "settings",
+      "sections": [
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Import from file"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Import from clipboard"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": "Do not share your settings with anyone as they may contain sensitive data (stream keys, etc.)!\n\nIt is not recommended to export settings from one device and import them in another. Some settings will not work on other devices. Deep links, on the other hand, can be imported on any device.\n\nmoblin:// deep links can be used to import some settings, often using QR codes or a browser. See https://github.com/eerimoq/moblin for details.",
+          "items": []
+        }
+      ]
+    },
+    {
       "id": "deep-link-creator",
       "title": "Deep link creator",
       "path": ["Settings", "Deep link creator"],
@@ -12563,6 +12798,16 @@
               "type": "page",
               "label": "Web browser",
               "page": "web-browser"
+            }
+          ]
+        },
+        {
+          "header": null,
+          "footer": null,
+          "items": [
+            {
+              "type": "button",
+              "label": "Copy to clipboard"
             },
             {
               "type": "note",

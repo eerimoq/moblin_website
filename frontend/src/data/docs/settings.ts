@@ -1,7 +1,7 @@
 import data from "./settings.json";
 
 export type SettingItem = {
-  type: "page" | "setting" | "toggle" | "picker" | "variable" | "note";
+  type: "page" | "setting" | "toggle" | "picker" | "variable" | "note" | "button";
   label: string;
   page?: string;
   options?: string[];
