@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "스트리머 기기에서 스트리머로 이동해 활성화를 켜고, 어시스턴트를 탭한 다음 복사한 URL을 입력하세요.",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "방송하는 기기에서 [[설정 → Moblink]]로 이동해 비밀번호를 설정하고 스트리머 아래의 사용을 켜세요.",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "마법사의 OBS 원격 제어 페이지 또는 나중에 [[설정 → 스트림 → <내 스트림> → OBS 원격 제어]]에서 사용을 켜고 URL(ws://<ip>:<port>), 비밀번호, 메인 장면, BRB 장면, Moblin의 스트림을 받는 소스 이름을 입력하세요.",
-  "On this page": "이 페이지의 내용",
   "Only one of these shows, depending on the settings above:": "위 설정에 따라 이 중 하나만 표시돼요:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "장면의 비디오 소스에 있는 얼굴에만 작동해요. 입을 벌리면 드래곤이 불을 뿜고, swarmit은 최근 채팅한 사람들의 이름을 단 드론을 머리 주위로 보내요.",
   "Only works with the front camera.": "전면 카메라에서만 작동해요.",

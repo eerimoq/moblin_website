@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "No dispositivo do streamer, vá em Streamer, ative Ativado, toque em Assistente e insira a URL copiada.",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "No dispositivo que transmite, vá em [[Ajustes → Moblink]], defina uma Senha e ative Ativado em Streamer.",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "Na página de controle remoto do OBS do assistente, ou depois em [[Ajustes → Transmissões → <sua transmissão> → Controle remoto do OBS]], ative Ativado e informe a URL (ws://<ip>:<port>), a Senha, sua Cena principal, Cena BRB e o Nome da fonte que recebe a transmissão do Moblin.",
-  "On this page": "Nesta página",
   "Only one of these shows, depending on the settings above:": "Só um destes aparece, dependendo das configurações acima:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "Funciona só em rostos na fonte de vídeo da cena. O dragão cospe fogo quando a boca se abre, e swarmit envia drones com nomes de quem falou no chat recentemente ao redor da cabeça.",
   "Only works with the front camera.": "Só funciona com a câmera frontal.",

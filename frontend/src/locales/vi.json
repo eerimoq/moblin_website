@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "Trên thiết bị của streamer, vào Streamer, bật Đã bật, chạm Trợ lý và nhập URL đã sao chép.",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "Trên thiết bị phát, vào [[Cài đặt → Moblink]], đặt Mật khẩu và bật Đã bật trong mục Streamer.",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "Trên trang điều khiển OBS từ xa của trình hướng dẫn, hoặc sau đó trong [[Cài đặt → Luồng → <luồng của bạn> → Điều khiển OBS từ xa]], bật Đã bật rồi nhập URL (ws://<ip>:<port>), Mật khẩu, Cảnh chính, cảnh BRB và Tên nguồn nhận luồng từ Moblin.",
-  "On this page": "Trên trang này",
   "Only one of these shows, depending on the settings above:": "Chỉ một trong số này hiển thị, tùy theo cài đặt ở trên:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "Chỉ hoạt động với khuôn mặt trong nguồn video của cảnh. Rồng phun lửa khi há miệng, còn swarmit thả drone mang tên những người vừa chat bay quanh đầu.",
   "Only works with the front camera.": "Chỉ hoạt động với camera trước.",

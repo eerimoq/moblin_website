@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "स्ट्रीमर डिवाइस पर स्ट्रीमर में जाएँ, चालू को ऑन करें, असिस्टेंट पर टैप करें और कॉपी किया हुआ URL डालें।",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "स्ट्रीम करने वाले डिवाइस पर [[सेटिंग्स → Moblink]] पर जाएँ, पासवर्ड सेट करें और स्ट्रीमर के तहत सक्षम चालू करें।",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "विज़ार्ड के OBS रिमोट कंट्रोल पेज पर, या बाद में [[सेटिंग्स → स्ट्रीम → <आपकी स्ट्रीम> → OBS रिमोट कंट्रोल]] में, सक्षम चालू करें और URL (ws://<ip>:<port>), पासवर्ड, अपना मुख्य सीन, BRB सीन और Moblin से स्ट्रीम पाने वाले सोर्स का नाम दर्ज करें।",
-  "On this page": "इस पेज पर",
   "Only one of these shows, depending on the settings above:": "ऊपर की सेटिंग्स के हिसाब से इनमें से सिर्फ़ एक दिखता है:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "सिर्फ़ सीन के वीडियो सोर्स में मौजूद चेहरों पर काम करता है। मुँह खोलने पर ड्रैगन आग उगलता है, और swarmit हाल के चैटर्स के नाम वाले ड्रोन सिर के चारों ओर भेजता है।",
   "Only works with the front camera.": "सिर्फ़ फ्रंट कैमरे के साथ काम करता है।",

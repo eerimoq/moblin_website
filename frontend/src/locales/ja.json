@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "配信者のデバイスで、配信者を開き、有効をオンにして、アシスタントをタップし、コピーしたURLを入力します。",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "配信するデバイスで[[設定 → Moblink]]を開き、パスワードを設定して「配信者」の「有効」をオンにします。",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "ウィザードのOBSリモコンのページ、または後から[[設定 → 配信 → <あなたの配信> → OBSリモコン]]で「有効」をオンにし、URL（ws://<ip>:<port>）、パスワード、メインシーン、BRBシーン、Moblinからの配信を受け取るソース名を入力します。",
-  "On this page": "このページの内容",
   "Only one of these shows, depending on the settings above:": "上の設定に応じて、このうち1つだけが表示されます：",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "シーンの映像ソースに映る顔にのみ効きます。口を開けるとドラゴンが火を吹き、swarmit は最近コメントした人の名前が付いたドローンを頭の周りに飛ばします。",
   "Only works with the front camera.": "フロントカメラでのみ動作します。",

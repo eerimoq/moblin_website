@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "Gå till Streamer på streamerns enhet, slå på Aktiverad, tryck på Assistent och ange den kopierade URL:en.",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "Gå till [[Inställningar → Moblink]] på enheten som streamar, ange ett Lösenord och slå på Aktiverad under Streamer.",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "På guidens sida för OBS-fjärrstyrning, eller senare i [[Inställningar → Streams → <din stream> → OBS-fjärrstyrning]], slår du på Aktiverad och anger URL (ws://<ip>:<port>), Lösenord, din Huvudscen, BRB-scen och Källnamnet som tar emot streamen från Moblin.",
-  "On this page": "På den här sidan",
   "Only one of these shows, depending on the settings above:": "Bara en av dessa visas, beroende på inställningarna ovan:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "Fungerar bara på ansikten i scenens videokälla. Draken sprutar eld när munnen öppnas, och swarmit skickar drönare döpta efter de senaste chattarna runt huvudet.",
   "Only works with the front camera.": "Fungerar bara med frontkameran.",

@@ -387,25 +387,6 @@ function Breadcrumbs(props: { page: SettingsPage }) {
   );
 }
 
-function OnThisPage(props: {
-  route: Extract<Route, { id: string }>;
-  items: { anchor: string; text: string }[];
-}) {
-  return (
-    <Show when={props.items.length > 2}>
-      <nav aria-label={t("On this page")} class="flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
-        <For each={props.items}>
-          {(item) => (
-            <a href={routeToHash({ ...props.route, anchor: item.anchor })} class={linkClass}>
-              {item.text}
-            </a>
-          )}
-        </For>
-      </nav>
-    </Show>
-  );
-}
-
 const chevron = () => (
   <svg
     viewBox="0 0 24 24"
@@ -574,12 +555,6 @@ function SettingsPageView(props: { page: SettingsPage }) {
       <header class="flex flex-col gap-3">
         <Breadcrumbs page={props.page} />
         <h1 class="text-[30px] leading-tight font-bold sm:text-[36px]">{props.page.title}</h1>
-        <OnThisPage
-          route={{ kind: "settings", id: props.page.id }}
-          items={props.page.sections.flatMap((section, index) =>
-            section.header ? [{ anchor: `section-${index}`, text: section.header }] : [],
-          )}
-        />
       </header>
       <For each={videos.filter((video) => video.settings?.includes(props.page.id))}>
         {(video) => <VideoLink video={video} />}
@@ -774,12 +749,6 @@ function GuideView(props: { guide: Guide }) {
         </span>
         <h1 class="text-[30px] leading-tight font-bold sm:text-[36px]">{props.guide.title}</h1>
         <p class="text-lg text-ink-2">{props.guide.summary}</p>
-        <OnThisPage
-          route={{ kind: "guide", id: props.guide.id }}
-          items={props.guide.blocks.flatMap((block, index) =>
-            block.type === "h" ? [{ anchor: `block-${index}`, text: block.text }] : [],
-          )}
-        />
       </header>
       <Show when={props.guide.card} keyed>
         {(card) => <CardFigure card={card} class={floatedCard} />}

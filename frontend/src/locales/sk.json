@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "Na zariadení streamera prejdite do Streamer, zapnite Povolené, ťuknite na Asistent a zadajte skopírovanú URL.",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "Na streamovacom zariadení choď do [[Nastavenia → Moblink]], nastav Heslo a v časti Streamer zapni Zapnuté.",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "Na stránke diaľkového ovládania OBS v sprievodcovi alebo neskôr v [[Nastavenia → Streamy → <tvoj stream> → Diaľkové ovládanie OBS]] zapni Zapnuté a zadaj URL (ws://<ip>:<port>), Heslo, Hlavnú scénu, scénu BRB a Názov zdroja, ktorý prijíma stream z Moblin.",
-  "On this page": "Na tejto stránke",
   "Only one of these shows, depending on the settings above:": "Zobrazí sa len jedna z týchto možností, podľa nastavení vyššie:",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "Funguje len na tváre vo videozdroji scény. Drak chrlí oheň, keď sa otvoria ústa, a swarmit vyšle okolo hlavy drony pomenované po nedávnych chatujúcich.",
   "Only works with the front camera.": "Funguje iba s prednou kamerou.",

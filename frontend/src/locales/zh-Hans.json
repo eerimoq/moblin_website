@@ -299,7 +299,6 @@
   "On the streamer device, go to Streamer, turn on Enabled, tap Assistant and enter the copied URL.": "在主播设备上,前往“主播”,开启“已启用”,点按“助手”,然后输入复制的 URL。",
   "On the streaming device, go to [[Settings → Moblink]], set a Password and turn on Enabled under Streamer.": "在直播设备上，前往[[设置 → Moblink]]，设置密码，并打开“主播”下的“启用”。",
   "On the wizard's OBS remote control page, or later in [[Settings → Streams → <your stream> → OBS remote control]], turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "在向导的 OBS 远程控制页面，或之后在[[设置 → 直播 → <你的直播> → OBS 远程控制]]中打开“启用”，然后输入 URL（ws://<ip>:<port>）、密码、主场景、BRB 场景，以及接收 Moblin 直播流的来源名称。",
-  "On this page": "本页内容",
   "Only one of these shows, depending on the settings above:": "根据上面的设置，以下内容只会显示其中一个：",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "仅对场景视频源中的人脸生效。张嘴时龙会喷火，swarmit 会在头部周围放出以最近发言观众命名的无人机。",
   "Only works with the front camera.": "仅支持前置摄像头。",
