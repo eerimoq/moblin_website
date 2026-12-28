@@ -299,6 +299,7 @@
   "On the streaming device, go to Settings → Moblink, set a Password and turn on Enabled under Streamer.": "配信デバイスで Settings → Moblink を開き、Passwordを設定して、StreamerのEnabledをオンにします。",
   "On the wizard's OBS remote control page, or later in Settings → Streams → <your stream> → OBS remote control, turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "ウィザードのOBSリモート操作ページ、または後から設定 → 配信 → <あなたの配信> → OBSリモート操作で、有効をオンにして、URL（ws://<ip>:<port>）、パスワード、メインシーン、BRBシーン、Moblinからの配信を受け取るソース名を入力します。",
   "On this page": "このページの内容",
+  "Only one of these shows, depending on the settings above:": "上の設定に応じて、このうち1つだけが表示されます：",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "シーンの映像ソースに映る顔にのみ効きます。口を開けるとドラゴンが火を吹き、swarmit は最近コメントした人の名前が付いたドローンを頭の周りに飛ばします。",
   "Only works with the front camera.": "フロントカメラでのみ動作します。",
   "Open Settings → Deep link creator and fill in Streams, Quick buttons or Web browser. A QR code and a Copy to clipboard button appear once something differs from the defaults.": "設定 → ディープリンク作成を開き、ストリーム、クイックボタン、ウェブブラウザを入力します。デフォルトと違う項目があると、QRコードと「クリップボードにコピー」ボタンが表示されます。",

@@ -39,6 +39,7 @@ import {
   rootPage,
   settings,
   settingsPages,
+  splitSettingsPaths,
   type SettingItem,
   type SettingsPage,
 } from "../data/docs/settings";
@@ -58,6 +59,25 @@ function Highlighted(props: { text: string; words: string[] }) {
           <mark class="rounded-sm bg-amber-bg text-amber-ink">{part.text}</mark>
         ) : (
           part.text
+        )
+      }
+    </For>
+  );
+}
+
+function Linked(props: { text: string; class?: string }) {
+  return (
+    <For each={splitSettingsPaths(props.text)}>
+      {(part) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <a
+            href={routeToHash({ kind: "settings", id: part.page.id })}
+            class={props.class ?? linkClass}
+          >
+            {part.text}
+          </a>
         )
       }
     </For>
@@ -498,6 +518,18 @@ function ItemRow(props: { item: SettingItem; id: string; items: SettingItem[] })
 
 function SettingsPageView(props: { page: SettingsPage }) {
   const sourceUrl = `${links.github}/tree/${settings.commit}/Moblin/View/Settings`;
+  const chunks = <Row extends { item: SettingItem }>(rows: Row[]) => {
+    const chunks: Row[][] = [];
+    for (const row of rows) {
+      const last = chunks.at(-1);
+      if (last && row.item.group && last[0].item.group === row.item.group) {
+        last.push(row);
+      } else {
+        chunks.push([row]);
+      }
+    }
+    return chunks;
+  };
   const pageCards = () => cards.filter((card) => card.settings?.includes(props.page.id));
   const groups = () => {
     const groups: {
@@ -570,8 +602,26 @@ function SettingsPageView(props: { page: SettingsPage }) {
               </Show>
               <Show when={group.rows.length > 0}>
                 <ul class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
-                  <For each={group.rows}>
-                    {(row) => <ItemRow item={row.item} items={row.items} id={row.id} />}
+                  <For each={chunks(group.rows)}>
+                    {(chunk) => (
+                      <Show
+                        when={chunk[0].item.group}
+                        fallback={
+                          <ItemRow item={chunk[0].item} items={chunk[0].items} id={chunk[0].id} />
+                        }
+                      >
+                        <li>
+                          <p class="px-5 pt-3 pb-1 text-sm text-muted">
+                            {t("Only one of these shows, depending on the settings above:")}
+                          </p>
+                          <ul class="ml-5 divide-y divide-line border-l border-line">
+                            <For each={chunk}>
+                              {(row) => <ItemRow item={row.item} items={row.items} id={row.id} />}
+                            </For>
+                          </ul>
+                        </li>
+                      </Show>
+                    )}
                   </For>
                 </ul>
               </Show>
@@ -620,7 +670,7 @@ function Block(props: { block: GuideBlock; id: string }) {
       <Match when={block("p")}>
         {(block) => (
           <p id={props.id} class="docs-target text-ink-2">
-            {block().text}
+            <Linked text={block().text} />
           </p>
         )}
       </Match>
@@ -630,7 +680,7 @@ function Block(props: { block: GuideBlock; id: string }) {
             id={props.id}
             class="docs-target flow-root rounded-2xl border border-amber-line bg-amber-bg px-5 py-4 text-amber-ink"
           >
-            {block().text}
+            <Linked text={block().text} class="underline" />
           </p>
         )}
       </Match>
@@ -643,7 +693,9 @@ function Block(props: { block: GuideBlock; id: string }) {
                   <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-moss font-display text-[15px] font-semibold text-white">
                     {index() + 1}
                   </span>
-                  <span class="pt-0.5 text-ink-2">{item}</span>
+                  <span class="pt-0.5 text-ink-2">
+                    <Linked text={item} />
+                  </span>
                 </li>
               )}
             </For>
@@ -656,17 +708,21 @@ function Block(props: { block: GuideBlock; id: string }) {
             <For each={block().items}>
               {(item) => (
                 <li>
-                  {fill(
-                    item,
-                    Object.fromEntries(
-                      Object.entries(block().links ?? {}).map(([name, link]) => [
-                        name,
-                        <a href={link.url} target="_blank" rel="noopener" class={linkClass}>
-                          {link.text}
-                        </a>,
-                      ]),
-                    ),
-                  )}
+                  <Show when={block().links} fallback={<Linked text={item} />} keyed>
+                    {(links) =>
+                      fill(
+                        item,
+                        Object.fromEntries(
+                          Object.entries(links).map(([name, link]) => [
+                            name,
+                            <a href={link.url} target="_blank" rel="noopener" class={linkClass}>
+                              {link.text}
+                            </a>,
+                          ]),
+                        ),
+                      )
+                    }
+                  </Show>
                 </li>
               )}
             </For>

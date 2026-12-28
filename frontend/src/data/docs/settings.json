@@ -316,26 +316,31 @@
             {
               "type": "page",
               "label": "SRT(LA)",
-              "page": "srt-la"
+              "page": "srt-la",
+              "group": 1
             },
             {
               "type": "page",
               "label": "RTMP",
-              "page": "rtmp"
+              "page": "rtmp",
+              "group": 1
             },
             {
               "type": "page",
               "label": "RIST",
-              "page": "rist"
+              "page": "rist",
+              "group": 1
             },
             {
               "type": "page",
               "label": "WHIP",
-              "page": "whip"
+              "page": "whip",
+              "group": 1
             },
             {
               "type": "setting",
               "label": "Mobcam",
+              "group": 1,
               "description": "Connect this device to a computer with a USB cable and run the Moblin Mobcam host tool on the computer to receive the stream. The computer connects to the port above over the cable.\n\nChange the port by editing the URL."
             },
             {
@@ -2537,16 +2542,19 @@
             {
               "type": "picker",
               "label": "Display",
+              "group": 2,
               "default": "-- None --"
             },
             {
               "type": "picker",
               "label": "Application",
+              "group": 2,
               "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Window"
+              "label": "Window",
+              "group": 2
             },
             {
               "type": "toggle",
@@ -3418,16 +3426,19 @@
             {
               "type": "picker",
               "label": "Display",
+              "group": 3,
               "default": "-- None --"
             },
             {
               "type": "picker",
               "label": "Application",
+              "group": 3,
               "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Window"
+              "label": "Window",
+              "group": 3
             },
             {
               "type": "toggle",
@@ -3471,91 +3482,109 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "image"
+              "page": "image",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Browser",
-              "page": "browser"
+              "page": "browser",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Text",
-              "page": "text"
+              "page": "text",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Map",
-              "page": "map"
+              "page": "map",
+              "group": 22
             },
             {
               "type": "setting",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Slideshow",
-              "page": "slideshow"
+              "page": "slideshow",
+              "group": 22
             },
             {
               "type": "page",
               "label": "QR code",
-              "page": "qr-code"
+              "page": "qr-code",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Alerts",
-              "page": "alerts"
+              "page": "alerts",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Video source",
-              "page": "video-source"
+              "page": "video-source",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Scoreboard",
-              "page": "scoreboard"
+              "page": "scoreboard",
+              "group": 22
             },
             {
               "type": "page",
               "label": "VTuber",
-              "page": "vtuber"
+              "page": "vtuber",
+              "group": 22
             },
             {
               "type": "page",
               "label": "PNGTuber",
-              "page": "pngtuber"
+              "page": "pngtuber",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Snapshot",
-              "page": "widget-snapshot"
+              "page": "widget-snapshot",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Chat",
-              "page": "widget-chat"
+              "page": "widget-chat",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Chat emote combo",
-              "page": "chat-emote-combo"
+              "page": "chat-emote-combo",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Wheel of luck",
-              "page": "wheel-of-luck"
+              "page": "wheel-of-luck",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Bingo card",
-              "page": "bingo-card"
+              "page": "bingo-card",
+              "group": 22
             },
             {
               "type": "page",
               "label": "Pomodoro timer",
-              "page": "pomodoro-timer"
+              "page": "pomodoro-timer",
+              "group": 22
             }
           ]
         }
@@ -3593,38 +3622,45 @@
             {
               "type": "page",
               "label": "Shape",
-              "page": "shape"
+              "page": "shape",
+              "group": 4
             },
             {
               "type": "page",
               "label": "Remove background",
-              "page": "remove-background"
+              "page": "remove-background",
+              "group": 4
             },
             {
               "type": "page",
               "label": "Dewarp 360",
-              "page": "dewarp-360"
+              "page": "dewarp-360",
+              "group": 4
             },
             {
               "type": "page",
               "label": "Anamorphic lens",
-              "page": "anamorphic-lens"
+              "page": "anamorphic-lens",
+              "group": 4
             },
             {
               "type": "page",
               "label": "LUT",
-              "page": "lut"
+              "page": "lut",
+              "group": 4
             },
             {
               "type": "setting",
               "label": "Opacity",
+              "group": 4,
               "default": "0.5",
               "range": "0 – 1"
             },
             {
               "type": "page",
               "label": "Mask",
-              "page": "mask"
+              "page": "mask",
+              "group": 4
             }
           ]
         }
@@ -5066,16 +5102,19 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "alert-image"
+              "page": "alert-image",
+              "group": 5
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 5
             },
             {
               "type": "setting",
-              "label": "Video"
+              "label": "Video",
+              "group": 5
             }
           ]
         },
@@ -5396,16 +5435,19 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "alert-image"
+              "page": "alert-image",
+              "group": 8
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 8
             },
             {
               "type": "setting",
-              "label": "Video"
+              "label": "Video",
+              "group": 8
             }
           ]
         },
@@ -5598,16 +5640,19 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "alert-image"
+              "page": "alert-image",
+              "group": 13
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 13
             },
             {
               "type": "setting",
-              "label": "Video"
+              "label": "Video",
+              "group": 13
             }
           ]
         },
@@ -5775,16 +5820,19 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "alert-image"
+              "page": "alert-image",
+              "group": 15
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 15
             },
             {
               "type": "setting",
-              "label": "Video"
+              "label": "Video",
+              "group": 15
             }
           ]
         },
@@ -5933,16 +5981,19 @@
             {
               "type": "page",
               "label": "Image",
-              "page": "alert-image"
+              "page": "alert-image",
+              "group": 16
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 16
             },
             {
               "type": "setting",
-              "label": "Video"
+              "label": "Video",
+              "group": 16
             }
           ]
         },
@@ -6095,16 +6146,19 @@
             {
               "type": "picker",
               "label": "Display",
+              "group": 17,
               "default": "-- None --"
             },
             {
               "type": "picker",
               "label": "Application",
+              "group": 17,
               "default": "-- None --"
             },
             {
               "type": "picker",
-              "label": "Window"
+              "label": "Window",
+              "group": 17
             },
             {
               "type": "toggle",
@@ -6189,27 +6243,32 @@
             {
               "type": "page",
               "label": "Padel",
-              "page": "padel"
+              "page": "padel",
+              "group": 18
             },
             {
               "type": "page",
               "label": "Generic",
-              "page": "generic"
+              "page": "generic",
+              "group": 18
             },
             {
               "type": "page",
               "label": "Golf",
-              "page": "golf"
+              "page": "golf",
+              "group": 18
             },
             {
               "type": "page",
               "label": "Golf full scorecard",
-              "page": "golf-full-scorecard"
+              "page": "golf-full-scorecard",
+              "group": 18
             },
             {
               "type": "page",
               "label": "Layout",
-              "page": "scoreboard-layout"
+              "page": "scoreboard-layout",
+              "group": 18
             }
           ]
         },
@@ -6219,24 +6278,29 @@
           "items": [
             {
               "type": "note",
-              "label": "Use your Apple Watch to update the scoreboard."
+              "label": "Use your Apple Watch to update the scoreboard.",
+              "group": 19
             },
             {
               "type": "note",
-              "label": "Use the web based remote control on another device to update the scoreboard."
+              "label": "Use the web based remote control on another device to update the scoreboard.",
+              "group": 19
             },
             {
               "type": "page",
               "label": "Remote control",
-              "page": "scoreboard-remote-control"
+              "page": "scoreboard-remote-control",
+              "group": 19
             },
             {
               "type": "note",
-              "label": "⚠️ The web based remote control is not enabled."
+              "label": "⚠️ The web based remote control is not enabled.",
+              "group": 19
             },
             {
               "type": "note",
-              "label": "Use a golf scoreboard widget to control this widget."
+              "label": "Use a golf scoreboard widget to control this widget.",
+              "group": 19
             }
           ]
         },
@@ -7074,33 +7138,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 21
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 21
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 21
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 21
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 21
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 21
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 21
             }
           ]
         }
@@ -9860,56 +9931,66 @@
             {
               "type": "picker",
               "label": "Scene",
-              "default": "-- None --"
+              "default": "-- None --",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Auto scene switcher",
-              "default": "-- None --"
+              "default": "-- None --",
+              "group": 23
             },
             {
               "type": "setting",
               "label": "X",
-              "default": "1"
+              "default": "1",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Preset",
-              "default": "-- None --"
+              "default": "-- None --",
+              "group": 23
             },
             {
               "type": "page",
               "label": "Message",
-              "page": "message"
+              "page": "message",
+              "group": 23
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 23
             },
             {
               "type": "setting",
               "label": "Delay",
               "default": "3",
-              "range": "1 – 60"
+              "range": "1 – 60",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Record",
               "options": ["Start", "Stop"],
-              "default": "Start"
+              "default": "Start",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Mute",
               "options": ["On", "Off"],
-              "default": "On"
+              "default": "On",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Torch",
               "options": ["On", "Off"],
-              "default": "On"
+              "default": "On",
+              "group": 23
             },
             {
               "type": "picker",
@@ -9931,7 +10012,8 @@
                 "Mega cook",
                 "Swarm it"
               ],
-              "default": "Fireworks"
+              "default": "Fireworks",
+              "group": 23
             },
             {
               "type": "picker",
@@ -9956,34 +10038,40 @@
                 "Stop recording",
                 "Switch scene"
               ],
-              "default": "Twitch follow"
+              "default": "Twitch follow",
+              "group": 23
             },
             {
               "type": "page",
               "label": "Value",
-              "page": "value"
+              "page": "value",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Comparison",
               "options": ["=", "!=", "<", "<=", ">", ">=", "Contains"],
-              "default": "="
+              "default": "=",
+              "group": 23
             },
             {
               "type": "page",
               "label": "Other value",
-              "page": "other-value"
+              "page": "other-value",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Actions to run",
               "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
-              "default": "1"
+              "default": "1",
+              "group": 23
             },
             {
               "type": "picker",
               "label": "Macro",
-              "default": "-- None --"
+              "default": "-- None --",
+              "group": 23
             }
           ]
         },
@@ -10676,33 +10764,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 24
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 24
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 24
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 24
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 24
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 24
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 24
             }
           ]
         },
@@ -10716,28 +10811,34 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 25
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 25
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 25
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 25
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 25
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 25
             }
           ]
         },
@@ -10798,33 +10899,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 26
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 26
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 26
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 26
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 26
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 26
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 26
             },
             {
               "type": "note",
@@ -10914,33 +11022,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 27
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 27
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 27
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 27
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 27
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 27
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 27
             }
           ]
         }
@@ -11081,33 +11196,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 28
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 28
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 28
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 28
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 28
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 28
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 28
             }
           ]
         }
@@ -11190,33 +11312,40 @@
             },
             {
               "type": "picker",
-              "label": "Scene"
+              "label": "Scene",
+              "group": 29
             },
             {
               "type": "picker",
-              "label": "Widget"
+              "label": "Widget",
+              "group": 29
             },
             {
               "type": "picker",
-              "label": "Preset"
+              "label": "Preset",
+              "group": 29
             },
             {
               "type": "picker",
               "label": "Motion",
-              "options": ["Kapow", "Yes", "No", "Wakeup"]
+              "options": ["Kapow", "Yes", "No", "Wakeup"],
+              "group": 29
             },
             {
               "type": "picker",
-              "label": "Macro"
+              "label": "Macro",
+              "group": 29
             },
             {
               "type": "picker",
-              "label": "Layout"
+              "label": "Layout",
+              "group": 29
             },
             {
               "type": "page",
               "label": "Sound",
-              "page": "sound"
+              "page": "sound",
+              "group": 29
             },
             {
               "type": "setting",

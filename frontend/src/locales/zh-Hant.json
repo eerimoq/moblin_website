@@ -299,6 +299,7 @@
   "On the streaming device, go to Settings → Moblink, set a Password and turn on Enabled under Streamer.": "在直播裝置上前往 Settings → Moblink，設定 Password，並開啟 Streamer 下的 Enabled。",
   "On the wizard's OBS remote control page, or later in Settings → Streams → <your stream> → OBS remote control, turn on Enabled and enter the URL (ws://<ip>:<port>), the Password, your Main scene, BRB scene and the Source name that receives the stream from Moblin.": "在精靈的 OBS 遠端控制頁面，或稍後在設定 → 直播 → <你的直播> → OBS 遠端控制中，打開啟用，並輸入 URL（ws://<ip>:<port>）、密碼、主場景、BRB 場景，以及接收 Moblin 串流的來源名稱。",
   "On this page": "本頁內容",
+  "Only one of these shows, depending on the settings above:": "依照上方的設定，以下只會顯示其中一個：",
   "Only works on faces in the scene's video source. The dragon breathes fire when the mouth is opened, and swarmit sends drones named after recent chatters around the head.": "只對場景影像來源中的臉部有效。張開嘴巴時龍會噴火，swarmit 會在頭部周圍放出以最近聊天觀眾命名的無人機。",
   "Only works with the front camera.": "僅支援前置鏡頭。",
   "Open Settings → Deep link creator and fill in Streams, Quick buttons or Web browser. A QR code and a Copy to clipboard button appear once something differs from the defaults.": "開啟設定 → 深層連結產生器，填寫串流、快速按鈕或網頁瀏覽器。當有內容與預設值不同時，會出現 QR Code 和「拷貝到剪貼板」按鈕。",

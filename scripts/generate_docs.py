@@ -591,6 +591,7 @@ class Extractor:
         self.page_ids = {}
         self.view_pages = {}
         self.sliders = {}
+        self.groups = 0
 
     def make_page(self, title, key, parent, build, extend=False):
         if key in self.view_pages:
@@ -763,7 +764,13 @@ class Extractor:
                 i, section = self.process_section(tokens, i, section, context)
                 continue
             if name == "switch":
+                count = len(section["items"])
                 end = self.process_switch(tokens, i, section, context)
+                if end is not None:
+                    self.group(section["items"][count:])
+                    i = end
+                    continue
+                end, section = self.process_alternatives(tokens, i, section, context)
                 if end is not None:
                     i = end
                     continue
@@ -926,6 +933,51 @@ class Extractor:
         loose = new_section()
         page["sections"].append(loose)
         return j, loose
+
+    def group(self, items):
+        if len(items) > 1:
+            self.groups += 1
+            for item in items:
+                item["group"] = self.groups
+
+    def process_alternatives(self, tokens, i, section, context):
+        j = i + 1
+        while j < len(tokens) and not is_punct(tokens, j, "{"):
+            if tokens[j].kind == "punct" and tokens[j].value in "([":
+                j = matching(tokens, j)
+            j += 1
+        if j >= len(tokens):
+            return None, section
+        end = matching(tokens, j)
+        body = tokens[j + 1 : end]
+        branches = []
+        start = None
+        k = 0
+        while k < len(body):
+            if (is_ident(body, k, "case") or is_ident(body, k, "default")) and not is_punct(body, k - 1, "."):
+                if start is not None:
+                    branches.append(body[start:k])
+                while k < len(body) and not is_punct(body, k, ":"):
+                    if body[k].kind == "punct" and body[k].value in OPEN:
+                        k = matching(body, k)
+                    k += 1
+                start = k + 1
+            elif body[k].kind == "punct" and body[k].value in OPEN:
+                k = matching(body, k)
+            k += 1
+        if start is None:
+            return None, section
+        branches.append(body[start:])
+        first = section
+        count = len(section["items"])
+        added = 0
+        for branch in branches:
+            before = len(section["items"])
+            section = self.process(branch, section, context)
+            added += section is first and len(section["items"]) > before
+        if section is first and added > 1:
+            self.group(section["items"][count:])
+        return end + 1, section
 
     def process_switch(self, tokens, i, section, context):
         j = i + 1

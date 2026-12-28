@@ -9,6 +9,7 @@ export type SettingItem = {
   range?: string;
   description?: string;
   only?: string;
+  group?: number;
 };
 
 export type SettingsSection = {
@@ -65,4 +66,54 @@ export function settingCount(page: SettingsPage): number {
     count += settingCount(child);
   }
   return count;
+}
+
+const pagesByParent = new Map<string, SettingsPage[]>();
+for (const page of settings.pages) {
+  if (page.parent) {
+    pagesByParent.set(page.parent, [...(pagesByParent.get(page.parent) ?? []), page]);
+  }
+}
+
+export function splitSettingsPaths(
+  text: string,
+): (string | { text: string; page: SettingsPage })[] {
+  const parts: (string | { text: string; page: SettingsPage })[] = [];
+  const root = `${rootPage.title} → `;
+  let rest = text;
+  for (let start = rest.indexOf(root); start !== -1; start = rest.indexOf(root)) {
+    let page = rootPage;
+    let end = start + rootPage.title.length;
+    for (;;) {
+      const tail = rest.slice(end);
+      if (!tail.startsWith(" → ")) {
+        break;
+      }
+      const segment = tail.slice(3);
+      const own = /^<your ([^>]+)>/.exec(segment);
+      const children = pagesByParent.get(page.id) ?? [];
+      const child = own
+        ? children.find((child) => ` ${own[1]}`.endsWith(` ${child.title.toLowerCase()}`))
+        : children
+            .filter(
+              (child) =>
+                segment.startsWith(child.title) &&
+                !/[\p{L}\p{N}]/u.test(segment[child.title.length] ?? ""),
+            )
+            .sort((a, b) => b.title.length - a.title.length)[0];
+      if (!child) {
+        break;
+      }
+      page = child;
+      end += 3 + (own ? own[0].length : child.title.length);
+    }
+    if (page === rootPage) {
+      parts.push(rest.slice(0, end));
+    } else {
+      parts.push(rest.slice(0, start), { text: rest.slice(start, end), page });
+    }
+    rest = rest.slice(end);
+  }
+  parts.push(rest);
+  return parts;
 }
