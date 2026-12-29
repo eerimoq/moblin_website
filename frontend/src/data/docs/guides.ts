@@ -890,9 +890,10 @@ export const guides: Guide[] = [
               "which cannot be changed later.",
           ),
           t(
-            "In the dashboard's Moblin section, tap Show QR code and scan it with the camera of " +
-              "the device running Moblin. Or copy the key into [[Settings → Moblin Cloud]] → " +
-              "Moblin Cloud key and turn on Enabled. Up to 5 devices can use the key.",
+            "In Moblin, go to [[Settings → Moblin Cloud]] and tap Login with Twitch or Login with " +
+              "Kick, with the account you signed in to cloud.moblin.app with. Or tap Show QR code " +
+              "in the dashboard's Moblin section and scan it with the camera of the device " +
+              "running Moblin. Up to 5 devices can be connected.",
           ),
           t("Turn on the ways to tip you want in the dashboard and set their amounts."),
         ],
@@ -971,8 +972,8 @@ export const guides: Guide[] = [
           ),
           t(
             "Keep your key to yourself, since anyone with it can connect as your Moblin. " +
-              "Reset key in the dashboard disconnects every device, and each one needs the new " +
-              "key.",
+              "Reset key in the dashboard disconnects every device, and each one has to log in " +
+              "again.",
           ),
         ],
       },
