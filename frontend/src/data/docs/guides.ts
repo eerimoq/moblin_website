@@ -606,7 +606,8 @@ export const guides: Guide[] = [
         items: [
           t(
             "Content: Text (also clock, weather, location and timers), Image, Browser (a web " +
-              "page), Video source (picture in picture), Map, QR code, Slideshow and Snapshot.",
+              "page from a URL, files or your own HTML), Video source (picture in picture), Map, " +
+              "QR code, Slideshow and Snapshot.",
           ),
           t("Viewers: Alerts, Chat and Chat emote combo."),
           t(
@@ -964,7 +965,8 @@ export const guides: Guide[] = [
           ),
           t(
             "Remote control: the dashboard's Moblin section has a Remote control for each " +
-              "connected device.",
+              "connected device. It also changes scenes, widgets, streams, macros and the chat, " +
+              "audio, display, camera and location settings.",
           ),
           t(
             "Travels: your places are on your page's map. Add them in the dashboard, or turn on " +

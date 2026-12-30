@@ -1,6 +1,6 @@
 {
-  "commit": "e153f600d7639176622571dcc11604c2cbc96a4f",
-  "date": "2026-12-28",
+  "commit": "163a1b50a556b83eb387dd00c805704bbc180051",
+  "date": "2026-12-30",
   "pages": [
     {
       "id": "settings",
@@ -3898,12 +3898,17 @@
             {
               "type": "picker",
               "label": "Source",
-              "options": ["URL", "Files"],
+              "options": ["URL", "Files", "HTML"],
               "default": "URL"
             },
             {
               "type": "setting",
               "label": "URL"
+            },
+            {
+              "type": "setting",
+              "label": "HTML",
+              "description": "For example:\n\n<html>\n\n<body>\n\n<h1>Hello!</h1>\n\n</body>\n\n</html>"
             }
           ]
         },
@@ -7734,7 +7739,7 @@
               "type": "setting",
               "label": "Size",
               "default": "19",
-              "range": "10 – 30"
+              "range": "10 – 50"
             },
             {
               "type": "setting",
@@ -9508,7 +9513,8 @@
             {
               "type": "picker",
               "label": "Video stabilization",
-              "options": ["Off", "Standard", "Cinematic", "Cinematic extended enhanced"]
+              "options": ["Off", "Standard", "Cinematic", "Cinematic extended enhanced"],
+              "default": "Off"
             },
             {
               "type": "toggle",
@@ -11591,40 +11597,36 @@
           ]
         },
         {
-          "header": "Get started",
-          "footer": null,
+          "header": null,
+          "footer": "Login with the account you use at cloud.moblin.app.",
           "items": [
             {
-              "type": "note",
-              "label": "Sign in at cloud.moblin.app and set up your page."
+              "type": "setting",
+              "label": "Login with Twitch"
             },
             {
-              "type": "note",
-              "label": "Scan the QR code in the dashboard's Moblin section, or paste your Moblin Cloud key below."
+              "type": "setting",
+              "label": "Login with Kick"
             },
             {
-              "type": "note",
-              "label": "Pick the alerts widget that shows messages and the wheel of luck widget that viewers spin."
+              "type": "button",
+              "label": "Logout"
             }
           ]
         },
         {
           "header": null,
-          "footer": "Keep the Moblin Cloud key to yourself.",
+          "footer": null,
           "items": [
             {
               "type": "toggle",
               "label": "Enabled",
               "default": "Off"
-            },
-            {
-              "type": "setting",
-              "label": "Moblin Cloud key"
             }
           ]
         },
         {
-          "header": null,
+          "header": "Travels",
           "footer": "Puts the place you are at on your public map when you go live, unless your current place is within 25 km. Needs location, and never adds a place in a privacy region.",
           "items": [
             {
