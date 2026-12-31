@@ -179,7 +179,7 @@ export default function Hero() {
         </div>
         <div class="relative mx-auto w-full max-w-[600px] lg:flex lg:flex-col lg:justify-center lg:self-stretch">
           <div
-            class="pointer-events-none absolute inset-0 overflow-hidden lg:-top-18"
+            class="pointer-events-none absolute inset-0 overflow-hidden [container-type:size] lg:-top-18"
             aria-hidden="true"
           >
             <For each={confetti}>

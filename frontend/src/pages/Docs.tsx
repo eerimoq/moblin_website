@@ -1086,7 +1086,7 @@ export default function Docs() {
           ref={(element) => (main = element)}
           class="mx-auto max-w-[1120px] scroll-mt-16 px-5 pt-2 pb-6 sm:px-8 lg:grid lg:scroll-mt-18 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 lg:py-10"
         >
-          <div class="sticky top-16 z-10 -mx-5 mb-4 flex flex-col gap-3 bg-page/92 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden">
+          <div class="sticky top-16 z-10 -mx-5 mb-4 flex flex-col gap-3 bg-page px-5 py-3 sm:-mx-8 sm:px-8 lg:hidden">
             <div class="flex gap-2">
               <Show when={!desktop()}>{search()}</Show>
               <button

@@ -121,10 +121,10 @@
 
 @keyframes confetti-fall {
   from {
-    top: -6%;
+    translate: 0 0;
   }
   to {
-    top: 104%;
+    translate: 0 110cqh;
   }
 }
 
